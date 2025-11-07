@@ -4,7 +4,7 @@ import axios from 'axios';
 import { Link } from 'react-router-dom';
 
 const Signup = ({ onSignup }) => {
-  const [formData, setFormData] = useState({ username: '', password: '' });
+  const [formData, setFormData] = useState({ username: '', password: '' , email: '' });
   const [error, setError] = useState('');
 
   const handleInputChange = (e) => {
@@ -15,6 +15,21 @@ const Signup = ({ onSignup }) => {
 
   const handleSignup = async (e) => {
     e.preventDefault();
+    if (!formData.email.includes('@')) {
+    alert('Please enter a valid email address');
+    return;
+    }
+
+    if (!formData.username || formData.username.trim().length < 3) {
+    alert('Username must be at least 3 characters');
+    return;
+    }
+
+    if (!formData.password || formData.password.length < 6) {
+    alert('Password must be at least 6 characters');
+    return;
+    }
+
     setError('');
 
     try {
@@ -57,6 +72,18 @@ const Signup = ({ onSignup }) => {
             placeholder="Password"
             name="password"
             value={formData.password}
+            onChange={handleInputChange}
+            required
+          />
+        </Form.Group>
+
+        <Form.Group controlId="formBasicEmail">
+          <Form.Label>Email address</Form.Label>
+          <Form.Control
+            type="email"
+            placeholder="Enter email"
+            name="email"
+            value={formData.email}
             onChange={handleInputChange}
             required
           />
