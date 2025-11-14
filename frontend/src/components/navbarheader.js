@@ -1,14 +1,14 @@
 import React from "react";
-import { Nav , Navbar } from 'react-bootstrap';
 
 export default function Navbar1() {
   return (
     <header className="navbar1">
-      <div className="logo">MLA App</div>
+      <div class="logo"></div>
+     
       <nav>
-        <a href="#about">About</a>
-        <a href="#features">Features</a>
-        <a href="#login">Login</a>
+        {/* <a href="#about" className="login-btn">About</a>
+        <a href="#features" className="login-btn">Features</a> */}
+        <a href="#login"className="login-btn">Login</a>
         <a href="#signup" className="signup-btn">Sign Up</a>
       </nav>
     </header>

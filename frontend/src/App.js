@@ -11,6 +11,7 @@ import Login from './components/login';
 import Signup from './components/signup';
 import Journal from './components/journal';
 import Navbar1 from './components/navbarheader';
+import Quote from './components/quote';
 import logo from './img/CFG_logo.png'; // Update the path to your logo file
 import background from './img/background.png';
 
@@ -29,14 +30,14 @@ function App() {
   };
   
   const style = {
-    backgroundImage: `linear-gradient(rgba(44, 17, 17, 0.6), rgba(39, 27, 27, 0.6)), url(${background})`,
+    backgroundImage: `linear-gradient(rgba(5, 5, 5, 0), rgba(219, 211, 211, 0.9)), url(${background})`,
     backgroundSize: 'cover',
     backgroundPosition: 'center',
     backgroundRepeat: "no-repeat",
     minHeight: '100vh',
     textAlign: 'center', 
     //paddingTop: '50px',
-    boxShadow: "0 4px 20px rgba(22, 19, 19, 0.6)",
+    boxShadow: "0 4px 20px rgba(22, 19, 19, 0.5)",
     // borderRadius: "10px",
     // display: "flex",
   };
@@ -45,10 +46,23 @@ function App() {
   return (
     <div className="App" style={style}>
       <Router>
+
+        <div className="navbar-header"> 
+          <Navbar1 />
+        </div>
+
+        
+
+
         <div className="appTitle">
           <h1>GROUP-3 MLA FITNESS APP</h1>
-          <img src={logo} alt="CFG Fitness App Logo" id="appLogo" />
+          {/* <img src={logo} alt="CFG Fitness App Logo" id="appLogo" /> */}
         </div>
+
+        <div className="quote-section"> 
+          <Quote />
+        </div>
+
 
         {isLoggedIn && <NavbarComponent onLogout={handleLogout} />}
 
