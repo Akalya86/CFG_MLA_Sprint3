@@ -27,8 +27,9 @@ const ResetPassword = () => {
     }
 
     try {
-      const res = await axios.post('localhost:8080/api/auth/reset-password', {
-        token,
+      const API_BASE_URL = process.env.REACT_APP_API_BASE_URL || 'http://localhost:8080';
+      const res = await axios.post(`${API_BASE_URL}/api/auth/reset-password`, {
+        token,  
         newPassword,
       });
       setMessage(res.data);
@@ -60,7 +61,7 @@ const ResetPassword = () => {
             required
           />
         </Form.Group>
-        <Button type="submit">Reset Password</Button>
+        <Button type="submit"style={{ marginTop: '20px' }}>Reset Password</Button>
       </Form>
     </div>
   );

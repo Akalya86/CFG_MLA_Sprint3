@@ -30,7 +30,7 @@ const ForgotPassword = () => {
             required
           />
         </Form.Group>
-        <Button type="submit">Send Reset Link</Button>
+        <Button type="submit"style={{ marginTop: '20px' }}>Send Reset Link</Button>
       </Form>
     </div>
   );

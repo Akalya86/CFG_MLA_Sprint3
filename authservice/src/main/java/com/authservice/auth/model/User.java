@@ -14,6 +14,10 @@ public class User {
     private String resetToken;
     private LocalDateTime resetTokenExpiry;
     private String email;
+    private String title;
+    private String firstname;
+    private String lastname;
+    private String gender;
 
 // Getters and setters
 
@@ -56,6 +60,38 @@ public class User {
 
     public void setEmail(String email) {
          this.email = email;
+    }
+
+    public String getTitle() {
+         return title; 
+    }
+
+    public void setTitle(String title) {
+         this.title = title;
+    }
+
+    public String getFirstname() {
+         return firstname; 
+    }
+
+    public void setFirstname(String firstname) {
+         this.firstname = firstname;
+    }
+
+    public String getLastname() {
+         return lastname; 
+    }
+
+    public void setLastname(String lastname) {
+         this.lastname = lastname;
+    }
+
+    public String getGender() {
+         return gender; 
+    }
+
+    public void setGender(String gender) {
+         this.gender = gender;
     }
 
     public void setResetToken(String token) { this.resetToken = token; }

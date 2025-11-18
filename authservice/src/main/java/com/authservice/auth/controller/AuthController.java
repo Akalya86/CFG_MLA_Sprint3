@@ -13,6 +13,10 @@ import com.authservice.auth.model.ForgotPasswordRequest;
 import java.util.UUID;
 import org.springframework.mail.SimpleMailMessage;
 import com.authservice.auth.model.ResetPasswordRequest;
+import org.springframework.mail.javamail.MimeMessageHelper;
+import org.springframework.mail.javamail.JavaMailSender;
+import javax.mail.internet.MimeMessage;
+import javax.mail.MessagingException;
 
 @RestController
 @CrossOrigin(origins = "*", allowedHeaders = "*")
@@ -87,14 +91,30 @@ public class AuthController {
         userRepository.save(user);
 
         // Send email with reset link
-        String resetLink = "https://localhost/reset-password?token=" + token;
+        String resetLink = "http://localhost/reset-password?token=" + token;
 
-        SimpleMailMessage message = new SimpleMailMessage();
-        message.setTo(user.getEmail());
-        message.setSubject("Password Reset Request");
-        message.setText("Click the link to reset your password: " + resetLink);
-        mailSender.send(message);
+        // SimpleMailMessage message = new SimpleMailMessage();
+        // message.setTo(user.getEmail());
+        // message.setSubject("Password Reset Request");
+        // message.setText("Click the link to reset your password: <a>" + resetLink + "</a>");
+        // mailSender.send(message);
+    try{
+        MimeMessage mimeMessage = mailSender.createMimeMessage();
+        MimeMessageHelper helper = new MimeMessageHelper(mimeMessage, true);
 
+        helper.setTo(user.getEmail());
+        helper.setSubject("Password Reset Request");
+
+        String htmlMsg = "<p>Click the link below to reset your password:</p>"
+        + "<a href=\"" + resetLink + "\">Reset Password</a>";
+
+        helper.setText(htmlMsg, true); // true = enable HTML
+
+        mailSender.send(mimeMessage);
+    } catch (MessagingException e) {
+        e.printStackTrace();
+        throw new RuntimeException("Failed to send email", e);
+    }
         return ResponseEntity.ok("Password reset link sent to your email");
     }
 
