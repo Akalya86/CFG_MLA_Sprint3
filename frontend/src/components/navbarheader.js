@@ -8,8 +8,8 @@ export default function Navbar1() {
       <nav>
         {/* <a href="#about" className="login-btn">About</a>
         <a href="#features" className="login-btn">Features</a> */}
-        <a href="#login"className="login-btn">Login</a>
-        <a href="#signup" className="signup-btn">Sign Up</a>
+        <a href="/login" className="login-btn">Login</a>
+        <a href="/signup" className="signup-btn">Sign Up</a>
       </nav>
     </header>
   );

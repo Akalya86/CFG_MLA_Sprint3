@@ -10,8 +10,9 @@ import Footer from './components/footer';
 import Login from './components/login';
 import Signup from './components/signup';
 import Journal from './components/journal';
-import Navbar1 from './components/navbarheader';
-import Quote from './components/quote';
+import LandingPage from './components/landingPage';
+// import Navbar1 from './components/navbarheader';
+// import Quote from './components/quote';
 import logo from './img/CFG_logo.png'; // Update the path to your logo file
 import background from './img/background.png';
 
@@ -29,46 +30,48 @@ function App() {
     setCurrentUser(username);
   };
   
-  const style = {
-    backgroundImage: `linear-gradient(rgba(5, 5, 5, 0), rgba(219, 211, 211, 0.9)), url(${background})`,
-    backgroundSize: 'cover',
-    backgroundPosition: 'center',
-    backgroundRepeat: "no-repeat",
-    minHeight: '100vh',
-    textAlign: 'center', 
-    //paddingTop: '50px',
-    boxShadow: "0 4px 20px rgba(22, 19, 19, 0.5)",
-    // borderRadius: "10px",
-    // display: "flex",
-  };
+  // const style = {
+  //   backgroundImage: `linear-gradient(rgba(5, 5, 5, 0), rgba(219, 211, 211, 0.9)), url(${background})`,
+  //   backgroundSize: 'cover',
+  //   backgroundPosition: 'center',
+  //   backgroundRepeat: "no-repeat",
+  //   minHeight: '100vh',
+  //   textAlign: 'center', 
+  //   //paddingTop: '50px',
+  //   boxShadow: "0 4px 20px rgba(22, 19, 19, 0.5)",
+  //   // borderRadius: "10px",
+  //   // display: "flex",
+  // };
 
 
   return (
-    <div className="App" style={style}>
+    <div className="App">
       <Router>
 
-        <div className="navbar-header"> 
+        {/* <div className="navbar-header"> 
           <Navbar1 />
-        </div>
+        </div> */}
 
         
 
 
-        <div className="appTitle">
+        {/* <div className="appTitle">
           <h1>GROUP-3 MLA FITNESS APP</h1>
-          {/* <img src={logo} alt="CFG Fitness App Logo" id="appLogo" /> */}
-        </div>
+          <img src={logo} alt="CFG Fitness App Logo" id="appLogo" /> 
+        </div> */}
 
-        <div className="quote-section"> 
+        {/* <div className="quote-section"> 
           <Quote />
-        </div>
+        </div> */}
 
 
         {isLoggedIn && <NavbarComponent onLogout={handleLogout} />}
 
-        <div className="componentContainer">
+        {/* <div className="componentContainer"> */}
           <Routes>
-            <Route path="/login" element={isLoggedIn ? <Navigate to="/" /> : <Login onLogin={handleLogin} />} />
+            <Route path="/" element={isLoggedIn ? <Navigate to="/trackExercise" /> : <LandingPage />} />
+
+            <Route path="/login" element={isLoggedIn ? <Navigate to="/trackExercise" /> : <Login onLogin={handleLogin} />} />
             <Route path="/signup" element={isLoggedIn ? <Navigate to="/" /> : <Signup onSignup={(username) => {
               setIsLoggedIn(true);
               setCurrentUser(username);
@@ -76,9 +79,10 @@ function App() {
             <Route path="/trackExercise" element={isLoggedIn ? <TrackExercise currentUser={currentUser} /> : <Navigate to="/login" />} />
             <Route path="/statistics" element={isLoggedIn ? <Statistics currentUser={currentUser} /> : <Navigate to="/login" />} />
             <Route path="/journal" element={isLoggedIn ? <Journal currentUser={currentUser} /> : <Navigate to="/login" />} />
-            <Route path="/" element={isLoggedIn ? <Navigate to="/trackExercise" /> : <Navigate to="/login" />} />
+            {/* <Route path="/" element={isLoggedIn ? <Navigate to="/trackExercise" /> : <Navigate to="/login" />} /> */}
+            
           </Routes>
-        </div>
+        {/* </div> */}
         <Footer />
       </Router>
     </div>
