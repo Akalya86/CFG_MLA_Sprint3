@@ -11,7 +11,7 @@ export default function LandingPage() {
 
       {/* Animated App Title */}
       <div className="appTitle fade-in">
-        <h1>GROUP-3 MLA FITNESS APP</h1>
+        <h1>MLA FITNESS & WELNESS</h1>
       </div>
 
       {/* Animated Quote Section */}
@@ -24,9 +24,9 @@ export default function LandingPage() {
         <h2>App Features</h2>
 
         <div className="feature-grid">
-          <div className="feature-item slide-up delay-3">💪 Track workouts & sports</div>
+          <div className="feature-item slide-up delay-3">🏋️ Track workouts</div>
           <div className="feature-item slide-up delay-4">🥗 Meal & calorie tracking</div>
-          <div className="feature-item slide-up delay-5">🚰 Hydration tracker</div>
+          <div className="feature-item slide-up delay-5">💧 Hydration tracker</div>
           <div className="feature-item slide-up delay-6">🧘 Wellness journaling</div>
           <div className="feature-item slide-up delay-7">📍 Jogging route suggestions</div>
           <div className="feature-item slide-up delay-8">📊 Detailed statistics</div>

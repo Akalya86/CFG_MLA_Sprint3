@@ -3,6 +3,7 @@ import { Button, Form, Alert } from 'react-bootstrap';
 import axios from 'axios';
 import { Link } from 'react-router-dom';
 
+
 const Login = ({ onLogin }) => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
@@ -30,6 +31,8 @@ const Login = ({ onLogin }) => {
   return (
     <div className="login-container">
 
+      <h2>Welcome Back</h2>
+
       {error && <Alert variant="danger">{error}</Alert>}
 
       <Form onSubmit={handleLogin}>
@@ -43,7 +46,7 @@ const Login = ({ onLogin }) => {
           />
         </Form.Group>
 
-        <Form.Group controlId="formPassword">
+        <Form.Group controlId="formPassword" style={{ marginTop: '20px' }}>
           <Form.Label>Password</Form.Label>
           <Form.Control 
             type="password" 
@@ -53,12 +56,12 @@ const Login = ({ onLogin }) => {
           />
         </Form.Group>
 
-        <Button variant="primary" type="submit" style={{ marginTop: '20px' }}>
+        <Button variant="primary" type="submit" className="login-btn" style={{ marginTop: '25px' }}>
           Login
         </Button>
       </Form>
 
-      <p className="mt-3">
+       <p style={{ marginTop: "25px" }}>
     Don't have an account? <Link to="/signup">Sign up</Link>
 </p>
     </div>

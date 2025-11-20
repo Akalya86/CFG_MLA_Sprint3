@@ -11,7 +11,7 @@ body, html, div, h1, h2, h3, p, button {
 
 body {
   line-height: 1;
-  color: #6b4646; 
+  color: #6b4646;
 
   background-image: url('./img/background.png');
   background-size: cover;
@@ -33,25 +33,25 @@ body {
 .App {
   text-align: center;
   /* max-width: 500px;  */
-  width: auto;      
-  height: auto;     
+  width: auto;
+  height: auto;
   margin: auto;
   padding: 20px;
 }
 
 .appTitle h1 {
-  
-  font-size: 50px;
+
+  /* font-size: 50px;
   color: navy;
   font-family: 'Times New Roman', Times, serif;
   text-transform: uppercase;
-  font-weight: 800;
-  transform: perspective(300px) rotateX(20deg);
+  font-weight: 800; */
+  /* transform: perspective(300px) rotateX(20deg);
   /* text-shadow: 0 5px 10px rgba(0,0,0,0.5); */
-  font-weight: 'bold';
-  margin: -30px 0 40px 0;
-  
+  /* font-weight: 'bold'; */
+  /* margin: -30px 0 40px 0; */
 
+/* 
   background: linear-gradient(
     90deg,
     #ff0000,
@@ -62,13 +62,13 @@ body {
     #006aff,
     #b300ff,
     #ff00c8
-  );
+  ); */
 
-  -webkit-background-clip: text;
+  /* -webkit-background-clip: text;
   /* -webkit-text-fill-color: transparent; */
-  -webkit-text-stroke: 4px rgba(17, 4, 4, 0.4);
+  /* -webkit-text-stroke: 4px rgba(17, 4, 4, 0.4);
 
- 
+
   text-shadow:
     0 0 15px #ff0000,
     0 0 25px #ff7b00,
@@ -78,16 +78,15 @@ body {
     0 0 60px #006aff,
     0 0 70px #b300ff,
     0 0 80px #ff00c8,
-    3px 3px 8px rgba(0, 0, 0, 0.8);
-    
+    3px 3px 8px rgba(0, 0, 0, 0.8); */ 
+
     /* 4px 4px 8px rgba(0, 0, 0, 0.7);
     letter-spacing: 3px; */
 
-  transition: transform 0.3s ease, text-shadow 0.3s ease;
-  display: inline-block;
+  
 }
 
-.appTitle h1:hover {
+.appTitl h1:hover {
   transform: scale(1.12);     /* Pop-up effect */
   text-shadow:
     0 0 25px #ff0000,
@@ -112,24 +111,27 @@ body {
     0 0 90px #ff00c8,
     5px 5px 15px rgba(0, 0, 0, 0.9); */
 
-.appTitle {
+.appTitl {
   margin: 40px 0 40px 0;
   text-align: center;
 }
 
 form {
   margin-bottom: 20px;
-  width: auto;
-  height: auto;
+  width: 40%;
+  height: 60;
   padding: auto;
-  text-align: center;
-  color: transparent;  
+  /* text-align: center; */
+  /* align-items: center; */
+  margin: auto;
+  align-content: center;
+  color: transparent;
 }
 
-
+CDCD ..
 button.navigationButton {
-  background-color: #F54996ff; 
-  color: white; 
+  background-color: #F54996ff;
+  color: white;
   border: none;
   padding: 10px 20px;
   font-size: 16px;
@@ -155,7 +157,7 @@ p.successMessage {
   max-height: 30%;
   margin: auto;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-  border-radius: 5px; 
+  border-radius: 5px;
 }
 
 .btn-primary {
@@ -164,8 +166,8 @@ p.successMessage {
 }
 
 .btn-primary:hover {
-  background-color: #f03087 !important; 
-  border-color: #F54996ff !important; 
+  background-color: #f03087 !important;
+  border-color: #F54996ff !important;
 }
 
 .btn-success {
@@ -174,13 +176,13 @@ p.successMessage {
 }
 
 .btn-success:hover {
-  background-color: #f03087 !important;  
-  border-color: #F54996ff !important; 
+  background-color: #f03087 !important;
+  border-color: #F54996ff !important;
 }
 
 input#duration {
-  width: 20%; 
-  margin: auto; 
+  width: 20%;
+  margin: auto;
 }
 
 .form-margin {
@@ -193,7 +195,7 @@ input#duration {
   padding: 10px;
   font-size: 16px;
   font-family: Arial, Helvetica, sans-serif;
-  color: black;
+  color: white;
   border-color: black;
   font-style: bold;
   position: relative;
@@ -265,4 +267,36 @@ nav a:hover {
   border-radius: 25px;
   color: white;
   font-weight: 600;
+}
+
+.login-container {
+  width: 400px;
+  height: 500px;
+  margin: 80px auto;
+  padding: 30px;
+  align-content: centre;  
+  align-self: center;
+  align-items: center;
+  border-radius: 16px;
+  background: rgba(250, 250, 250, 0.15);
+ 
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  color: white;
+  /* text-align: center; */
+  /* display: flex; */
+    /* center horizontally */
+  /* align-items: center;    */
+  /* position: relative; */
+
+}
+
+.login-container h2 {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 25px;
+  background: linear-gradient(90deg, #ff00c8, #00e0ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }

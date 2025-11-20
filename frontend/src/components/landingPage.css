@@ -17,13 +17,13 @@
   /* animation: backgroundZoom 6s ease-in-out forwards; */
 }
 
-/* BACKGROUND ZOOM-IN EFFECT */
+BACKGROUND ZOOM-IN EFFECT
 @keyframes backgroundZoom {
   from { background-size: 100%; }
   to { background-size: 108%; }
-}
+} 
 
-/* FADE-IN ANIMATION */
+/* FADE-IN ANIMATION
 .fade-in {
   opacity: 0;
   animation: fadeIn 1.2s ease-out forwards;
@@ -40,9 +40,9 @@
 .delay-5 { animation-delay: 0.7s !important; }
 .delay-6 { animation-delay: 0.8s !important; }
 .delay-7 { animation-delay: 0.9s !important; }
-.delay-8 { animation-delay: 1s !important; }
+.delay-8 { animation-delay: 1s !important; } */
 
-/* SLIDE-UP ANIMATION */
+/* SLIDE-UP ANIMATION
 .slide-up {
   opacity: 0;
   transform: translateY(20px);
@@ -59,42 +59,34 @@
 /* APP TITLE NEON EFFECT */
 .appTitle h1 {
   font-size: 50px;
+  font-weight: 800;
+  text-transform: uppercase;
   margin-top: 40px;
-  font-weight: 900;
-  animation: floatingGlow 3s ease-in-out infinite;
-
-  background: linear-gradient(
-    90deg,
-    #ff0000,
-    #ff7b00,
-    #ffee00,
-    #00ff00,
-    #00ffee,
-    #006aff,
-    #b300ff,
-    #ff00c8
-  );
+  background: linear-gradient(90deg, #00c6ff, #ff6b81);
+  
   -webkit-background-clip: text;
-  -webkit-text-stroke: 3px rgba(0,0,0,0.3);
-  color: transparent;
+  -webkit-text-fill-color: transparent;
+   animation: floatingGlow 3s ease-in-out infinite; 
+
+   /* text-shadow:
+    1px 1px 2px rgba(0, 0, 0, 0.6),
+    2px 2px 4px rgba(0, 0, 0, 0.5);  */
+
+    filter: drop-shadow(0 0 8px rgba(123, 170, 184, 0.4));
+    transition: transform 0.3s ease, filter 0.3s ease;
+
+
+}
+
+.appTitle h1:hover {
+  transform: perspective(300px) translateZ(25px) scale(1.08);
 
   text-shadow:
-    0 0 15px #ff0000,
-    0 0 30px #ff7b00,
-    0 0 45px #ffee00,
-    0 0 60px #00ff00,
-    0 0 75px #00ffee,
-    0 0 90px #006aff,
-    0 0 105px #b300ff,
-    0 0 120px #ff00c8;
+    0 10px 20px rgba(0, 198, 255, 0.35),
+    0 15px 30px rgba(255, 107, 129, 0.35),
+    0 20px 40px rgba(0,0,0,0.6);
 }
 
-/* SOFT FLOATING GLOW ANIMATION */
-@keyframes floatingGlow {
-  0% { transform: scale(1) translateY(0px); }
-  50% { transform: scale(1.03) translateY(-6px); }
-  100% { transform: scale(1) translateY(0px); }
-}
 
 /* FEATURES SECTION */
 .features {
@@ -104,7 +96,8 @@
 .features h2 {
   font-size: 2.4rem;
   margin-bottom: 40px;
-  animation: fadeIn 1.3s ease-out forwards;
+  text-align: center;
+  animation: float3D 4s ease-in-out infinite;
 }
 
 /* FEATURES GRID WITH ANIMATION */
@@ -117,7 +110,7 @@
 
 /* FEATURE BOX HOVER ANIMATION */
 .feature-item {
-  background: rgba(255,255,255,0.1);
+  background: rgba(28, 31, 177, 0.1);
   padding: 20px;
   border-radius: 12px;
   backdrop-filter: blur(5px);
