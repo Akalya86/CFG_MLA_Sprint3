@@ -17,15 +17,22 @@ const Login = ({ onLogin }) => {
         password,
       });
 
-      if (response.status === 200) {
-        onLogin(username);
-      } else {
-        setError('Invalid credentials');
-      }
-    } catch (err) {
-      setError('Failed to login');
-    }
-};
+      // Successful login
+     if (response.status === 200) {
+       onLogin(response.data.username || username);
+     }
+   } catch (err) {
+     if (err.response && err.response.status === 401) {
+       // Incorrect password or unauthorized
+       setError(err.response.data.message || 'Invalid credentials');
+     } else {
+       // Network/server error
+       console.error('Login error:', err);
+       setError('Failed to login. Please try again later.');
+     }
+   }
+ };
+
 
   return (
     <div className="login-container">
@@ -59,7 +66,7 @@ const Login = ({ onLogin }) => {
       </Form>
 
       <p className="mt-3">
-    Don't have an account? <Link to="/signup">register</Link>
+    Don't have an account? <Link to="/signup">Sign up</Link>
 </p>
  <p className="mt-3">
     Forgot Password? <Link to="/forgot-password">Forgot Password</Link>

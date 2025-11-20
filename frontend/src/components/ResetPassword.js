@@ -1,8 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Form, Button, Alert } from 'react-bootstrap';
+import { useNavigate } from 'react-router-dom';
+
 
 const ResetPassword = () => {
+  const navigate = useNavigate();
+
   const [token, setToken] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -33,6 +37,10 @@ const ResetPassword = () => {
         newPassword,
       });
       setMessage(res.data);
+      // Redirect to login after short delay
+      setTimeout(() => {
+        navigate('/login');
+      }, 1500);
     } catch (err) {
       setMessage(err.response?.data || 'Error resetting password');
     }

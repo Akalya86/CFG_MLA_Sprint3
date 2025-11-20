@@ -67,7 +67,7 @@ const Signup = ({ onSignup }) => {
           <option value="Ms">Ms.</option>
           <option value="Mrs">Mrs.</option>
           <option value="Dr">Dr.</option>
-          <option value="Prof">Prefer not to say</option>
+          <option value="Prof">Prefer not to use</option>
         </Form.Control>
       </Form.Group>
       
