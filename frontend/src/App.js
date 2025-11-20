@@ -15,6 +15,8 @@ import LandingPage from './components/landingPage';
 // import Quote from './components/quote';
 import logo from './img/CFG_logo.png'; // Update the path to your logo file
 import background from './img/background.png';
+import ForgotPassword from './components/ForgotPassword';
+import ResetPassword from './components/ResetPassword';
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -72,6 +74,8 @@ function App() {
             <Route path="/" element={isLoggedIn ? <Navigate to="/trackExercise" /> : <LandingPage />} />
 
             <Route path="/login" element={isLoggedIn ? <Navigate to="/trackExercise" /> : <Login onLogin={handleLogin} />} />
+            <Route path="/forgot-password" element={<ForgotPassword />} />
+            <Route path="/reset-password" element={<ResetPassword />} />
             <Route path="/signup" element={isLoggedIn ? <Navigate to="/" /> : <Signup onSignup={(username) => {
               setIsLoggedIn(true);
               setCurrentUser(username);

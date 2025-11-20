@@ -21,6 +21,11 @@ dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-web")
 	testImplementation("org.springframework.boot:spring-boot-starter-test")
 	testImplementation("org.springframework.security:spring-security-test")
+	implementation ("org.springframework.boot:spring-boot-starter-mail")
+	implementation ("com.sun.mail:javax.mail:1.6.2")
+	implementation ("javax.validation:validation-api:2.0.1.Final")
+	implementation ("org.hibernate.validator:hibernate-validator:6.2.0.Final")
+
 }
 
 tasks.withType<Test> {

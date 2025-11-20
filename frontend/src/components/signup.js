@@ -4,7 +4,7 @@ import axios from 'axios';
 import { Link } from 'react-router-dom';
 
 const Signup = ({ onSignup }) => {
-  const [formData, setFormData] = useState({ username: '', password: '' });
+  const [formData, setFormData] = useState({ title: '', firstname: '' , lastname: '' ,gender: '' ,username: '', password: '' , email: '' });
   const [error, setError] = useState('');
 
   const handleInputChange = (e) => {
@@ -15,6 +15,21 @@ const Signup = ({ onSignup }) => {
 
   const handleSignup = async (e) => {
     e.preventDefault();
+    if (!formData.email.includes('@')) {
+    alert('Please enter a valid email address');
+    return;
+    }
+
+    if (!formData.username || formData.username.trim().length < 3) {
+    alert('Username must be at least 3 characters');
+    return;
+    }
+
+    if (!formData.password || formData.password.length < 6) {
+    alert('Password must be at least 6 characters');
+    return;
+    }
+
     setError('');
 
     try {
@@ -36,10 +51,69 @@ const Signup = ({ onSignup }) => {
   return (
     <div>
       {error && <Alert variant="danger">{error}</Alert>}
-
+      
       <Form onSubmit={handleSignup}>
-        <Form.Group controlId="formUsername">
-          <Form.Label style={{ color: "white" }}>Username</Form.Label>
+        <Form.Group controlId="formBasicTitle">
+          <Form.Label>Title</Form.Label>
+          <Form.Control
+            as="select"
+          name="title"
+          value={formData.title}
+          onChange={handleInputChange}
+          required
+        >
+          <option value=""> Select Title </option>
+          <option value="Mr">Mr.</option>
+          <option value="Ms">Ms.</option>
+          <option value="Mrs">Mrs.</option>
+          <option value="Dr">Dr.</option>
+          <option value="Prof">Prefer not to use</option>
+        </Form.Control>
+      </Form.Group>
+      
+      <Form.Group controlId="formBasicFirstName">
+        <Form.Label>First Name</Form.Label>
+        <Form.Control
+          type="text"
+          placeholder="Enter first name"
+          name="firstName"
+          value={formData.firstName}
+          onChange={handleInputChange}
+          required
+        />
+      </Form.Group>
+
+      <Form.Group controlId="formBasicLastName">
+        <Form.Label>Last Name</Form.Label>
+        <Form.Control
+          type="text"
+          placeholder="Enter last name"
+          name="lastName"
+          value={formData.lastName}
+          onChange={handleInputChange}
+          required
+        />
+      </Form.Group>
+
+      <Form.Group controlId="formBasicGender">
+        <Form.Label>Gender</Form.Label>
+        <Form.Control
+          as="select"
+          name="gender"
+          value={formData.gender}
+          onChange={handleInputChange}
+          required
+        >
+          <option value=""> Select Gender </option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Non-binary">Non-binary</option>
+          <option value="Prefer not to say">Prefer not to say</option>
+        </Form.Control>
+      </Form.Group>
+
+        <Form.Group controlId="formBasicUsername">
+          <Form.Label>Username</Form.Label>
           <Form.Control
             type="text"
             placeholder="Enter username"
@@ -60,20 +134,18 @@ const Signup = ({ onSignup }) => {
             value={formData.password}
             onChange={handleInputChange}
             required
-            className="transparent-input"
           />
         </Form.Group>
 
-         <Form.Group controlId="formBasicEmail">
-          <Form.Label style={{ color: "white" }}>Email</Form.Label>
+        <Form.Group controlId="formBasicEmail">
+          <Form.Label>Email address</Form.Label>
           <Form.Control
-            type="text"
-            placeholder="Email"
+            type="email"
+            placeholder="Enter email"
             name="email"
             value={formData.email}
             onChange={handleInputChange}
             required
-            className="transparent-input"
           />
         </Form.Group>
 
