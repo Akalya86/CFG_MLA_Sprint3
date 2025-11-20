@@ -110,6 +110,7 @@ BACKGROUND ZOOM-IN EFFECT
 
 /* FEATURE BOX HOVER ANIMATION */
 .feature-item {
+  /* background: rgba(233, 230, 90, 0.897); */
   background: rgba(28, 31, 177, 0.1);
   padding: 20px;
   border-radius: 12px;

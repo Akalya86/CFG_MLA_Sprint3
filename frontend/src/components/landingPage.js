@@ -11,7 +11,7 @@ export default function LandingPage() {
 
       {/* Animated App Title */}
       <div className="appTitle fade-in">
-        <h1>MLA FITNESS & WELNESS</h1>
+        <h1>MLA FITNESS & WELLNESS</h1>
       </div>
 
       {/* Animated Quote Section */}
