@@ -30,6 +30,13 @@ const ResetPassword = () => {
       return;
     }
 
+   // Check if password is at least 6 digits
+  const regex = /^\d{6,}$/;
+  if (!regex.test(newPassword)) {
+    setMessage('Password must be at least 6 digits.');
+    return;
+  }
+
     try {
       const API_BASE_URL = process.env.REACT_APP_API_BASE_URL || 'http://localhost:8080';
       const res = await axios.post(`${API_BASE_URL}/api/auth/reset-password`, {
