@@ -64,6 +64,11 @@ const TrackExercise = ({ currentUser }) => {
           <IconButton color={state.exerciseType === 'Running' ? "primary" : "default"} onClick={() => setState({ ...state, exerciseType: 'Running' })}>
             <DirectionsRunIcon fontSize="large" />
           </IconButton>
+          <IconButton color={state.exerciseType === 'Skipping' ? "primary" : "default"} onClick={() => setState({ ...state, exerciseType: 'Skipping' })}>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+              <path fill="currentColor" d="M7.5 6.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM17 6c-.6 0-1 .4-1 1s.4 1 1 1c.6 0 1-.4 1-1s-.4-1-1-1zM6.2 12.7c.6-.2 1.8-.6 3-1.1 1.3-.5 2.1-1 2.8-1.6.8-.6 1.4-1.3 1.8-2 .3-.6.5-1 .8-1.5h1l.2.9c.1.5.3 1 .6 1.6.5 1 1.3 1.8 2.4 2.3.4.2.8.4 1.2.6-.7.4-1.6.9-2.6 1.2-1.5.6-2.8.8-3.8.9-.9.1-1.6.1-2.2.2-.6.1-1 .2-1.2.5-.2.3-.3.7-.2 1.1.1.3.3.6.6.9.2.2.5.4.8.5-.6.1-1.2.1-1.9.1-1.8 0-3.5-.4-4.8-1.2-1.4-.9-2-2.1-1.8-3.6.2-1.4 1.1-2.3 2.3-2.6zM9.5 15.5c.2.3.5.5.9.6.3.1.8.1 1.4.1.9 0 1.9-.1 3.1-.4 1.2-.3 2.3-.8 3.2-1.4.6-.4 1.1-.8 1.5-1.1.2.4.3.8.3 1.1 0 1.1-.6 2.1-1.8 2.9-1.2.9-2.9 1.5-4.9 1.6-1 .1-2.1 0-3.2-.3-.6-.2-1.1-.5-1.5-.9.2-.1.4-.3.6-.6z" />
+            </svg>
+          </IconButton>
           <IconButton color={state.exerciseType === 'Cycling' ? "primary" : "default"} onClick={() => setState({ ...state, exerciseType: 'Cycling' })}>
             <BikeIcon fontSize="large" />
           </IconButton>
