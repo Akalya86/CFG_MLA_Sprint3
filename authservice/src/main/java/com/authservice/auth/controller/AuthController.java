@@ -17,6 +17,7 @@ import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.mail.javamail.JavaMailSender;
 import javax.mail.internet.MimeMessage;
 import javax.mail.MessagingException;
+import javax.mail.internet.InternetAddress;
 
 @RestController
 @CrossOrigin(origins = "*", allowedHeaders = "*")
@@ -102,6 +103,12 @@ public class AuthController {
         MimeMessage mimeMessage = mailSender.createMimeMessage();
         MimeMessageHelper helper = new MimeMessageHelper(mimeMessage, true);
 
+        try {
+            helper.setFrom(new InternetAddress("mlafitnessandwellness@gmail.com", "Group 3 MLA Fitness and Wellness"));
+        } catch (java.io.UnsupportedEncodingException e) {
+            helper.setFrom("monitiwari86@gmail.com");
+        }
+
         helper.setTo(user.getEmail());
         helper.setSubject("Password Reset Request");
 
@@ -123,6 +130,11 @@ public class AuthController {
         Optional<User> userOpt = userRepository.findByResetToken(request.getToken());
         if (!userOpt.isPresent()) {
             return ResponseEntity.badRequest().body("Invalid or expired token");
+        }
+
+        // ✅ Validation: password must be at least 6 digits
+        if (!request.getNewPassword().matches("\\d{6,}")) {
+            return ResponseEntity.badRequest().body("Password must be at least 6 digits.");
         }
 
         User user = userOpt.get();
