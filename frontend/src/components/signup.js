@@ -49,11 +49,14 @@ const Signup = ({ onSignup }) => {
 
 
   return (
-    <div>
+   
+      <div className="login-container1">
+      <h2>Create an Account</h2>
+
       {error && <Alert variant="danger">{error}</Alert>}
       
       <Form onSubmit={handleSignup}>
-        <Form.Group controlId="formBasicTitle">
+        <Form.Group controlId="formBasicTitle" style={{ marginBottom: "22px" }}>
           <Form.Label>Title</Form.Label>
           <Form.Control
             as="select"
@@ -71,7 +74,7 @@ const Signup = ({ onSignup }) => {
         </Form.Control>
       </Form.Group>
       
-      <Form.Group controlId="formBasicFirstName">
+      <Form.Group controlId="formBasicFirstName" style={{ marginBottom: "22px" }}>
         <Form.Label>First Name</Form.Label>
         <Form.Control
           type="text"
@@ -83,7 +86,7 @@ const Signup = ({ onSignup }) => {
         />
       </Form.Group>
 
-      <Form.Group controlId="formBasicLastName">
+      <Form.Group controlId="formBasicLastName" style={{ marginBottom: "22px" }}>
         <Form.Label>Last Name</Form.Label>
         <Form.Control
           type="text"
@@ -95,7 +98,7 @@ const Signup = ({ onSignup }) => {
         />
       </Form.Group>
 
-      <Form.Group controlId="formBasicGender">
+      <Form.Group controlId="formBasicGender" style={{ marginBottom: "22px" }}>
         <Form.Label>Gender</Form.Label>
         <Form.Control
           as="select"
@@ -112,24 +115,14 @@ const Signup = ({ onSignup }) => {
         </Form.Control>
       </Form.Group>
 
-        <Form.Group controlId="formBasicUsername">
-          <Form.Label>Username</Form.Label>
-          <Form.Control
-            type="text"
-            placeholder="Enter username"
-            name="username"
-            value={formData.username}
-            onChange={handleInputChange}
-            required
-            className="transparent-input"
-          />
-        </Form.Group>
+       
+        
 
-        <Form.Group controlId="formBasicPassword">
-          <Form.Label style={{ color: "white" }}>Password</Form.Label>
+        <Form.Group controlId="formBasicPassword" style={{ marginBottom: "22px" }}>
+          <Form.Label>Password</Form.Label>
           <Form.Control
             type="password"
-            placeholder="Password"
+            placeholder="Enter Password"
             name="password"
             value={formData.password}
             onChange={handleInputChange}
@@ -137,7 +130,7 @@ const Signup = ({ onSignup }) => {
           />
         </Form.Group>
 
-        <Form.Group controlId="formBasicEmail">
+        <Form.Group controlId="formBasicEmail" style={{ marginBottom: "22px" }}>
           <Form.Label>Email address</Form.Label>
           <Form.Control
             type="email"
@@ -149,15 +142,17 @@ const Signup = ({ onSignup }) => {
           />
         </Form.Group>
 
-        <Button variant="primary" type="submit" style={{ marginTop: '20px' }}>
+        <Button variant="primary" type="submit" className="login-btn" style={{ marginTop: '20px' }}>
           Signup
         </Button>
       </Form>
-      <p className="mt-3">
+      <p style={{ marginTop: "25px" , color:'white' }}>
     Already have an account? <Link to="/login">Login</Link>
 </p>
     </div>
+     
   );
+  
 };
 
 export default Signup;

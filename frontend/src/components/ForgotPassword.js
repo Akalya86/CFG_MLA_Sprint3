@@ -18,11 +18,16 @@ const ForgotPassword = () => {
   };
 
   return (
-    <div>
+    <div className="login-container">
+
+      <h2>Reset Password</h2>
+
+      <h3 style={{ color:'white', padding: '30px' , marginTop: "40px"}}>Please enter your email address:</h3>
+
       {message && <Alert>{message}</Alert>}
-      <Form onSubmit={handleSubmit}>
-        <Form.Group>
-          <Form.Label>Email</Form.Label>
+      <Form onSubmit={handleSubmit} style = {{ width: '60%', margin: '0 auto' }}>
+        <Form.Group style={{ marginTop: "22px", marginBottom: "22px"}}>
+          {/* <Form.Label>Email</Form.Label> */}
           <Form.Control
             type="email"
             value={email}
@@ -30,7 +35,7 @@ const ForgotPassword = () => {
             required
           />
         </Form.Group>
-        <Button type="submit"style={{ marginTop: '20px' }}>Send Reset Link</Button>
+        <Button type="submit" className="login-btn" style={{ marginTop: '25px' }}>Send Reset Link</Button>
       </Form>
     </div>
   );

@@ -125,7 +125,7 @@ form {
   /* align-items: center; */
   margin: auto;
   align-content: center;
-  color: transparent;
+  color: white;
 }
 
 
@@ -270,8 +270,26 @@ nav a:hover {
 }
 
 .login-container {
-  width: 400px;
-  height: 500px;
+  width: 500px;
+  height: 600px;
+  margin: 80px auto;
+  padding: 30px;
+  align-content: centre;  
+  align-self: center;
+  align-items: center;
+  border-radius: 16px;
+
+  background: rgba(250, 250, 250, 0.15);
+
+  display: flex;              /* CENTER EVERYTHING */
+  flex-direction: column;     
+  /* align-items: center;        /* CENTER HORIZONTALLY 
+  text-align: center;         CENTER TEXT */
+}
+
+  .login-container1 {
+  width: 800px;
+  height: 800px;
   margin: 80px auto;
   padding: 30px;
   align-content: centre;  
@@ -279,17 +297,12 @@ nav a:hover {
   align-items: center;
   border-radius: 16px;
   background: rgba(250, 250, 250, 0.15);
- 
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
-  color: white;
-  /* text-align: center; */
-  /* display: flex; */
-    /* center horizontally */
-  /* align-items: center;    */
-  /* position: relative; */
 
+  display: flex;              /* CENTER EVERYTHING */
+  flex-direction: column;     
+ 
+ 
+ 
 }
 
 .login-container h2 {
@@ -299,4 +312,21 @@ nav a:hover {
   background: linear-gradient(90deg, #ff00c8, #00e0ff);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+.login-container1 h2 {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 25px;
+  background: linear-gradient(90deg, #ff00c8, #00e0ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.login-container .form-group {
+  margin-bottom: 20px;  
+}
+
+.login-container1 .form-group {
+  margin-bottom: 20px;   /* adds space between fields */
 }

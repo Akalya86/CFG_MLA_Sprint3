@@ -47,29 +47,31 @@ const ResetPassword = () => {
   };
 
   return (
-    <div>
+    <div className="login-container">
       <h2>Reset Password</h2>
       {message && <Alert variant="info">{message}</Alert>}
-      <Form onSubmit={handleSubmit}>
-        <Form.Group>
+      <Form onSubmit={handleSubmit} style = {{ width: '60%', margin: '0 auto' }}>
+        <Form.Group style={{ marginBottom: "22px" }}> 
           <Form.Label>New Password</Form.Label>
           <Form.Control
             type="password"
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
             required
+            style={{ padding: "12px 14px", fontSize: "16px" }}
           />
         </Form.Group>
-        <Form.Group>
+        <Form.Group style={{ marginBottom: "22px"}}>
           <Form.Label>Confirm Password</Form.Label>
           <Form.Control
             type="password"
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
             required
+            style={{ padding: "12px 14px", fontSize: "16px" }}
           />
         </Form.Group>
-        <Button type="submit"style={{ marginTop: '20px' }}>Reset Password</Button>
+        <Button type="submit" className="login-btn" style={{ marginTop: '20px' }} >Reset Password</Button>
       </Form>
     </div>
   );
