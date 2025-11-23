@@ -1,3 +1,16 @@
+.track-tooltip {
+}
+.feature-item:hover .track-tooltip {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+.track-tooltip {
+  /* Tooltip hidden by default */
+}
+.feature-item:hover .track-tooltip {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
 /* BASE LAYOUT */
 .landing-wrapper {
   min-height: 100vh;       /* Full screen height */

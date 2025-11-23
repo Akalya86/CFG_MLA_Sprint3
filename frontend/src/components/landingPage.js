@@ -24,12 +24,144 @@ export default function LandingPage() {
         <h2>App Features</h2>
 
         <div className="feature-grid">
-          <div className="feature-item slide-up delay-3">🏋️ Track workouts</div>
-          <div className="feature-item slide-up delay-4">🥗 Meal & calorie tracking</div>
-          <div className="feature-item slide-up delay-5">💧 Hydration tracker</div>
-          <div className="feature-item slide-up delay-6">🧘 Wellness journaling</div>
-          <div className="feature-item slide-up delay-7">📍 Jogging route suggestions</div>
-          <div className="feature-item slide-up delay-8">📊 Detailed statistics</div>
+          <div className="feature-item slide-up delay-3" style={{position: 'relative'}}>
+            🏋️ Track workouts
+            <span style={{
+              visibility: 'hidden',
+              opacity: 0,
+              position: 'absolute',
+              left: '50%',
+              top: '110%',
+              transform: 'translateX(-50%)',
+              background: 'rgba(40,40,40,0.98)',
+              color: '#fff',
+              borderRadius: '8px',
+              padding: '8px 16px',
+              fontSize: '1rem',
+              fontWeight: 500,
+              boxShadow: '0 4px 16px rgba(0,0,0,0.18)',
+              zIndex: 100,
+              transition: 'opacity 0.2s',
+              pointerEvents: 'none'
+            }}
+            className="track-tooltip"
+            >Log running, cycling, swimming, gym, and skipping activities.</span>
+          </div>
+          <div className="feature-item slide-up delay-4" style={{position: 'relative'}}>
+            🥗 Meal & calorie tracking
+            <span style={{
+              visibility: 'hidden',
+              opacity: 0,
+              position: 'absolute',
+              left: '50%',
+              top: '110%',
+              transform: 'translateX(-50%)',
+              background: 'rgba(40,40,40,0.98)',
+              color: '#fff',
+              borderRadius: '8px',
+              padding: '8px 16px',
+              fontSize: '1rem',
+              fontWeight: 500,
+              boxShadow: '0 4px 16px rgba(0,0,0,0.18)',
+              zIndex: 100,
+              transition: 'opacity 0.2s',
+              pointerEvents: 'none'
+            }}
+            className="track-tooltip"
+            >Track meals, calories, and nutrition to meet your health goals.</span>
+          </div>
+          <div className="feature-item slide-up delay-5" style={{position: 'relative'}}>
+            💧 Hydration tracker
+            <span style={{
+              visibility: 'hidden',
+              opacity: 0,
+              position: 'absolute',
+              left: '50%',
+              top: '110%',
+              transform: 'translateX(-50%)',
+              background: 'rgba(40,40,40,0.98)',
+              color: '#fff',
+              borderRadius: '8px',
+              padding: '8px 16px',
+              fontSize: '1rem',
+              fontWeight: 500,
+              boxShadow: '0 4px 16px rgba(0,0,0,0.18)',
+              zIndex: 100,
+              transition: 'opacity 0.2s',
+              pointerEvents: 'none'
+            }}
+            className="track-tooltip"
+            >Monitor your daily water intake and stay hydrated.</span>
+          </div>
+          <div className="feature-item slide-up delay-6" style={{position: 'relative'}}>
+            🧘 Wellness journaling
+            <span style={{
+              visibility: 'hidden',
+              opacity: 0,
+              position: 'absolute',
+              left: '50%',
+              top: '110%',
+              transform: 'translateX(-50%)',
+              background: 'rgba(40,40,40,0.98)',
+              color: '#fff',
+              borderRadius: '8px',
+              padding: '8px 16px',
+              fontSize: '1rem',
+              fontWeight: 500,
+              boxShadow: '0 4px 16px rgba(0,0,0,0.18)',
+              zIndex: 100,
+              transition: 'opacity 0.2s',
+              pointerEvents: 'none'
+            }}
+            className="track-tooltip"
+            >Reflect on your wellness journey and track your mood and habits.</span>
+          </div>
+          <div className="feature-item slide-up delay-7" style={{position: 'relative'}}>
+            📍 Jogging route suggestions
+            <span style={{
+              visibility: 'hidden',
+              opacity: 0,
+              position: 'absolute',
+              left: '50%',
+              top: '110%',
+              transform: 'translateX(-50%)',
+              background: 'rgba(40,40,40,0.98)',
+              color: '#fff',
+              borderRadius: '8px',
+              padding: '8px 16px',
+              fontSize: '1rem',
+              fontWeight: 500,
+              boxShadow: '0 4px 16px rgba(0,0,0,0.18)',
+              zIndex: 100,
+              transition: 'opacity 0.2s',
+              pointerEvents: 'none'
+            }}
+            className="track-tooltip"
+            >Discover new jogging routes and stay motivated.</span>
+          </div>
+          <div className="feature-item slide-up delay-8" style={{position: 'relative'}}>
+            📊 Detailed statistics
+            <span style={{
+              visibility: 'hidden',
+              opacity: 0,
+              position: 'absolute',
+              left: '50%',
+              top: '110%',
+              transform: 'translateX(-50%)',
+              background: 'rgba(40,40,40,0.98)',
+              color: '#fff',
+              borderRadius: '8px',
+              padding: '8px 16px',
+              fontSize: '1rem',
+              fontWeight: 500,
+              boxShadow: '0 4px 16px rgba(0,0,0,0.18)',
+              zIndex: 100,
+              transition: 'opacity 0.2s',
+              pointerEvents: 'none'
+            }}
+            className="track-tooltip"
+            >View your progress and insights with interactive charts and stats.</span>
+          </div>
         </div>
       </section>
 
