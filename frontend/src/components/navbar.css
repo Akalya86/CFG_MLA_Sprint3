@@ -1,0 +1,37 @@
+
+/* New style for the minimal header background */
+.minimal-header {
+    /* Use a color that integrates better with the new dark background, 
+       or keep the dark blue if you want a subtle band at the top */
+    background-color: cadetblue;
+    box-shadow: none !important; /* Remove heavy shadow */
+    padding: 10px 50px; /* Padding on the sides */
+    /* Ensure height is determined by content */
+    height: auto; 
+    display: flex; /* Ensure logos align properly */
+    align-items: center;
+}
+
+/* 1. G3 Fitness Logo (Left) */
+.minimal-header .g3-nav-logo {
+    width: 150px; /* Large width */
+    height: 110px; /* Large height */
+    /* Adjust based on the actual size you want to maintain for G3 */
+}
+
+/* 2. Code First Girls Logo (Right) */
+/* We are replacing the old .cf-text with the new image class: .cfg-nav-logo */
+/* The .cf-logo-container holds the logo and uses ms-auto to push it right */
+.cfg-nav-logo {
+    /* Adjust height to align and fit within the header bar */
+    height: 40px; /* Set a fixed height that looks good next to the G3 logo */
+    width: 40px;
+    /* Reduce margin from the right edge */
+    margin-right: 0; 
+}
+
+/* Note on alignment: 
+   If the G3 logo is much larger than the header bar height, 
+   it may stretch the bar dramatically. The height: 40px for the CFG logo
+   is an estimate—adjust it until it looks right next to your G3 logo.
+*/

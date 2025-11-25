@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import { Button, Form, Alert } from 'react-bootstrap';
 import axios from 'axios';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 
 const Login = ({ onLogin }) => {
+  const navigate = useNavigate(); 
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -36,9 +37,14 @@ const Login = ({ onLogin }) => {
 
 
   return (
+
+     <><div className="home-link" onClick={() => navigate('/')}>
+      🏠 <span>Return Home</span>
+    </div>
+
     <div className="login-container">
 
-      <h2>Welcome Back</h2>
+        <h2 className="signup-title">Welcome Back</h2>
 
       {error && <Alert variant="danger">{error}</Alert>}
 
@@ -77,6 +83,7 @@ const Login = ({ onLogin }) => {
     Forgot Password? <Link to="/forgot-password">Forgot Password</Link>
 </p>
     </div>
+       </>
   );
 };
 

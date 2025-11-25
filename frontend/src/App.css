@@ -23,11 +23,25 @@ body {
 
 }
 
-#appLogo {
+/* #appLogo {
   width: 150px;
   height: 300px;
   margin-top: '160px';
   color: rgb(233, 231, 229);
+} */
+
+#fitLogo {
+  width: auto;            /* adjust size as needed */
+  height: 300px;
+  margin-top: -100px;
+  /*margin-bottom: 2px; */   /* space between icon and heading */
+  /* background: transparent; */
+  border: none;
+  filter: 
+    drop-shadow(-4px -4px 6px rgba(255, 255, 255, 0.25))
+    drop-shadow(0 10px 14px rgba(0, 0, 0, 0.55))
+    drop-shadow(0 0 4px rgba(0, 0, 0, 0.3))
+    contrast(1.15) brightness(1.05);
 }
 
 .App {
@@ -220,10 +234,10 @@ input#duration {
 }
 
 .transparent-input {
-  background-color: transparent !important;
+  background-color: whitesmoke !important;
   border: 1px solid #ccc !important;
   border-radius: 8px;
-  color: #fff !important;
+  color: black !important;
   transition: box-shadow 0.3s ease;
 }
 
@@ -289,7 +303,7 @@ nav a:hover {
 
   .login-container1 {
   width: 800px;
-  height: 800px;
+  height: 1000px;
   margin: 80px auto;
   padding: 30px;
   align-content: centre;  
@@ -329,4 +343,108 @@ nav a:hover {
 
 .login-container1 .form-group {
   margin-bottom: 20px;   /* adds space between fields */
+}
+
+.title-row {
+  position: relative;
+  display: flex;
+  justify-content: center;   /* centers the title */
+  align-items: center;
+  padding: 10px 20px;
+}
+
+.signup-title {
+  flex-grow: 1;
+  text-align: center;
+  margin: 0;
+}
+
+.home-link {
+ 
+   position: absolute;
+  right: 125px;      /* Pushes home icon to the far right */
+  cursor: pointer;
+  font-size: 25px;
+  color: salmon;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  
+  
+  
+}
+
+.home-link:hover {
+  color: #00b8e6;
+  transform: scale(1.05);
+}
+
+.g3-nav-logo {
+    width: 60px; /* ⬅️ ADJUST THIS VALUE (e.g., from 50px down to 40px) */
+    height: 60px; /* Keeps the logo proportional */
+    margin-left: 57px; 
+    filter: 
+      drop-shadow(-4px -4px 6px rgba(255, 255, 255, 0.25))
+      drop-shadow(0 10px 14px rgba(0, 0, 0, 0.55))
+      drop-shadow(0 0 4px rgba(0, 0, 0, 0.3))
+      contrast(1.15) brightness(1.05);
+}
+
+.cfg-nav-logo {
+  align-self: flex-start;
+  margin: 0 0 10px 450px; 
+  width: auto;
+  height: 100px;
+  filter: 
+    brightness(0) invert(1)
+    drop-shadow(0 0 10px rgba(0,255,255,0.6))
+    drop-shadow(0 6px 8px rgba(0,0,0,0.6))
+    contrast(1.15) brightness(1.05);
+}
+
+/* FORCE SIGNUP PAGE INPUTS TO LOOK CLEAN & WHITE */
+.login-container1 input,
+.login-container1 select,
+.login-container1 textarea {
+  background-color: white !important;
+  color: black !important;
+  border: 1px solid #ccc !important;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 16px;
+}
+
+/* Placeholder text */
+.login-container1 input::placeholder,
+.login-container1 select::placeholder {
+  color: #555 !important;
+}
+
+/* Label styling */
+.login-container1 label {
+  color: white !important;
+  font-weight: 600;
+}
+
+.login-container input,
+.login-container select,
+.login-container textarea {
+  background-color: white !important;
+  color: black !important;
+  border: 1px solid #ccc !important;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 16px;
+}
+
+/* Placeholder text */
+.login-container input::placeholder,
+.login-container select::placeholder {
+  color: #555 !important;
+}
+
+/* Label styling */
+.login-container label {
+  color: white !important;
+  font-weight: 600;
 }

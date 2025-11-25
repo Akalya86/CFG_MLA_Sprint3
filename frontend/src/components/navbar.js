@@ -1,42 +1,45 @@
+
 import React from 'react';
 import { Navbar, Nav } from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom';
+import fitlogo from '../img/fitness_nav.png';
+import logo from '../img/CFG_logo.png';
 
-const NavbarComponent = ({ onLogout }) => {
+// NOTE: We don't need { onLogout } here anymore if we move logout to the main page
+const MinimalNavbarComponent = ({ onLogout }) => {
+  // We'll keep navigate and onNavigate for potential future brand link use
   const navigate = useNavigate();
 
-  const onNavigate = (route) => {
-    console.log('Navigating to:', route);  
-    switch(route) {
-      case 'TrackExercise':
-        navigate('/trackExercise');
-        break;
-      case 'Statistics':
-        navigate('/statistics');
-        break;
-      case 'Journal':
-        navigate('/journal');
-        break;
-      default:
-        console.error('Invalid route:', route);
-    }
+  const handleBrandClick = () => {
+    // Navigate to the home/dashboard route when the logo is clicked
+    navigate('/trackExercisenew'); 
   };
+  
 
   return (
-    <Navbar className="nav-back custom-navbar" expand="lg">
-      <Navbar.Toggle aria-controls="basic-navbar-nav" />
-      <Navbar.Collapse id="basic-navbar-nav">
-        <Nav className="mr-auto">
-        <Nav>
-          <Nav.Link className="custom-nav-link" onClick={() => onNavigate('TrackExercise')}>Track New Exercise</Nav.Link>
-          <Nav.Link className="custom-nav-link" onClick={() => onNavigate('Statistics')}>Statistics</Nav.Link>
-          <Nav.Link className="custom-nav-link" onClick={() => onNavigate('Journal')}>Weekly Journal</Nav.Link>
-          <Nav.Link className="custom-nav-link" onClick={onLogout}>Logout</Nav.Link>
-        </Nav>
-        </Nav>
-      </Navbar.Collapse>
+    // We are changing the container class to something minimal
+    <Navbar className="minimal-header dark-blue-header" expand="lg" variant="dark"> 
+      
+      {/* G3 Logo on the left */}
+      <Navbar.Brand onClick={handleBrandClick} style={{cursor: 'pointer'}}>
+          <img 
+            src={fitlogo} 
+            alt="G3 Fitness Logo" 
+            className="g3-nav-logo" 
+          />
+      </Navbar.Brand>
+
+      {/* Placeholder for 'CODE FIRST GIRLS' on the right if needed, or remove completely */}
+      <div className="cf-logo-container ms-auto">
+              <img 
+                src={logo} 
+                alt="Code First Girls Logo" 
+                className="cfg-nav-logo" 
+              />
+          </div>
+
     </Navbar>
   );
 };
 
-export default NavbarComponent;
+export default MinimalNavbarComponent;

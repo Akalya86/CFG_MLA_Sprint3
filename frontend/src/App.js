@@ -17,6 +17,7 @@ import logo from './img/CFG_logo.png'; // Update the path to your logo file
 import background from './img/background.png';
 import ForgotPassword from './components/ForgotPassword';
 import ResetPassword from './components/ResetPassword';
+import TrackExerciseNew from './components/trackExerciseNew';
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -71,16 +72,16 @@ function App() {
 
         {/* <div className="componentContainer"> */}
           <Routes>
-            <Route path="/" element={isLoggedIn ? <Navigate to="/trackExercise" /> : <LandingPage />} />
+            <Route path="/" element={isLoggedIn ? <Navigate to="/trackExercisenew" /> : <LandingPage />} />
 
-            <Route path="/login" element={isLoggedIn ? <Navigate to="/trackExercise" /> : <Login onLogin={handleLogin} />} />
+            <Route path="/login" element={isLoggedIn ? <Navigate to="/trackExercisenew" /> : <Login onLogin={handleLogin} />} />
             <Route path="/forgot-password" element={<ForgotPassword />} />
             <Route path="/reset-password" element={<ResetPassword />} />
             <Route path="/signup" element={isLoggedIn ? <Navigate to="/" /> : <Signup onSignup={(username) => {
               setIsLoggedIn(true);
               setCurrentUser(username);
             }} />} />
-            <Route path="/trackExercise" element={isLoggedIn ? <TrackExercise currentUser={currentUser} /> : <Navigate to="/" />} />
+            <Route path="/trackExercisenew" element={isLoggedIn ? <TrackExerciseNew currentUser={currentUser} /> : <Navigate to="/" />} />
             <Route path="/statistics" element={isLoggedIn ? <Statistics currentUser={currentUser} /> : <Navigate to="/" />} />
             <Route path="/journal" element={isLoggedIn ? <Journal currentUser={currentUser} /> : <Navigate to="/" />} />
             {/* <Route path="/" element={isLoggedIn ? <Navigate to="/trackExercise" /> : <Navigate to="/login" />} /> */}
