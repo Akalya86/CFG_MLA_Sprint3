@@ -18,7 +18,7 @@
     /* CRITICAL: Subtle transparency (Frosted Glass Effect) */
     border-radius: 16px;
     /* background: rgba(250, 250, 250, 0.15); Light transparent background */
-    background: whitesmoke;
+    background: transparent;
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     box-shadow: 0 8px 25px rgba(0,0,0,0.3);

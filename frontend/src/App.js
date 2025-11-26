@@ -81,11 +81,9 @@ function App() {
               setIsLoggedIn(true);
               setCurrentUser(username);
             }} />} />
-            <Route path="/trackExercisenew" element={isLoggedIn ? <TrackExerciseNew currentUser={currentUser} /> : <Navigate to="/" />} />
-            <Route path="/statistics" element={isLoggedIn ? <Statistics currentUser={currentUser} /> : <Navigate to="/" />} />
-            <Route path="/journal" element={isLoggedIn ? <Journal currentUser={currentUser} /> : <Navigate to="/" />} />
-            {/* <Route path="/" element={isLoggedIn ? <Navigate to="/trackExercise" /> : <Navigate to="/login" />} /> */}
-            
+           <Route path="/trackExercisenew" element={isLoggedIn ? <TrackExerciseNew currentUser={currentUser} onLogout={handleLogout} /> : <Navigate to="/" />} />
+            <Route path="/statistics" element={isLoggedIn ? <Statistics currentUser={currentUser} onLogout={handleLogout} /> : <Navigate to="/" />} />
+            <Route path="/journal" element={isLoggedIn ? <Journal currentUser={currentUser} onLogout={handleLogout} /> : <Navigate to="/" />} />
           </Routes>
         {/* </div> */}
         <Footer />
