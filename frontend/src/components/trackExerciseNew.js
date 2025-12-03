@@ -41,7 +41,7 @@ const TrackExerciseNew = ({ currentUser, onLogout }) => {
         { type: 'Running', label: 'Run', icon: DirectionsRunIcon },
         { type: 'Cycling', label: 'Cycle', icon: BikeIcon },
         { type: 'Swimming', label: 'Swim', icon: PoolIcon },
-        { type: 'Weights', label: 'Weights', icon: FitnessCenterIcon },
+        { type: 'Gym', label: 'Gym', icon: FitnessCenterIcon },
         { type: 'Yoga', label: 'Yoga', icon: SpaIcon },
     ];
 

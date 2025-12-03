@@ -81,6 +81,9 @@ const TrackExercise = ({ currentUser }) => {
           <IconButton color={state.exerciseType === 'Other' ? "primary" : "default"} onClick={() => setState({ ...state, exerciseType: 'Other' })}>
             <OtherIcon fontSize="large" />
           </IconButton>
+          <IconButton color={state.exerciseType === 'Yoga' ? "primary" : "default"} onClick={() => setState({ ...state, exerciseType: 'Yoga' })}>
+            <OtherIcon fontSize="large" />
+          </IconButton>
         </div>
         <Form.Group controlId="description" style={{ marginBottom: '20px' }}>
           <Form.Label>Description:</Form.Label>

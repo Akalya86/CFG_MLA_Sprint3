@@ -7,7 +7,7 @@ const exerciseSchema = new Schema(
     exerciseType: {
       type: String,
       required: true,
-      enum: ['Running', 'Cycling', 'Swimming', 'Gym', 'Other', 'Skipping']
+      enum: ['Running', 'Cycling', 'Swimming', 'Gym', 'Other', 'Yoga', 'Skipping']
     },
     description: { type: String, required: false },
     duration: { 
