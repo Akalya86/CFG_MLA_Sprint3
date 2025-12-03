@@ -1,0 +1,42 @@
+.quote1 {
+  text-align: center;
+  color: #fff;
+  padding-top: 150px;
+  position: relative;
+  z-index: 1;
+}
+
+.quote1 h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  background: linear-gradient(90deg, #00e0ff, #ff6b6b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.quote1 p {
+  max-width: 600px;
+  margin: 0 auto 30px;
+  line-height: 1.6;
+  color: #ddd;
+}
+
+/* .btn-primary, .btn-secondary {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: linear-gradient(45deg, #00e0ff, #00ff88);
+  color: black;
+}
+
+.btn-secondary {
+  border: 2px solid #00e0ff;
+  color: #00e0ff;
+  margin-left: 10px;
+} */

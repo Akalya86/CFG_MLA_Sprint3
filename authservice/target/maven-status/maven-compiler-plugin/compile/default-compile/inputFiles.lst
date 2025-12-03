@@ -1,0 +1,8 @@
+C:\docker1\Group3-MLA-app\authservice\src\main\java\com\authservice\auth\model\User.java
+C:\docker1\Group3-MLA-app\authservice\src\main\java\com\authservice\auth\controller\AuthController.java
+C:\docker1\Group3-MLA-app\authservice\src\main\java\com\authservice\auth\model\ResetPasswordRequest.java
+C:\docker1\Group3-MLA-app\authservice\src\main\java\com\authservice\auth\repository\UserRepository.java
+C:\docker1\Group3-MLA-app\authservice\src\main\java\com\authservice\auth\model\ForgotPasswordRequest.java
+C:\docker1\Group3-MLA-app\authservice\src\main\java\com\authservice\auth\model\SignupRequest.java
+C:\docker1\Group3-MLA-app\authservice\src\main\java\com\authservice\auth\AuthApplication.java
+C:\docker1\Group3-MLA-app\authservice\src\main\java\com\authservice\auth\config\SecurityConfig.java

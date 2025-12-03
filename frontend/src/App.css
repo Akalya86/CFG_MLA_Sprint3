@@ -11,40 +11,141 @@ body, html, div, h1, h2, h3, p, button {
 
 body {
   line-height: 1;
-  color: #333; 
+  color: #6b4646;
+
+  background-image: url('./img/background.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+  text-align: 'center';
+  box-shadow: "0 4px 20px rgba(22, 19, 19, 0.5)";
+
 }
 
-#appLogo {
+/* #appLogo {
   width: 150px;
-  height: auto;
+  height: 300px;
+  margin-top: '160px';
+  color: rgb(233, 231, 229);
+} */
+
+#fitLogo {
+  width: auto;            /* adjust size as needed */
+  height: 300px;
+  margin-top: -100px;
+  /*margin-bottom: 2px; */   /* space between icon and heading */
+  /* background: transparent; */
+  border: none;
+  filter: 
+    drop-shadow(-4px -4px 6px rgba(255, 255, 255, 0.25))
+    drop-shadow(0 10px 14px rgba(0, 0, 0, 0.55))
+    drop-shadow(0 0 4px rgba(0, 0, 0, 0.3))
+    contrast(1.15) brightness(1.05);
 }
 
 .App {
   text-align: center;
-  max-width: 650px;
+  /* max-width: 500px;  */
+  width: auto;
+  height: auto;
   margin: auto;
   padding: 20px;
 }
 
 .appTitle h1 {
-  color: #F54996ff;
-  font-size: 36px;
-  margin: 40px 0 40px 0;
+
+  /* font-size: 50px;
+  color: navy;
+  font-family: 'Times New Roman', Times, serif;
+  text-transform: uppercase;
+  font-weight: 800; */
+  /* transform: perspective(300px) rotateX(20deg);
+  /* text-shadow: 0 5px 10px rgba(0,0,0,0.5); */
+  /* font-weight: 'bold'; */
+  /* margin: -30px 0 40px 0; */
+
+/* 
+  background: linear-gradient(
+    90deg,
+    #ff0000,
+    #ff7b00,
+    #ffee00,
+    #00ff00,
+    #00ffee,
+    #006aff,
+    #b300ff,
+    #ff00c8
+  ); */
+
+  /* -webkit-background-clip: text;
+  /* -webkit-text-fill-color: transparent; */
+  /* -webkit-text-stroke: 4px rgba(17, 4, 4, 0.4);
+
+
+  text-shadow:
+    0 0 15px #ff0000,
+    0 0 25px #ff7b00,
+    0 0 30px #ffee00,
+    0 0 40px #00ff00,
+    0 0 50px #00ffee,
+    0 0 60px #006aff,
+    0 0 70px #b300ff,
+    0 0 80px #ff00c8,
+    3px 3px 8px rgba(0, 0, 0, 0.8); */ 
+
+    /* 4px 4px 8px rgba(0, 0, 0, 0.7);
+    letter-spacing: 3px; */
+
+  
 }
 
-.appTitle {
+.appTitl h1:hover {
+  transform: scale(1.12);     /* Pop-up effect */
+  text-shadow:
+    0 0 25px #ff0000,
+    0 0 40px #ff7b00,
+    0 0 55px #ffee00,
+    0 0 70px #00ff00,
+    0 0 80px #00ffee,
+    0 0 100px #006aff,
+    0 0 110px #b300ff,
+    0 0 130px #ff00c8;
+}
+
+  /* transform: perspective(300px) rotateX(0deg) scale(1.05);
+  text-shadow:
+    0 0 20px #ff0000,
+    0 0 30px #ff7b00,
+    0 0 40px #ffee00,
+    0 0 50px #00ff00,
+    0 0 60px #00ffee,
+    0 0 70px #006aff,
+    0 0 80px #b300ff,
+    0 0 90px #ff00c8,
+    5px 5px 15px rgba(0, 0, 0, 0.9); */
+
+.appTitl {
   margin: 40px 0 40px 0;
   text-align: center;
 }
 
 form {
   margin-bottom: 20px;
+  width: 40%;
+  height: 60;
+  padding: auto;
+  /* text-align: center; */
+  /* align-items: center; */
+  margin: auto;
+  align-content: center;
+  color: transparent;
 }
 
 
 button.navigationButton {
-  background-color: #F54996ff; 
-  color: white; 
+  background-color: #F54996ff;
+  color: white;
   border: none;
   padding: 10px 20px;
   font-size: 16px;
@@ -65,8 +166,12 @@ p.successMessage {
 
 .componentContainer {
   padding: 30px;
-  background-color: #f0f0f0; 
-  border-radius: 5px; 
+  background-color: transparent;
+  max-width: 30%;
+  max-height: 30%;
+  margin: auto;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  border-radius: 5px;
 }
 
 .btn-primary {
@@ -75,8 +180,8 @@ p.successMessage {
 }
 
 .btn-primary:hover {
-  background-color: #f03087 !important; 
-  border-color: #F54996ff !important; 
+  background-color: #f03087 !important;
+  border-color: #F54996ff !important;
 }
 
 .btn-success {
@@ -85,13 +190,13 @@ p.successMessage {
 }
 
 .btn-success:hover {
-  background-color: #f03087 !important;  
-  border-color: #F54996ff !important; 
+  background-color: #f03087 !important;
+  border-color: #F54996ff !important;
 }
 
 input#duration {
-  width: 20%; 
-  margin: auto; 
+  width: 20%;
+  margin: auto;
 }
 
 .form-margin {
@@ -102,15 +207,18 @@ input#duration {
 .footer {
   text-align: center;
   padding: 10px;
-  font-size: 12px;
-  color: lightgrey;
+  font-size: 16px;
+  font-family: Arial, Helvetica, sans-serif;
+  color: white;
+  border-color: black;
+  font-style: bold;
   position: relative;
   bottom: 0;
   width: 100%;
 }
 
 .navbar {
-  background-color: #F54996;
+  background-color: cadetblue;
 }
 
 .navbar-nav {
@@ -123,4 +231,220 @@ input#duration {
 
 .signup {
   margin: 20px;
+}
+
+.transparent-input {
+  background-color: whitesmoke !important;
+  border: 1px solid #ccc !important;
+  border-radius: 8px;
+  color: black !important;
+  transition: box-shadow 0.3s ease;
+}
+
+.transparent-input:focus {
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+  border-color: #0a0a0a;
+}
+
+.navbar1 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 50px;
+  color: white;
+  position: relative;
+  z-index: 1;
+}
+
+nav a {
+  color: #fff;
+  margin: 0 15px;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+nav a:hover {
+  color: #00e0ff;
+}
+
+.signup-btn {
+  background: linear-gradient(45deg, #ff6b6b, #feca57);
+  padding: 8px 18px;
+  border-radius: 25px;
+  color: white;
+  font-weight: 600;
+}
+
+.login-btn {
+  background: linear-gradient(45deg, #2806eb, #5c97db);
+  padding: 8px 18px;
+  border-radius: 25px;
+  color: white;
+  font-weight: 600;
+}
+
+.login-container {
+  width: 500px;
+  height: 600px;
+  margin: 80px auto;
+  padding: 30px;
+  align-content: centre;  
+  align-self: center;
+  align-items: center;
+  border-radius: 16px;
+
+  background: rgba(250, 250, 250, 0.15);
+
+  display: flex;              /* CENTER EVERYTHING */
+  flex-direction: column;     
+  /* align-items: center;        /* CENTER HORIZONTALLY 
+  text-align: center;         CENTER TEXT */
+}
+
+  .login-container1 {
+  width: 800px;
+  height: 1000px;
+  margin: 80px auto;
+  padding: 30px;
+  align-content: centre;  
+  align-self: center;
+  align-items: center;
+  border-radius: 16px;
+  background: rgba(250, 250, 250, 0.15);
+
+  display: flex;              /* CENTER EVERYTHING */
+  flex-direction: column;     
+ 
+ 
+ 
+}
+
+.login-container h2 {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 25px;
+  background: linear-gradient(90deg, #ff00c8, #00e0ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.login-container1 h2 {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 25px;
+  background: linear-gradient(90deg, #ff00c8, #00e0ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.login-container .form-group {
+  margin-bottom: 20px;  
+}
+
+.login-container1 .form-group {
+  margin-bottom: 20px;   /* adds space between fields */
+}
+
+.title-row {
+  position: relative;
+  display: flex;
+  justify-content: center;   /* centers the title */
+  align-items: center;
+  padding: 10px 20px;
+}
+
+.signup-title {
+  flex-grow: 1;
+  text-align: center;
+  margin: 0;
+}
+
+.home-link {
+ 
+   position: absolute;
+  right: 125px;      /* Pushes home icon to the far right */
+  cursor: pointer;
+  font-size: 25px;
+  color: salmon;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  
+  
+  
+}
+
+.home-link:hover {
+  color: #00b8e6;
+  transform: scale(1.05);
+}
+
+.g3-nav-logo {
+    width: 60px; /* ⬅️ ADJUST THIS VALUE (e.g., from 50px down to 40px) */
+    height: 60px; /* Keeps the logo proportional */
+    margin-left: 57px; 
+    filter: 
+      drop-shadow(-4px -4px 6px rgba(255, 255, 255, 0.25))
+      drop-shadow(0 10px 14px rgba(0, 0, 0, 0.55))
+      drop-shadow(0 0 4px rgba(0, 0, 0, 0.3))
+      contrast(1.15) brightness(1.05);
+}
+
+.cfg-nav-logo {
+  align-self: flex-start;
+  margin: 0 0 10px 450px; 
+  width: auto;
+  height: 100px;
+  filter: 
+    brightness(0) invert(1)
+    drop-shadow(0 0 10px rgba(0,255,255,0.6))
+    drop-shadow(0 6px 8px rgba(0,0,0,0.6))
+    contrast(1.15) brightness(1.05);
+}
+
+
+.login-container1 input,
+.login-container1 select,
+.login-container1 textarea {
+  background-color: white !important;
+  color: black !important;
+  border: 1px solid #ccc !important;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 16px;
+}
+
+
+.login-container1 input::placeholder,
+.login-container1 select::placeholder {
+  color: #555 !important;
+}
+
+
+.login-container1 label {
+  color: white !important;
+  font-weight: 600;
+} 
+
+ .login-container input,
+.login-container select,
+.login-container textarea {
+  background-color: white !important;
+  color: black !important;
+  border: 1px solid #ccc !important;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 16px;
+}
+
+
+.login-container input::placeholder,
+.login-container select::placeholder {
+  color: #555 !important;
+}
+
+
+.login-container label {
+  color: white !important;
+  font-weight: 600;
 }

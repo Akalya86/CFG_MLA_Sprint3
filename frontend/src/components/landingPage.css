@@ -1,0 +1,139 @@
+.track-tooltip {
+}
+.feature-item:hover .track-tooltip {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+.track-tooltip {
+  /* Tooltip hidden by default */
+}
+.feature-item:hover .track-tooltip {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+/* BASE LAYOUT */
+.landing-wrapper {
+  min-height: 100vh;       /* Full screen height */
+  width: 100vw;
+  /* text-align: center; */
+  color: white;
+  display: flex;
+  flex-direction: column;
+  /* padding-top: 40px; */
+  /* align-items: center;     Center horizontally */
+  justify-content: flex-start;
+  box-sizing: border-box;
+  /* box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  border-radius: 5px; */
+  padding: 30px;
+  /* background-color: transparent; */
+  /* animation: backgroundZoom 6s ease-in-out forwards; */
+}
+
+BACKGROUND ZOOM-IN EFFECT
+@keyframes backgroundZoom {
+  from { background-size: 100%; }
+  to { background-size: 108%; }
+} 
+
+/* FADE-IN ANIMATION
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 1.2s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+.delay-1 { animation-delay: 0.4s; }
+.delay-2 { animation-delay: 0.8s; }
+.delay-3 { animation-delay: 0.5s !important; }
+.delay-4 { animation-delay: 0.6s !important; }
+.delay-5 { animation-delay: 0.7s !important; }
+.delay-6 { animation-delay: 0.8s !important; }
+.delay-7 { animation-delay: 0.9s !important; }
+.delay-8 { animation-delay: 1s !important; } */
+
+/* SLIDE-UP ANIMATION
+.slide-up {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: slideUp 1s ease-out forwards;
+}
+
+@keyframes slideUp {
+  to {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+/* APP TITLE NEON EFFECT */
+.appTitle h1 {
+  font-size: 50px;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-top: 40px;
+  background: linear-gradient(90deg, #00c6ff, #ff6b81);
+  
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+   animation: floatingGlow 3s ease-in-out infinite; 
+
+   /* text-shadow:
+    1px 1px 2px rgba(0, 0, 0, 0.6),
+    2px 2px 4px rgba(0, 0, 0, 0.5);  */
+
+    filter: drop-shadow(0 0 8px rgba(123, 170, 184, 0.4));
+    transition: transform 0.3s ease, filter 0.3s ease;
+
+
+}
+
+.appTitle h1:hover {
+  transform: perspective(300px) translateZ(25px) scale(1.08);
+
+  text-shadow:
+    0 10px 20px rgba(0, 198, 255, 0.35),
+    0 15px 30px rgba(255, 107, 129, 0.35),
+    0 20px 40px rgba(0,0,0,0.6);
+}
+
+
+/* FEATURES SECTION */
+.features {
+  margin: 120px 0;
+}
+
+.features h2 {
+  font-size: 2.4rem;
+  margin-bottom: 40px;
+  text-align: center;
+  animation: float3D 4s ease-in-out infinite;
+}
+
+/* FEATURES GRID WITH ANIMATION */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  padding: 0 20px;
+}
+
+/* FEATURE BOX HOVER ANIMATION */
+.feature-item {
+  /* background: rgba(233, 230, 90, 0.897); */
+  background: rgba(28, 31, 177, 0.1);
+  padding: 20px;
+  border-radius: 12px;
+  backdrop-filter: blur(5px);
+  transition: 0.3s ease;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.feature-item:hover {
+  transform: scale(1.08) translateY(-5px);
+  background: rgba(255,255,255,0.2);
+  box-shadow: 0 0 15px rgba(255,255,255,0.4);
+}
