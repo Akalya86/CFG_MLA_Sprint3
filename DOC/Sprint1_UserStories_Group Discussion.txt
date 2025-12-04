@@ -20,12 +20,12 @@ GIVEN when I already have user created
 WHEN I click on the option
 THEN I can reset the password
 
-To Do – 8th Oct 
+To Do â€“ 8th Oct 
 Activity tracking - Supriya
 Analytics - Thirtha
 Auth service - Moni
-Front end – Akalya
-Explore Options for New Microservice – Sunitha
+Front end â€“ Akalya
+Explore Options for New Microservice â€“ Sunitha
 User Stories Discussed
 1. Have Password rest link
 2. Have Dashboard
