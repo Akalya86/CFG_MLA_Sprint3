@@ -1,0 +1,48 @@
+User Story and acceptance Criteria
+Example
+
+User Story 1
+AS A private person
+I WANT to have my information secure
+SO THAT only I have access to personal data
+
+Acceptance criteria 1
+GIVEN I fill in my correct authentication details
+WHEN I click on login
+THEN I can see my information 
+
+User Story 2
+As a User
+I Want an option for Forget/Reset Password
+SO THAT I can change or retrieve the password as required
+Acceptance criteria 2
+GIVEN when I already have user created
+WHEN I click on the option
+THEN I can reset the password
+
+To Do – 8th Oct 
+Activity tracking - Supriya
+Analytics - Thirtha
+Auth service - Moni
+Front end – Akalya
+Explore Options for New Microservice – Sunitha
+User Stories Discussed
+1. Have Password rest link
+2. Have Dashboard
+3. Have Notification
+4. Classify suggestions for different people
+5. Calorie tracker
+6. Integration with external tools
+7. Hydration Notification
+8. Health Target
+9. Steps tracker
+10.  Graffiti popup
+11. Group Competition
+12. Integrate GPS (Google API)
+13. Options to add new activity
+14. BMI Calculator
+15. Suggestions based on BMI
+16. Post Achievements on Social Media
+17. Premium Subscriptions
+18. Vouchers as reward
+
