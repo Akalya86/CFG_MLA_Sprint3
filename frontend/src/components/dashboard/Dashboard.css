@@ -1,6 +1,6 @@
 .dashboard-content {
-  margin-left: 220px; /* Sidebar width */
-  padding: 20px;
+  margin-left: 0; /* Sidebar width */
+  padding: 0;
   background-color: #ffffff; /* Sets background to white */
   min-height: 100vh;         /* Ensures it stretches to the bottom of the screen */
   display: flex;
@@ -8,6 +8,7 @@
 }
 
 .cards-container {
+  width: 100%; 
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 20px;

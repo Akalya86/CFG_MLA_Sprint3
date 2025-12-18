@@ -73,21 +73,46 @@ function App() {
         {isLoggedIn && <NavbarComponent onLogout={handleLogout} />}
 
         {/* <div className="componentContainer"> */}
-          <Routes>
-            <Route path="/" element={isLoggedIn ? <Navigate to="/dashboard" /> : <LandingPage />} />
-            <Route path="/login" element={isLoggedIn ? <Navigate to="/dashboard" /> : <Login onLogin={handleLogin} />} />
-            <Route path="/forgot-password" element={<ForgotPassword />} />
-            <Route path="/reset-password" element={<ResetPassword />} />
-            <Route path="/signup" element={isLoggedIn ? <Navigate to="/" /> : <Signup onSignup={(username) => {
-              setIsLoggedIn(true);
-              setCurrentUser(username);
-            }} />} />
-            <Route path="/dashboard" element={isLoggedIn ? <DashboardLayout currentUser={currentUser} /> : <Navigate to="/" />} />
-            <Route index element={<Dashboard />} /> 
-            <Route path="/trackExercisenew" element={isLoggedIn ? <TrackExerciseNew currentUser={currentUser} onLogout={handleLogout} /> : <Navigate to="/" />} />
-            <Route path="/statistics" element={isLoggedIn ? <Statistics currentUser={currentUser} onLogout={handleLogout} /> : <Navigate to="/" />} />
-            <Route path="/journal" element={isLoggedIn ? <Journal currentUser={currentUser} onLogout={handleLogout} /> : <Navigate to="/" />} />
-          </Routes>
+<Routes>
+  {/* Public routes */}
+  <Route
+    path="/"
+    element={isLoggedIn ? <Navigate to="/dashboard" /> : <LandingPage />}
+  />
+  <Route
+    path="/login"
+    element={isLoggedIn ? <Navigate to="/dashboard" /> : <Login onLogin={handleLogin} />}
+  />
+  <Route path="/forgot-password" element={<ForgotPassword />} />
+  <Route path="/reset-password" element={<ResetPassword />} />
+  <Route
+    path="/signup"
+    element={
+      isLoggedIn ? (
+        <Navigate to="/" />
+      ) : (
+        <Signup
+          onSignup={(username) => {
+            setIsLoggedIn(true);
+            setCurrentUser(username);
+          }}
+        />
+      )
+    }
+  />
+
+  {/* Dashboard layout + nested routes */}
+  <Route
+    path="/dashboard"
+    element={isLoggedIn ? <DashboardLayout currentUser={currentUser} /> : <Navigate to="/" />}
+  >
+    <Route index element={<Dashboard />} />
+    <Route path="trackExercisenew" element={<TrackExerciseNew currentUser={currentUser} onLogout={handleLogout} />} />
+    <Route path="statistics" element={<Statistics currentUser={currentUser} onLogout={handleLogout} />} />
+    <Route path="journal" element={<Journal currentUser={currentUser} onLogout={handleLogout} />} />
+  </Route>
+</Routes>
+
         {/* </div> */}
         <Footer />
       </Router>
