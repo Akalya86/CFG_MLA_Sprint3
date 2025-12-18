@@ -4,6 +4,7 @@ import Quote from "./quote";
 import "./landingPage.css";
 import fitlogo from '../img/fitness_nav.png'; 
 import logo from '../img/CFG_logo.png'; 
+import feedbackData from '../data/feedbackData.json';
 
 export default function LandingPage() {
   return (
@@ -167,6 +168,25 @@ export default function LandingPage() {
             className="track-tooltip"
             >View your progress and insights with interactive charts and stats.</span>
           </div>
+        </div>
+      </section>
+
+      {/* User Feedbacks */}
+      <section id="feedbacks" className="feedback-section">
+        <h2>Happy Users</h2>
+        <div className="feedback-grid">
+          {feedbackData && feedbackData.map(f => (
+            <div className="feedback-card" key={f.id}>
+              <div className="feedback-left">
+                <img className="feedback-avatar" src={f.picture} alt={f.username} />
+                <div className="feedback-username">{f.username}</div>
+                <div className="feedback-stars">
+                    {'★'.repeat(f.stars)}{'☆'.repeat(5 - f.stars)}
+                </div>
+              </div>
+              <div className="feedback-text">{f.feedback}</div>
+            </div>
+          ))}
         </div>
       </section>
 

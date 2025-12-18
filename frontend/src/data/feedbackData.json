@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "picture": "https://via.placeholder.com/60/FF6B6B/ffffff?text=JD",
+    "username": "John Davis",
+    "stars": 5,
+    "feedback": "This fitness app transformed my workout routine! The tracking features are intuitive and the insights are incredibly helpful. Highly recommend!"
+  },
+  {
+    "id": 2,
+    "picture": "https://via.placeholder.com/60/4ECDC4/ffffff?text=SJ",
+    "username": "Sarah Johnson",
+    "stars": 4,
+    "feedback": "Great app overall! The exercise tracking is smooth and the statistics dashboard gives me clear insights into my progress. A few more features would be nice."
+  },
+  {
+    "id": 3,
+    "picture": "https://via.placeholder.com/60/45B7D1/ffffff?text=MR",
+    "username": "Michael Rodriguez",
+    "stars": 5,
+    "feedback": "Absolutely love it! The interface is clean, the app is fast, and it keeps me motivated with daily activity tracking. Best fitness app I've used."
+  },
+  {
+    "id": 4,
+    "picture": "https://via.placeholder.com/60/FFA07A/ffffff?text=EC",
+    "username": "Emily Chen",
+    "stars": 4,
+    "feedback": "Very helpful for staying on track with my fitness goals. The weekly journal feature is awesome for reflection. Would love to see social sharing options."
+  },
+  {
+    "id": 5,
+    "picture": "https://via.placeholder.com/60/98D8C8/ffffff?text=AP",
+    "username": "Alex Patel",
+    "stars": 5,
+    "feedback": "Fantastic app! The user experience is excellent and I love how easy it is to log activities. The stats visualization makes me want to exercise more!"
+  }
+]
