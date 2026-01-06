@@ -1,12 +1,35 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import Navbar1 from "./navbarheader";
 import Quote from "./quote";
 import "./landingPage.css";
 import fitlogo from '../img/fitness_nav.png'; 
 import logo from '../img/CFG_logo.png'; 
-import feedbackData from '../data/feedbackData.json';
 
 export default function LandingPage() {
+  const [feedbackData, setFeedbackData] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    const fetchFeedback = async () => {
+      try {
+        const response = await fetch('http://localhost:8080/api/feedback/all');
+        if (!response.ok) {
+          throw new Error('Failed to fetch feedback');
+        }
+        const data = await response.json();
+        setFeedbackData(data);
+      } catch (err) {
+        console.error('Error fetching feedback:', err);
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchFeedback();
+  }, []);
+
   return (
     <div className="landing-wrapper">
 
