@@ -328,7 +328,7 @@ const TrackExerciseNew = ({ currentUser, onLogout }) => {
                                 <Modal.Title>Add Activity</Modal.Title>
                             </Modal.Header>
                             <Modal.Body>
-                                <Form.Group className="mb-3">
+                                <Form.Group className="form-group mb-3">
                                     <Form.Label>Activity name</Form.Label>
                                     <Form.Control 
                                         value={newActivityName} 
