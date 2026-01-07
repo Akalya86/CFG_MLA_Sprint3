@@ -32,24 +32,25 @@ Discussing on the user stories
 
 13.	Adding Calorie tracker – linking to nutrients website to get calories for every food
 14.	Add a video clip for App feature
-15.	Time out issue on social media interaction
-16.	Make Signup page Type error free
+15.	Time out issue on social media interaction - Supriya
+16.	Make Signup page Type error free - Moni (Done)
 17.	Introducing GraphQL
 18.	Check feasibility for hosting the application online
 19.	Check feasibility for hosting the app on mobile
 20.	Add GPS 
 21.	Mobile OTP Authentication
-22.	Enable user to add a new activity
-23.	Adding user Feedback -  supriya
+22.	Enable user to add a new activity - Supriya (Done)
+23.	Adding user Feedback -  supriya (Done)
 24.	App tour video for new users
-25.	User able to edit their profile
-26.	Add Avatar or profile picture
+25.	User able to edit their profile - Moni 
+26.	Add Avatar or profile picture - Akalya 
 27.	Feasibility for user to join live video.
 28.	Hydration Tracker
 29.	Notification Alerts
 30.	Exercise and Nutrition suggestion based on BMI -  Supriya
 31.	Track step counts
 32. Landing page bottom button functionality after user signup - 
+
 
 
 
