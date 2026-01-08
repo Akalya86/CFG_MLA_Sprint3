@@ -24,7 +24,7 @@ Discussing on the user stories
 6.	Adding BMI Calculator - Moni
 7.	Explore Dashboard (Look and feel) - Akalya
 
-8.	Importing tickets from Jira to click up
+8.	Importing tickets from Jira to click up - supriya********
 9.	TDD 
 10.	BDD
 11.	CI
@@ -40,13 +40,18 @@ Discussing on the user stories
 20.	Add GPS 
 21.	Mobile OTP Authentication
 22.	Enable user to add a new activity
-23.	Adding user Feedback
+23.	Adding user Feedback -  supriya *********
 24.	App tour video for new users
 25.	User able to edit their profile
 26.	Add Avatar or profile picture
 27.	Feasibility for user to join live video.
 28.	Hydration Tracker
 29.	Notification Alerts
-30.	Exercise and Nutrition suggestion based on BMI
+30.	Exercise and Nutrition suggestion based on BMI -  Supriya
 31.	Track step counts
+32. Landing page bottom button functionality after user signup - 
+
+
+
+
 

@@ -16,7 +16,10 @@ app.use(express.json());
 // MongoDB connection
 mongoose
   .connect(mongoUri, { useNewUrlParser: true })
-  .then(() => console.log("MongoDB database connection established successfully"))
+  .then(() => {
+    console.log("MongoDB database connection established successfully");
+    seedDefaultActivities(); // Initialize default activities on startup
+  })
   .catch((error) => console.error("MongoDB connection error:", error));
 
 const connection = mongoose.connection;
@@ -26,9 +29,31 @@ connection.on('error', (error) => {
   console.error("MongoDB connection error:", error);
 });
 
+// Seed default activities if they don't exist
+const seedDefaultActivities = async () => {
+  const Activity = require('./models/activity.model');
+  const defaultActivities = ['Running', 'Cycling', 'Swimming', 'Gym', 'Yoga'];
+  
+  for (const actName of defaultActivities) {
+    try {
+      const exists = await Activity.findOne({ name: actName });
+      if (!exists) {
+        const activity = new Activity({ name: actName, icon: '' });
+        await activity.save();
+        console.log(`Created default activity: ${actName}`);
+      }
+    } catch (error) {
+      console.error(`Error seeding activity ${actName}:`, error);
+    }
+  }
+};
+
 // Routes
 const exercisesRouter = require('./routes/exercises');
 app.use('/exercises', exercisesRouter);
+// Activities route for available activity types
+const activitiesRouter = require('./routes/activities');
+app.use('/activities', activitiesRouter);
 
 // Error handling middleware
 app.use((err, req, res, next) => {

@@ -15,3 +15,6 @@ const api = axios.create({
 });
 
 export const trackExercise = payload => api.post(`/exercises/add`, payload);
+export const getActivities = () => api.get(`/activities`);
+export const addActivity = payload => api.post(`/activities/add`, payload);
+export const deleteActivity = name => api.delete(`/activities/delete/${encodeURIComponent(name)}`);

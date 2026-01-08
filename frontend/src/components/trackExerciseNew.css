@@ -71,6 +71,7 @@
     color: white; /* Ensure all default text inside is visible */
 }
 
+
 .card-title {
     color: #4DB5F4; /* Light Blue Title */
     margin-bottom: 40px;
@@ -81,23 +82,29 @@
 
 /* 5. Exercise Type Grid - FIXED ALIGNMENT */
 .exercise-types-grid {
-    display: flex;
-    justify-content: center; /* CRITICAL: Center the entire icon group */
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
     gap: 15px;
     margin-bottom: 40px;
+    width: 100%;
 }
 
+/* Ensure up to 5 items per row; items will wrap automatically when >5 */
 .exercise-option {
-    padding: 15px;
+    box-sizing: border-box;
+    padding: 12px 10px;
     border-radius: 8px;
-    flex-grow: 1;
+    min-height: 110px;
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
+    text-align: center;
     cursor: pointer;
     transition: all 0.2s;
     color: #ccc; /* Default color */
     border: 1px solid #444; /* Subtle border */
+    margin-bottom: 8px;
 }
 
 /* Selected Icon Style */
@@ -110,9 +117,40 @@
 }
 
 .exercise-option p {
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     margin-top: 8px;
     margin-bottom: 0;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}
+
+.add-activity-link {
+    font-size: 0.95rem;
+    color: #ccc;
+    text-decoration: underline;
+}
+
+.add-activity-link-disabled {
+    font-size: 0.95rem;
+    color: #888;
+    text-decoration: line-through;
+    cursor: not-allowed;
+}
+
+.exercise-icon {
+    font-size: 28px !important;
+    margin-bottom: 6px;
+}
+
+.exercise-icon-img {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    object-fit: cover;
+    margin-bottom: 6px;
 }
 
 /* 6. Input Fields and Date Picker - FIXED ALIGNMENT */
@@ -128,15 +166,15 @@
     margin-bottom: 25px; /* Keep consistent vertical spacing */
     color: #ccc;
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    align-items: stretch;
 }
 
 .tracking-form label {
     color: #ccc;
     font-weight: 400;
-    margin-bottom: 0px;
-    display: inline-block;
-    margin-right: 15px;
+    margin-bottom: 8px;
+    display: block;
 }
 
 .form-control, .react-datepicker__input-container input {
@@ -196,4 +234,210 @@
     color: #777;
     margin-top: 50px;
     font-size: 0.8rem;
+}
+
+/* Modal Styling - Add Activity Dialog */
+.add-activity-modal .modal-content {
+    background-color: #2a2a2a; /* CHANGE THIS to customize modal background color */
+    color: white;
+    border: 1px solid #444;
+}
+
+.add-activity-modal .modal-header {
+    background-color: #1f1f1f;
+    border-bottom: 1px solid #444;
+}
+
+.add-activity-modal .modal-body {
+    background-color: #2a2a2a;
+}
+
+.add-activity-modal .modal-footer {
+    background-color: #1f1f1f;
+    border-top: 1px solid #444;
+}
+
+.add-activity-modal .modal-title {
+    color: #4DB5F4;
+    font-weight: bold;
+}
+
+.add-activity-modal .form-label {
+    color: #ccc;
+}
+
+.add-activity-modal .form-control {
+    background-color: rgba(51, 51, 51, 0.4) !important;
+    color: white !important;
+    border: 1px solid rgba(68, 68, 68, 0.7) !important;
+}
+
+.add-activity-modal .form-control:focus {
+    background-color: rgba(51, 51, 51, 0.6) !important;
+    border-color: #4DB5F4 !important;
+    color: white !important;
+}
+
+.add-activity-modal .btn-close {
+    filter: invert(1);
+}
+
+/* Icon preview container */
+.icon-preview-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.icon-preview {
+    width: 60px;
+    height: 60px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 2px solid #4DB5F4;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+/* If icon-preview contains an SVG (Material icons), size it */
+.icon-preview svg, .pre-icon-comp svg, .exercise-icon svg {
+    width: 48px !important;
+    height: 48px !important;
+}
+
+/* Also ensure icon color is visible on dark modal */
+.icon-preview svg path, .pre-icon-comp svg path, .exercise-icon svg path {
+    fill: #fff !important;
+}
+
+.icon-select-btn {
+    color: #4DB5F4 !important;
+    border-color: #4DB5F4 !important;
+}
+
+.icon-select-btn:hover {
+    background-color: rgba(77, 181, 244, 0.1) !important;
+    border-color: #4DB5F4 !important;
+}
+
+/* Custom image icon display in activity grid */
+.exercise-icon-img {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+/* Predefined icons grid in modal */
+.predefined-icons-grid {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+.pre-icon {
+    width: 70px;
+    height: 90px;
+    border: 1px solid #444;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 6px;
+    color: #ccc;
+}
+.pre-icon.selected-pre {
+    border-color: #4DB5F4;
+    background-color: rgba(77,181,244,0.08);
+}
+.pre-icon-comp {
+    font-size: 28px !important;
+}
+.pre-icon-label {
+    font-size: 0.75rem;
+    margin-top: 6px;
+    color: #ccc;
+}
+
+/* Activity name autocomplete dropdown */
+.activity-suggestions-dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    background-color: rgba(51, 51, 51, 0.95);
+    border: 1px solid #4DB5F4;
+    border-radius: 6px;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 3000;
+    margin-top: 0;
+}
+
+.suggestion-item {
+    padding: 10px 12px;
+    cursor: pointer;
+    color: #ccc;
+    border-bottom: 1px solid rgba(68, 68, 68, 0.5);
+    transition: background-color 0.2s;
+}
+
+.suggestion-item:last-child {
+    border-bottom: none;
+}
+
+.suggestion-item:hover {
+    background-color: rgba(77, 181, 244, 0.2);
+    color: #4DB5F4;
+}
+
+/* Ensure dropdown is positioned relative to the modal input group */
+.add-activity-modal .form-group {
+    position: relative;
+}
+
+/* Hide text labels under the predefined icon tiles in modal */
+.pre-icon-label {
+    display: none;
+}
+
+/* Layout fixes: ensure form is constrained and inputs fill available width */
+.tracking-form {
+    max-width: 520px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+/* Force datepicker wrapper and inputs to fill width */
+.tracking-form .react-datepicker-wrapper {
+    width: 100%;
+    display: block;
+}
+
+.tracking-form .react-datepicker__input-container input,
+.tracking-form .form-control,
+.tracking-form input[type="number"] {
+    width: 100% !important;
+    box-sizing: border-box;
+}
+
+/* Make textarea taller and allow vertical resize */
+.tracking-form textarea.form-control {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Small visual tweak: ensure labels sit above inputs with consistent spacing */
+.tracking-form .input-group > label,
+.tracking-form .input-group > .form-label {
+    margin-bottom: 8px;
+}
+
+/* Ensure DatePicker's inline wrapper (if present) doesn't collapse */
+.react-datepicker__input-container {
+    width: 100%;
 }
