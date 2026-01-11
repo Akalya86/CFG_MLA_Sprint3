@@ -28,7 +28,9 @@ connection.on('error', (error) => {
 
 // Routes
 const exercisesRouter = require('./routes/exercises');
+const videoRouter = require('./routes/video');
 app.use('/exercises', exercisesRouter);
+app.use('/video', videoRouter);
 
 // Error handling middleware
 app.use((err, req, res, next) => {

@@ -11,13 +11,12 @@ import Login from './components/login';
 import Signup from './components/signup';
 import Journal from './components/journal';
 import LandingPage from './components/landingPage';
-// import Navbar1 from './components/navbarheader';
-// import Quote from './components/quote';
-import logo from './img/CFG_logo.png'; // Update the path to your logo file
+import logo from './img/CFG_logo.png';
 import background from './img/background.png';
 import ForgotPassword from './components/ForgotPassword';
 import ResetPassword from './components/ResetPassword';
 import TrackExerciseNew from './components/trackExerciseNew';
+import JoinSession from './components/JoinSession';
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -84,6 +83,8 @@ function App() {
            <Route path="/trackExercisenew" element={isLoggedIn ? <TrackExerciseNew currentUser={currentUser} onLogout={handleLogout} /> : <Navigate to="/" />} />
             <Route path="/statistics" element={isLoggedIn ? <Statistics currentUser={currentUser} onLogout={handleLogout} /> : <Navigate to="/" />} />
             <Route path="/journal" element={isLoggedIn ? <Journal currentUser={currentUser} onLogout={handleLogout} /> : <Navigate to="/" />} />
+            <Route path="/join-session" element={<JoinSession />} />
+            <Route path="/join-session/:sessionCode" element={<JoinSession />} />
           </Routes>
         {/* </div> */}
         <Footer />
