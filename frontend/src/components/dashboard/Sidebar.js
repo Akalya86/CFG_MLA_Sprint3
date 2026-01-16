@@ -12,7 +12,7 @@ export default function Sidebar() {
   useEffect(() => {
     if (location.pathname === "/dashboard") {
       setActive("Dashboard");
-    } else if (location.pathname === "/dashboard/trackExercisenew") {
+    } else if (location.pathname === "/dashboard/activities") {
       setActive("Activities");
     } else if (location.pathname === "/dashboard/statistics") {
       setActive("Reports");
@@ -25,7 +25,7 @@ export default function Sidebar() {
 
   const menuItems = [
     { name: "Dashboard", icon: HomeIcon, route: "/dashboard" },
-    { name: "Activities", icon: CheckBadgeIcon, route: "/dashboard/trackExercisenew" },
+    { name: "Activities", icon: CheckBadgeIcon, route: "/dashboard/activities" },
     { name: "Reports", icon: ChartBarSquareIcon, route: "/dashboard/statistics" },
     { name: "Profile", icon: UserIcon, route: "/profile" },
     { name: "Nutrition", icon: FireIcon, route: "/nutrition" },

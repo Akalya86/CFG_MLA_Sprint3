@@ -20,6 +20,7 @@ import ResetPassword from './components/ResetPassword';
 import TrackExerciseNew from './components/trackExerciseNew';
 import Dashboard from './components/dashboard/Dashboard';
 import DashboardLayout from './components/dashboard/DashboardLayout';
+import Activities from './components/dashboard/Activities';
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -110,6 +111,7 @@ function App() {
     <Route path="trackExercisenew" element={<TrackExerciseNew currentUser={currentUser} onLogout={handleLogout} />} />
     <Route path="statistics" element={<Statistics currentUser={currentUser} onLogout={handleLogout} />} />
     <Route path="journal" element={<Journal currentUser={currentUser} onLogout={handleLogout} />} />
+    <Route path="activities" element={<Activities currentUser={currentUser} onLogout={handleLogout} />} />
   </Route>
 </Routes>
 

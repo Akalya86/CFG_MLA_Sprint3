@@ -153,6 +153,31 @@
     margin-bottom: 6px;
 }
 
+/* Compact panel styles when embedded in Activities right column */
+.compact-panel, .compact-track-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #111827; /* dark text for readability on white background */
+}
+
+.exercise-selected-badge {
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.selected-right h3, .compact-track-form h3 {
+    color: #111827 !important;
+}
+
+.selected-right p, .compact-track-form p {
+    color: #374151 !important;
+}
+
+.selected-extra-icons svg {
+    border-radius: 6px;
+}
+
 /* 6. Input Fields and Date Picker - FIXED ALIGNMENT */
 
 /* CRITICAL: Constrain the form inputs section to a width and center it */
@@ -171,7 +196,7 @@
 }
 
 .tracking-form label {
-    color: #ccc;
+    color: #000000;
     font-weight: 400;
     margin-bottom: 8px;
     display: block;
@@ -220,7 +245,7 @@
     transition: background-color 0.2s;
     
     /* CRITICAL: Set width to match the centered input block and center the button */
-    width: 450px; 
+    width: 350px; 
     margin: 30px auto 0 auto; 
     display: block; /* Allows margin: auto to work */
 }
