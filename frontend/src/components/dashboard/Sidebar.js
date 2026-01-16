@@ -8,9 +8,9 @@ export default function Sidebar() {
   const [active, setActive] = useState("Dashboard");
 
   const menuItems = [
-    { name: "Dashboard", icon: HomeIcon },
-    { name: "Activities", icon: CheckBadgeIcon, route: "/trackExercisenew" },
-    { name: "Reports", icon: ChartBarSquareIcon, route: "/statistics" },
+    { name: "Dashboard", icon: HomeIcon, route: "/Dashboard.js" },
+    { name: "Activities", icon: CheckBadgeIcon, route: "trackExercisenew" },
+    { name: "Reports", icon: ChartBarSquareIcon, route: "statistics" },
     { name: "Profile", icon: UserIcon, route: "/profile" },
     { name: "Nutrition", icon: FireIcon, route: "/nutrition" },
   ];
