@@ -43,13 +43,14 @@ Discussing on the user stories
 23.	Adding user Feedback -  supriya (Done)
 24.	App tour video for new users
 25.	User able to edit their profile - Moni 
-26.	Add Avatar or profile picture - Akalya 
+26.	Add Avatar or profile picture - Akalya (Done)
 27.	Feasibility for user to join live video.
 28.	Hydration Tracker
 29.	Notification Alerts
 30.	Exercise and Nutrition suggestion based on BMI -  Supriya
 31.	Track step counts
 32. Landing page bottom button functionality after user signup - 
+
 
 
 
