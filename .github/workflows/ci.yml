@@ -1,4 +1,4 @@
-name: Basic CI/CD Pipeline
+name: GitHub CI/CD Pipeline
 
 on:
   push:
