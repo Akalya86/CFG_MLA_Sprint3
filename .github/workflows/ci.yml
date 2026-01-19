@@ -30,7 +30,14 @@ jobs:
         with:
           python-version: '3.9'
 
+
+
       # Frontend Build
+      - name: Clean frontend node_modules and lock file
+        run: |
+          rm -rf node_modules package-lock.json
+        working-directory: ./frontend
+
       - name: Install frontend dependencies
         working-directory: ./frontend
         run: npm install --legacy-peer-deps
