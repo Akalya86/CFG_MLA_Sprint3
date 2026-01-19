@@ -33,7 +33,7 @@ jobs:
       # Frontend Build
       - name: Install frontend dependencies
         working-directory: ./frontend
-        run: npm install
+        run: npm install --legacy-peer-deps
 
       - name: Build frontend
         working-directory: ./frontend
@@ -42,7 +42,7 @@ jobs:
       # Activity Tracking Build
       - name: Install activity-tracking dependencies
         working-directory: ./activity-tracking
-        run: npm install
+        run: npm install --legacy-peer-deps
 
       # Auth Service Build
       - name: Build authservice
