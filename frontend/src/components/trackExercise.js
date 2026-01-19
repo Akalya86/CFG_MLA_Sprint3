@@ -19,7 +19,7 @@ const TrackExercise = ({ currentUser }) => {
     date: new Date(),
   });
   const [message, setMessage] = useState('');
-
+ 
   const onSubmit = async (e) => {
     e.preventDefault();
 
