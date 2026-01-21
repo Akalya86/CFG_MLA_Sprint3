@@ -9,6 +9,12 @@ body, html, div, h1, h2, h3, p, button {
   vertical-align: baseline;
 }
 
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
 body {
   line-height: 1;
   color: #6b4646;
@@ -17,6 +23,7 @@ body {
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+  background-attachment: fixed;
   min-height: 100vh;
   text-align: 'center';
   box-shadow: "0 4px 20px rgba(22, 19, 19, 0.5)";
