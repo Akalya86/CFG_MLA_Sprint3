@@ -11,7 +11,8 @@ import Login from './components/login';
 import Signup from './components/signup';
 import Journal from './components/journal';
 import LandingPage from './components/landingPage';
-import logo from './img/CFG_logo.png';
+import RoutePath from './components/route';
+import logo from './img/CFG_logo.png'; 
 import background from './img/background.png';
 import ForgotPassword from './components/ForgotPassword';
 import ResetPassword from './components/ResetPassword';
@@ -85,6 +86,7 @@ function App() {
             <Route path="/journal" element={isLoggedIn ? <Journal currentUser={currentUser} onLogout={handleLogout} /> : <Navigate to="/" />} />
             <Route path="/join-session" element={<JoinSession />} />
             <Route path="/join-session/:sessionCode" element={<JoinSession />} />
+            <Route path="/route" element={<RoutePath />} />
           </Routes>
         {/* </div> */}
         <Footer />

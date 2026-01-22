@@ -1,0 +1,166 @@
+/* ---------------- ROOT FIX (MANDATORY) ----------------*/
+ html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+} 
+
+/* ---------------- PAGE LAYOUT ---------------- */
+.route-page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f5f5f5;
+}
+
+/* ---------------- HEADER ---------------- */
+.route-header {
+  padding: 14px;
+  background: linear-gradient(135deg, #1e3c72, #2a5298);
+  color: white;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+.route-header h2 {
+  margin: 0 0 8px 0;
+}
+
+/* ---------------- INPUTS ---------------- */
+.route-inputs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 8px;
+  align-items: flex-end;
+}
+
+.route-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.route-input-group label {
+  font-size: 12px;
+  font-weight: bold;
+  color: white;
+}
+
+.route-inputs input {
+  padding: 8px;
+  border-radius: 6px;
+  border: none;
+  width: 140px;
+}
+
+.route-inputs button {
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: none;
+  background: #ffcc00;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* ---------------- STATS ---------------- */
+.route-stats {
+  margin-top: 4px;
+  font-weight: bold;
+}
+
+/* ---------------- ACTION BUTTONS ---------------- */
+.route-actions {
+  margin-top: 8px;
+  display: flex;
+  gap: 10px;
+}
+
+.route-actions button {
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.route-actions button:nth-child(1) {
+  background: #4caf50;
+  color: white;
+}
+
+.route-actions button:nth-child(2) {
+  background: #03a9f4;
+  color: white;
+}
+
+.route-actions button:nth-child(3) {
+  background: #ff9800;
+  color: white;
+}
+
+.route-actions button:nth-child(4) {
+  background: #f44336;
+  color: white;
+}
+
+/* ---------------- MAP CONTAINER ---------------- */
+.route-map-wrapper {
+  flex: 1;
+  min-height: 0; /* 🔑 THIS FIXES TILE BREAKING */
+  height: 100%;
+}
+
+/* ---------------- LEAFLET MAP ---------------- */
+.route-map {
+  height: 100%;
+  width: 100%;
+}
+
+/* ---------------- LEAFLET CORE FIXES ---------------- */
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  /* background: #eaeaea; */
+}
+
+
+/* Fade tiles so route stands out (optional but recommended) */
+.leaflet-tile {
+  filter: grayscale(70%) brightness(92%) contrast(90%);
+}
+
+/* ---------------- PARKS LIST STYLING ---------------- */
+.parks-list {
+  margin-top: 12px;
+  background: #fff;
+  padding: 8px 12px;
+  border-radius: 6px;
+  max-height: 200px;
+  overflow-y: auto;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.parks-list h3 {
+  margin: 0 0 8px 0;
+  font-size: 14px;
+  color: #333;
+}
+
+.park-item {
+  padding: 8px 10px;
+  margin: 6px 0;
+  background: #f0f8ff;
+  border-left: 4px solid #4CAF50;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 13px;
+}
+
+.park-item:hover {
+  background: #e0f0ff;
+  transform: translateX(4px);
+}
+
+.park-item strong {
+  color: #1e3c72;
+}

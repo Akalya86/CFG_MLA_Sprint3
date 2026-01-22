@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { Button, Form, Alert } from 'react-bootstrap';
 import axios from 'axios';
 import { Link, useNavigate } from 'react-router-dom';
-
 const Signup = ({ onSignup }) => {
   const navigate = useNavigate();  
   const [formData, setFormData] = useState({ title: '', firstname: '' , lastname: '' ,gender: '' ,username: '', password: '' , email: '' });
