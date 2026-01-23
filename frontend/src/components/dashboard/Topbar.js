@@ -61,7 +61,7 @@ const Topbar = ({ currentUser }) => {
     <div className="topbar">
       {/* Left: Greeting */}
       <div className="greeting">
-        <h2>Hello, <span className="userName">{currentUser}</span></h2>
+        <h2>Hello, <span className="userName">{currentUser?.username || "Guest"}</span></h2>
       </div>
 
       {/* Right: Notification + Profile */}

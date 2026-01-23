@@ -1,0 +1,35 @@
+.inline-field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+}
+
+.label {
+  font-weight: 600;
+  color: #000000;
+  margin-bottom: 0.25rem;
+}
+
+input, select {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  color: #1976d2; /* values in blue */
+}
+
+input[readOnly], select[disabled] {
+  background-color: #e9ecef;
+  cursor: not-allowed;
+}
+
+.error {
+  color: red;
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+}
+
+.success {
+  color: green;
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+}
