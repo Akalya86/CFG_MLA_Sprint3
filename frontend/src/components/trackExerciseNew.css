@@ -1,7 +1,7 @@
 /* 1. Global Page Background */
 .track-exercise-page.dark-bg {
     /* Assuming a very dark background is set in a global CSS or App.css */
-    /* background-color: #1a1a1a; */ 
+    background-color: #1a1a1a; 
     min-height: 100vh; 
     padding: 30px 0;
     display: flex;
@@ -13,7 +13,7 @@
 .tracking-card-main {
     margin-top: 100px;
     width: 100%;
-    max-width: 830px; /* Wider card */
+    max-width: 830px;
     
     /* CRITICAL: Subtle transparency (Frosted Glass Effect) */
     border-radius: 16px;
@@ -91,7 +91,7 @@
 
 .title-with-action .card-title {
     margin-bottom: 0;
-}
+} 
 
 .go-live-link {
     color: #FFA500;

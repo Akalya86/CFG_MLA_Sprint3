@@ -68,7 +68,7 @@
     border-radius: 12px;
     overflow: hidden;
     background-color: #000;
-    aspect-ratio: 16 / 9;
+    height: 360px;
     box-shadow: 0 10px 30px rgba(77, 181, 244, 0.2);
 }
 
@@ -285,7 +285,7 @@
 }
 
 .host-feed {
-    grid-column: 1 / -1;
+    grid-column: 1;
     max-height: 350px;
 }
 

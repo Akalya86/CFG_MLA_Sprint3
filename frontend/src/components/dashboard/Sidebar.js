@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { HomeIcon, CheckBadgeIcon, ChartBarSquareIcon, UserIcon, FireIcon } from "@heroicons/react/24/outline";
+import { HomeIcon, CheckBadgeIcon, ChartBarSquareIcon, UserIcon, FireIcon, MapPinIcon, VideoCameraIcon } from "@heroicons/react/24/outline";
 import { useNavigate, useLocation } from "react-router-dom";
 import "./Sidebar.css";
 
@@ -20,6 +20,10 @@ export default function Sidebar() {
       setActive("Profile");
     } else if (location.pathname === "/nutrition") {
       setActive("Nutrition");
+    } else if (location.pathname === "/route") {
+      setActive("Route");
+    } else if (location.pathname === "/go-live") {
+      setActive("Go Live");
     }
   }, [location.pathname]);
 
@@ -27,6 +31,8 @@ export default function Sidebar() {
     { name: "Dashboard", icon: HomeIcon, route: "/dashboard" },
     { name: "Activities", icon: CheckBadgeIcon, route: "/dashboard/activities" },
     { name: "Reports", icon: ChartBarSquareIcon, route: "/dashboard/statistics" },
+    { name: "Go Live", icon: VideoCameraIcon, route: "/go-live" },
+    { name: "Route", icon: MapPinIcon, route: "/route" },
     { name: "Profile", icon: UserIcon, route: "/profile" },
     { name: "Nutrition", icon: FireIcon, route: "/nutrition" },
   ];

@@ -22,7 +22,7 @@ import 'react-datepicker/dist/react-datepicker.css';
 import './trackExerciseNew.css';
 import { useNavigate } from 'react-router-dom';
 
-// ⬅️ CRITICAL: Accept onLogout prop here, as the logout button is now inside this page
+// CRITICAL: Accept onLogout prop here, as the logout button is now inside this page
 const TrackExerciseNew = ({ currentUser, onLogout, mode = 'full', initialExerciseType = '' }) => { 
     const [state, setState] = useState({
         // Renamed 'Gym' to 'Weights' and added 'Yoga' for the new icons
@@ -874,7 +874,7 @@ const TrackExerciseNew = ({ currentUser, onLogout, mode = 'full', initialExercis
                             }}
                             className="end-call-btn"
                         >
-                            End Call
+                    
                         </Button>
                     </div>
 

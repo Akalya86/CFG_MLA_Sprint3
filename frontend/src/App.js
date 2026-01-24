@@ -17,6 +17,7 @@ import background from './img/background.png';
 import ForgotPassword from './components/ForgotPassword';
 import ResetPassword from './components/ResetPassword';
 import TrackExerciseNew from './components/trackExerciseNew';
+import GoLive from './components/GoLive';
 import Dashboard from './components/dashboard/Dashboard';
 import DashboardLayout from './components/dashboard/DashboardLayout';
 import Activities from './components/dashboard/Activities';
@@ -83,12 +84,17 @@ function App() {
               setIsLoggedIn(true);
               setCurrentUser(username);
             }} />} />
-            <Route path="/dashboard" element={isLoggedIn ? <DashboardLayout currentUser={currentUser} onLogout={handleLogout} /> : <Navigate to="/" />} />
-            <Route index element={<Dashboard />} />
-             <Route path="trackExercisenew" element={<TrackExerciseNew currentUser={currentUser} onLogout={handleLogout} />} />
-            <Route path="/statistics" element={isLoggedIn ? <Statistics currentUser={currentUser} onLogout={handleLogout} /> : <Navigate to="/" />} />
-            <Route path="/journal" element={isLoggedIn ? <Journal currentUser={currentUser} onLogout={handleLogout} /> : <Navigate to="/" />} />
-             <Route path="activities" element={<Activities currentUser={currentUser} onLogout={handleLogout} />} />
+            
+            <Route path="/dashboard" element={isLoggedIn ? <DashboardLayout currentUser={currentUser} onLogout={handleLogout} /> : <Navigate to="/" />}>
+              <Route index element={<Dashboard />} />
+              <Route path="trackExercisenew" element={<TrackExerciseNew currentUser={currentUser} onLogout={handleLogout} />} />
+              <Route path="statistics" element={<Statistics currentUser={currentUser} onLogout={handleLogout} />} />
+              <Route path="journal" element={<Journal currentUser={currentUser} onLogout={handleLogout} />} />
+              <Route path="activities" element={<Activities currentUser={currentUser} onLogout={handleLogout} />} />
+            </Route>
+            
+            <Route path="/route" element={isLoggedIn ? <RoutePath /> : <Navigate to="/" />} />
+            <Route path="/go-live" element={isLoggedIn ? <GoLive currentUser={currentUser} onLogout={handleLogout} /> : <Navigate to="/" />} />
           </Routes>
         {/* </div> */}
         <Footer />

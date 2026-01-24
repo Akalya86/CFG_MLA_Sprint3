@@ -445,7 +445,7 @@ export default function RoutePath() {
   return (
     <div className="route-page">
       <div className="route-header">
-        <h2>🏃 Fitness Route & GPS Tracker</h2>
+        <h2>🏃 Find and track your path</h2>
 
         <div className="route-inputs">
           <div className="route-input-group">

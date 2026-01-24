@@ -137,7 +137,7 @@
 }
 
 .no-activities {
-  grid-column: 1 / -1;
+  grid-column: 1;
   text-align: center;
   padding: 60px 20px;
   color: #9ca3af;
