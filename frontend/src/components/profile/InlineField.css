@@ -1,0 +1,48 @@
+.inline-field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+}
+
+.label {
+  font-weight: 600;
+  color: #000000;
+  margin-bottom: 0.25rem;
+}
+
+input, select {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  color: #1976d2; /* values in blue */
+  transition: border-color 0.2s ease-in-out;
+}
+
+input[readOnly], select[disabled] {
+  background-color: #e9ecef;
+  cursor: not-allowed;
+}
+
+/* Error state */
+.inline-input.has-error {
+  border-color: #e74c3c; /* red border */
+}
+
+/* Success state */
+.inline-input.has-success {
+  border-color: #2ecc71; /* green border */
+}
+
+.error-text,
+.error {
+  color: #e74c3c;
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+}
+
+.success-text,
+.success {
+  color: #2ecc71;
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+}

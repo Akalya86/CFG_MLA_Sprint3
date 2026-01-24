@@ -1,0 +1,39 @@
+package com.authservice.auth.service;
+
+import com.authservice.auth.model.Profile;
+import com.authservice.auth.model.User;
+import com.authservice.auth.repository.UserRepository;
+import org.springframework.stereotype.Service;
+
+@Service
+public class ProfileService {
+
+    private final UserRepository userRepository;
+
+    public ProfileService(UserRepository userRepository) {
+        this.userRepository = userRepository;
+    }
+
+    // ✅ Fetch profile by userId
+    public Profile getProfileByUserId(String userId) {
+        User user = userRepository.findById(userId).orElse(null);
+        if (user != null && user.getProfile() != null) {
+            user.getProfile().calculateBMI(); // compute BMI before returning
+            return user.getProfile();
+        }
+        return null;
+    }
+
+    // ✅ Update profile
+    public Profile updateProfile(String userId, Profile profile) {
+        User user = userRepository.findById(userId).orElse(null);
+        if (user != null) {
+            profile.calculateBMI(); // compute BMI before saving
+            user.setProfile(profile);
+            user.setProfileCompleted(true);
+            userRepository.save(user);
+            return user.getProfile();
+        }
+        return null;
+    }
+}

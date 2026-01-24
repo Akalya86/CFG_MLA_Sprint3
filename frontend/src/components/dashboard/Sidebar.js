@@ -16,7 +16,7 @@ export default function Sidebar() {
       setActive("Activities");
     } else if (location.pathname === "/dashboard/statistics") {
       setActive("Reports");
-    } else if (location.pathname === "/profile") {
+    } else if (location.pathname === "/dashboard/profile/view") {
       setActive("Profile");
     } else if (location.pathname === "/nutrition") {
       setActive("Nutrition");
@@ -33,7 +33,7 @@ export default function Sidebar() {
     { name: "Reports", icon: ChartBarSquareIcon, route: "/dashboard/statistics" },
     { name: "Go Live", icon: VideoCameraIcon, route: "/go-live" },
     { name: "Route", icon: MapPinIcon, route: "/route" },
-    { name: "Profile", icon: UserIcon, route: "/profile" },
+    { name: "Profile", icon: UserIcon, route: "/dashboard/profile/view" },
     { name: "Nutrition", icon: FireIcon, route: "/nutrition" },
   ];
 

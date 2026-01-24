@@ -4,7 +4,15 @@ import axios from 'axios';
 import { Link, useNavigate } from 'react-router-dom';
 const Signup = ({ onSignup }) => {
   const navigate = useNavigate();  
-  const [formData, setFormData] = useState({ title: '', firstname: '' , lastname: '' ,gender: '' ,username: '', password: '' , email: '' });
+  const [formData, setFormData] = useState({
+    title: '',
+    firstname: '',
+    lastname: '',
+    gender: '',
+    username: '',
+    password: '',
+    email: ''
+  });
   const [error, setError] = useState('');
 
   const handleInputChange = (e) => {
@@ -12,66 +20,64 @@ const Signup = ({ onSignup }) => {
     setFormData((prevData) => ({ ...prevData, [name]: value }));
   };
 
-
   const handleSignup = async (e) => {
     e.preventDefault();
+
+    // ✅ Basic validations
     if (!formData.email.includes('@')) {
-    alert('Please enter a valid email address');
-    return;
+      alert('Please enter a valid email address');
+      return;
     }
-
     if (!formData.username || formData.username.trim().length < 3) {
-    alert('Username must be at least 3 characters');
-    return;
+      alert('Username must be at least 3 characters');
+      return;
     }
-
     if (!formData.password || formData.password.length < 6) {
-    alert('Password must be at least 6 characters');
-    return;
+      alert('Password must be at least 6 characters');
+      return;
     }
 
     setError('');
 
     try {
-        const response = await axios.post('http://localhost:8080/api/auth/signup', formData);
+      const response = await axios.post('http://localhost:8080/api/auth/signup', formData);
 
-        if (response.data === 'User registered successfully!') {
-            console.log('User registered successfully');
-            onSignup(formData.username); 
-        } else {
-            setError(response.data);
-        }
+      if (response.status === 200) {
+        // Expect backend to return { id, username, email }
+        const user = response.data;
+
+        // Fallback if backend only returns a message
+        const userObj = {
+          id: user.id || Date.now(),
+          username: user.username || formData.username,
+        };
+
+        onSignup(userObj);
+        navigate('/'); // redirect after signup
+      } else {
+        setError(response.data);
+      }
     } catch (error) {
-        console.error('Error during registration', error);
-        setError(error.response?.data || 'An error occurred during registration. Please try again.');
+      console.error('Error during registration', error);
+      setError(error.response?.data || 'An error occurred during registration. Please try again.');
     }
   };
 
-
   return (
-   
-       <><div className="home-link" onClick={() => navigate('/')}>
-      🏠 <span>Return Home</span>
-    </div>
+    <>
+      <div className="home-link" onClick={() => navigate('/')}>
+        🏠 <span>Return Home</span>
+      </div>
     
-    <div className="login-container1">
-
-
-
-
-
+      <div className="login-container1">
         <div className="title-row">
           <h2 className="signup-title">Create an Account</h2>
-          {/* <div className="home-link" onClick={() => navigate('/')}>
-     🏠 <span>Return Home</span>
-     </div> */}
         </div>
-
-
 
         {error && <Alert variant="danger">{error}</Alert>}
 
-        <Form onSubmit={handleSignup} style = {{ width: '60%', margin: '0 auto' }}>
+        <Form onSubmit={handleSignup} style={{ width: '60%', margin: '0 auto' }}>
+          {/* Title */}
           <Form.Group controlId="formBasicTitle" style={{ marginBottom: "22px" }}>
             <Form.Label>Title</Form.Label>
             <Form.Control
@@ -80,7 +86,6 @@ const Signup = ({ onSignup }) => {
               value={formData.title}
               onChange={handleInputChange}
               required
-              
             >
               <option value=""> Select Title </option>
               <option value="Mr">Mr.</option>
@@ -91,6 +96,7 @@ const Signup = ({ onSignup }) => {
             </Form.Control>
           </Form.Group>
 
+          {/* First Name */}
           <Form.Group controlId="formBasicFirstName" style={{ marginBottom: "22px" }}>
             <Form.Label>First Name</Form.Label>
             <Form.Control
@@ -99,9 +105,11 @@ const Signup = ({ onSignup }) => {
               name="firstname"
               value={formData.firstname}
               onChange={handleInputChange}
-              required />
+              required
+            />
           </Form.Group>
 
+          {/* Last Name */}
           <Form.Group controlId="formBasicLastName" style={{ marginBottom: "22px" }}>
             <Form.Label>Last Name</Form.Label>
             <Form.Control
@@ -110,9 +118,11 @@ const Signup = ({ onSignup }) => {
               name="lastname"
               value={formData.lastname}
               onChange={handleInputChange}
-              required />
+              required
+            />
           </Form.Group>
 
+          {/* Gender */}
           <Form.Group controlId="formBasicGender" style={{ marginBottom: "22px" }}>
             <Form.Label>Gender</Form.Label>
             <Form.Control
@@ -130,6 +140,7 @@ const Signup = ({ onSignup }) => {
             </Form.Control>
           </Form.Group>
 
+          {/* Username */}
           <Form.Group controlId="formBasicUsername" style={{ marginBottom: "22px" }}>
             <Form.Label>Username</Form.Label>
             <Form.Control
@@ -138,11 +149,11 @@ const Signup = ({ onSignup }) => {
               name="username"
               value={formData.username}
               onChange={handleInputChange}
-              required />
+              required
+            />
           </Form.Group>
 
-
-
+          {/* Password */}
           <Form.Group controlId="formBasicPassword" style={{ marginBottom: "22px" }}>
             <Form.Label>Password</Form.Label>
             <Form.Control
@@ -151,9 +162,11 @@ const Signup = ({ onSignup }) => {
               name="password"
               value={formData.password}
               onChange={handleInputChange}
-              required />
+              required
+            />
           </Form.Group>
 
+          {/* Email */}
           <Form.Group controlId="formBasicEmail" style={{ marginBottom: "22px" }}>
             <Form.Label>Email address</Form.Label>
             <Form.Control
@@ -162,20 +175,21 @@ const Signup = ({ onSignup }) => {
               name="email"
               value={formData.email}
               onChange={handleInputChange}
-              required />
+              required
+            />
           </Form.Group>
 
           <Button variant="primary" type="submit" className="login-btn" style={{ marginTop: '20px' }}>
             Signup
           </Button>
         </Form>
+
         <p style={{ marginTop: "25px", color: 'white' }}>
           Already have an account? <Link to="/login">Login</Link>
         </p>
-      </div></>
-     
+      </div>
+    </>
   );
-  
 };
 
 export default Signup;
