@@ -20,10 +20,10 @@ export default function Sidebar() {
       setActive("Profile");
     } else if (location.pathname === "/nutrition") {
       setActive("Nutrition");
-    } else if (location.pathname === "/route") {
-      setActive("Route");
-    } else if (location.pathname === "/go-live") {
-      setActive("Go Live");
+    } else if (location.pathname === "/dashboard/route") {
+      setActive("Map Routes");
+    } else if (location.pathname === "/dashboard/go-live") {
+      setActive("Video Live");
     }
   }, [location.pathname]);
 
@@ -31,8 +31,8 @@ export default function Sidebar() {
     { name: "Dashboard", icon: HomeIcon, route: "/dashboard" },
     { name: "Activities", icon: CheckBadgeIcon, route: "/dashboard/activities" },
     { name: "Reports", icon: ChartBarSquareIcon, route: "/dashboard/statistics" },
-    { name: "Go Live", icon: VideoCameraIcon, route: "/go-live" },
-    { name: "Route", icon: MapPinIcon, route: "/route" },
+    { name: "Video Live", icon: VideoCameraIcon, route: "/dashboard/go-live" },
+    { name: "Map Routes", icon: MapPinIcon, route: "/dashboard/route" },
     { name: "Profile", icon: UserIcon, route: "/dashboard/profile/view" },
     { name: "Nutrition", icon: FireIcon, route: "/nutrition" },
   ];

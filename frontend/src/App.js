@@ -16,7 +16,6 @@ import logo from './img/CFG_logo.png';
 import background from './img/background.png';
 import ForgotPassword from './components/ForgotPassword';
 import ResetPassword from './components/ResetPassword';
-import TrackExerciseNew from './components/trackExerciseNew';
 import GoLive from './components/GoLive';
 import Dashboard from './components/dashboard/Dashboard';
 import DashboardLayout from './components/dashboard/DashboardLayout';
@@ -91,10 +90,10 @@ function App() {
             {/* Profile routes inside dashboard only */}
             <Route path="profile/view" element={<ProfileView currentUser={currentUser} />} />
             <Route path="profile/edit" element={<ProfileEdit currentUser={currentUser} />} />
-
-             <Route path="/route" element={isLoggedIn ? <RoutePath currentUser={currentUser} onLogout={handleLogout} /> : <Navigate to="/" />} />
-             <Route path="/go-live" element={isLoggedIn ? <GoLive currentUser={currentUser} onLogout={handleLogout} /> : <Navigate to="/" />} />
+            <Route path="route" element={<RoutePath currentUser={currentUser} onLogout={handleLogout} />} />
+            <Route path="go-live" element={<GoLive currentUser={currentUser} onLogout={handleLogout} />} />
           </Route>
+     
         </Routes>
 
         <Footer />
