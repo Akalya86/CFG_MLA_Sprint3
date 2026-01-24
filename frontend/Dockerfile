@@ -1,10 +1,14 @@
 # Build stage
-FROM node:14 AS build
+FROM node:18 AS build
 
 WORKDIR /app
 
+# Install dependencies first (cached when package files don't change)
 COPY package*.json ./
-RUN npm install
+# Use npm ci for reproducible installs and include legacy peer deps flag
+RUN npm ci --legacy-peer-deps --silent
+
+# Copy source and build
 COPY . .
 RUN npm run build
 

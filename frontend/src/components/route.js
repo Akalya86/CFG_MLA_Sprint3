@@ -153,9 +153,11 @@ function ParkMarker({ park, distance, onSelect }) {
     >
       <Popup>
         <div style={{ textAlign: "center" }}>
-          <strong>{park.name}</strong>
+          <strong style={{ color: "black", fontSize: "16px" }}>{park.name}</strong>
           <br />
-          Distance: {distance.toFixed(4)} km
+          <div style={{ color: "black", fontSize: "15px", marginTop: "6px" }}>
+            Distance: {distance.toFixed(4)} km
+          </div>
           <br />
           <button
             onClick={() => onSelect(park)}

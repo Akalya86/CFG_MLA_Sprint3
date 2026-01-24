@@ -29,3 +29,6 @@ export const sendVideoInvitations = async (sessionCode, videoTitle, emails) => {
         return { status: 200, data: { message: 'Invitations queued for sending' } };
     }
 };
+export const getActivities = () => api.get(`/activities`);
+export const addActivity = payload => api.post(`/activities/add`, payload);
+export const deleteActivity = name => api.delete(`/activities/delete/${encodeURIComponent(name)}`);

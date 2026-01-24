@@ -16,8 +16,8 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
         http
                 .cors().and() // Enable CORS (configure this based on your requirements)
                 .csrf().disable() // Disable CSRF (enable and configure this in production)
-                .authorizeRequests()
-                .antMatchers("/api/auth/signup", "/api/auth/login","/api/auth/forgot-password","/api/auth/reset-password","/actuator/prometheus").permitAll() // Public access to signup and login
+                .authorizeRequests()            
+                .antMatchers("/api/auth/signup", "/api/auth/login","/api/auth/forgot-password","/api/auth/reset-password", "/api/feedback/all","/actuator/prometheus").permitAll() // Public access to signup, login, and feedback
                 .anyRequest().authenticated() // All other requests need authentication
                 .and()
                 .httpBasic();
