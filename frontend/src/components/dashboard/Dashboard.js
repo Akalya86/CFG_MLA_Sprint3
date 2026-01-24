@@ -1,38 +1,50 @@
 import React, { useEffect, useState } from "react";
+import axios from "axios";   // ✅ use axios like ProfileView
 import Cards from "./Cards";
 import Charts from "./Charts";
 import "./Dashboard.css";
 
 export default function Dashboard({ currentUser }) {
-  const [profile, setProfile] = useState(null);
-
-  // ✅ BMI calculation directly inside component
-  const calculateBMI = (height, weight) => {
-    if (!height || !weight) return "--";
-    const heightInMeters = height / 100;
-    const bmi = weight / (heightInMeters * heightInMeters);
-    return bmi.toFixed(1);
-  };
-
-  const getBMICategory = (bmi) => {
-    if (bmi === "--") return "--";
-    const value = parseFloat(bmi);
-    if (value < 18.5) return "Underweight";
-    if (value < 25) return "Normal";
-    if (value < 30) return "Overweight";
-    return "Obese";
-  };
+  const [user, setUser] = useState(null);
 
   useEffect(() => {
-    if (!currentUser?.id) return;
-    fetch(`http://localhost:8080/api/profile/${currentUser.id}`)
+    console.log("Dashboard: currentUser prop is", currentUser);
+
+    if (!currentUser?.id) {
+      console.warn("Dashboard: currentUser.id is missing, skipping fetch");
+      return;
+    }
+
+    const url = `http://localhost:8080/api/profile/${currentUser.id}`;
+    console.log("Dashboard: fetching from URL:", url);
+
+    axios
+      .get(url)
       .then((res) => {
-        if (!res.ok) throw new Error("Failed to fetch profile");
-        return res.json();
+        console.log("Dashboard: fetch succeeded, raw response:", res);
+        console.log("Dashboard API response (res.data):", res.data);
+
+        // 🔎 Adjust depending on backend response shape
+        if (res.data.profile) {
+          console.log("Dashboard: detected full User object");
+          setUser(res.data); // full User object
+        } else {
+          console.log("Dashboard: detected Profile-only response, wrapping");
+          setUser({ profile: res.data }); // wrap Profile-only response
+        }
       })
-      .then((data) => setProfile(data.profile))
-      .catch((err) => console.error(err));
+      .catch((err) => {
+        console.error("Dashboard fetch error:", err);
+      });
   }, [currentUser]);
+
+  if (!user) {
+    console.log("Dashboard: user state is null, showing loading...");
+    return <div className="loading">Loading dashboard...</div>;
+  }
+
+  const profile = user.profile || {};
+  console.log("Dashboard: extracted profile object:", profile);
 
   return (
     <>
@@ -43,11 +55,16 @@ export default function Dashboard({ currentUser }) {
         {/* ✅ BMI Card */}
         <Cards
           title="BMI"
-          value={`${calculateBMI(profile?.height, profile?.weight)} (${getBMICategory(calculateBMI(profile?.height, profile?.weight))})`}
+          value={
+            profile.bmi
+              ? `${profile.bmi} (${profile.bmiCategory})`
+              : "--"
+          }
         />
 
         <Cards title="Other Info" value="--" />
       </div>
+
       <Charts />
     </>
   );

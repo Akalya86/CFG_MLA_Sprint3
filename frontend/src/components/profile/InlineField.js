@@ -11,11 +11,18 @@ export default function InlineField({
   error = "",
   success = ""
 }) {
+  const inputClass = `inline-input ${error ? "has-error" : ""} ${success ? "has-success" : ""}`;
+
   return (
     <div className="inline-field">
       <label className="label">{label}</label>
       {options ? (
-        <select value={value || ""} onChange={onChange} disabled={readOnly}>
+        <select
+          value={value || ""}
+          onChange={onChange}
+          disabled={readOnly}
+          className={inputClass}
+        >
           <option value="">Select...</option>
           {options.map((opt) => (
             <option key={opt} value={opt}>
@@ -29,10 +36,11 @@ export default function InlineField({
           value={value || ""}
           onChange={onChange}
           readOnly={readOnly}
+          className={inputClass}
         />
       )}
-      {error && <span className="error">{error}</span>}
-      {success && <span className="success">{success}</span>}
+      {error && <span className="error-text">{error}</span>}
+      {success && !error && <span className="success-text">{success}</span>}
     </div>
   );
 }

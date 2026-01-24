@@ -14,10 +14,12 @@ public class Profile {
     private Boolean smoker;
     private Boolean alcoholConsumer;
     private String wearableDevice;
-    
+
+    // ✅ New BMI fields
+    private Double bmi;
+    private String bmiCategory;
 
     // Getters and setters...
-    
     public Integer getAge() { return age; }
     public void setAge(Integer age) { this.age = age; }
 
@@ -56,4 +58,31 @@ public class Profile {
 
     public String getWearableDevice() { return wearableDevice; }
     public void setWearableDevice(String wearableDevice) { this.wearableDevice = wearableDevice; }
+
+    // ✅ BMI getters/setters
+    public Double getBmi() { return bmi; }
+    public void setBmi(Double bmi) { this.bmi = bmi; }
+
+    public String getBmiCategory() { return bmiCategory; }
+    public void setBmiCategory(String bmiCategory) { this.bmiCategory = bmiCategory; }
+
+    // ✅ BMI calculation
+    public void calculateBMI() {
+        if (height != null && weight != null && height > 0) {
+            double heightInMeters = height / 100.0;
+            double bmiValue = weight / (heightInMeters * heightInMeters);
+            this.bmi = Math.round(bmiValue * 10.0) / 10.0;
+            this.bmiCategory = getBMICategory(this.bmi);
+        } else {
+            this.bmi = null;
+            this.bmiCategory = null;
+        }
+    }
+
+    private String getBMICategory(double bmi) {
+        if (bmi < 18.5) return "Underweight";
+        if (bmi < 25) return "Normal";
+        if (bmi < 30) return "Overweight";
+        return "Obese";
+    }
 }

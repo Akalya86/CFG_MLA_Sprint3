@@ -77,7 +77,7 @@ function App() {
             path="/dashboard"
             element={isLoggedIn ? <DashboardLayout currentUser={currentUser} /> : <Navigate to="/" />}
           >
-            <Route index element={<Dashboard />} />
+            <Route index element={<Dashboard currentUser={currentUser} />} />
             <Route path="trackExercisenew" element={<TrackExerciseNew currentUser={currentUser} onLogout={handleLogout} />} />
             <Route path="statistics" element={<Statistics currentUser={currentUser} onLogout={handleLogout} />} />
             <Route path="journal" element={<Journal currentUser={currentUser} onLogout={handleLogout} />} />

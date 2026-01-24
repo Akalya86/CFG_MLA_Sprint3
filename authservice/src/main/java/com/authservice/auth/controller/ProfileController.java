@@ -30,7 +30,7 @@ public class ProfileController {
         User user = userRepository.findById(userId)
             .orElseThrow(() -> new ResponseStatusException(
                     HttpStatus.NOT_FOUND, "User not found with id: " + userId));
-
+    
         return ResponseEntity.ok(user);
     }
 
@@ -45,6 +45,7 @@ public class ProfileController {
                         HttpStatus.NOT_FOUND, "User not found with id: " + userId));
 
         // Update the embedded Profile object
+        profile.calculateBMI();
         user.setProfile(profile);
         user.setProfileCompleted(true);
 

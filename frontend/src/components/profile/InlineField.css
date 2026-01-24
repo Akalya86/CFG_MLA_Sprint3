@@ -15,6 +15,7 @@ input, select {
   border: 1px solid #ccc;
   border-radius: 6px;
   color: #1976d2; /* values in blue */
+  transition: border-color 0.2s ease-in-out;
 }
 
 input[readOnly], select[disabled] {
@@ -22,14 +23,26 @@ input[readOnly], select[disabled] {
   cursor: not-allowed;
 }
 
+/* Error state */
+.inline-input.has-error {
+  border-color: #e74c3c; /* red border */
+}
+
+/* Success state */
+.inline-input.has-success {
+  border-color: #2ecc71; /* green border */
+}
+
+.error-text,
 .error {
-  color: red;
+  color: #e74c3c;
   font-size: 0.85rem;
   margin-top: 0.25rem;
 }
 
+.success-text,
 .success {
-  color: green;
+  color: #2ecc71;
   font-size: 0.85rem;
   margin-top: 0.25rem;
 }
