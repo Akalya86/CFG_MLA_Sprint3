@@ -265,6 +265,23 @@ export default function RoutePath() {
   const watchId = useRef(null);
   const timerRef = useRef(null);
 
+  // Try to obtain the user's current location on first render
+  useEffect(() => {
+    if (!navigator.geolocation) return;
+
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const point = [pos.coords.latitude, pos.coords.longitude];
+        setPosition(point);
+      },
+      (err) => {
+        // If permission denied or error, keep default center
+        console.warn('Geolocation unavailable, using default center', err);
+      },
+      { enableHighAccuracy: true, timeout: 7000 }
+    );
+  }, []);
+
   /* ---------------- Start tracking ---------------- */
   const startTracking = () => {
     if (!navigator.geolocation) return;
