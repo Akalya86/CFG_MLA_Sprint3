@@ -363,6 +363,7 @@ export default function RoutePath() {
 
   const handleSelectPark = async (park) => {
     setSelectedPark(park);
+    setSuggestedRoute([]);
     const route = await getRouteToPark(
       position[0],
       position[1],
@@ -376,6 +377,10 @@ export default function RoutePath() {
     setSelectedPark(null);
     setRouteToPark([]);
     setParks([]);
+  };
+
+  const handleClearSuggestedRoute = () => {
+    setSuggestedRoute([]);
   };
 
   function FitRouteBounds({ route }) {
@@ -484,6 +489,9 @@ export default function RoutePath() {
             />
           </div>
           <button onClick={handleSuggest}>Suggest</button>
+          {suggestedRoute.length > 0 && !selectedPark && (
+            <button onClick={handleClearSuggestedRoute}>✕ Clear</button>
+          )}
         </div>
 
         <div className="route-stats">
