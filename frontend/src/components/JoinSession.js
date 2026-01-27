@@ -65,11 +65,10 @@ const JoinSession = () => {
             return;
         }
 
-        // Validate session code
-        const validSessionCodes = ['AB3XY7', 'XY9KL2', 'MN5QR8']; // Example codes
-
-        if (!validSessionCodes.includes(sessionCode.toUpperCase())) {
-            setError(`Invalid session code: "${sessionCode}". Please check and try again.`);
+        // Validate session code format (6 alphanumeric characters)
+        const sessionCodeUpper = sessionCode.toUpperCase();
+        if (!/^[A-Z0-9]{6}$/.test(sessionCodeUpper)) {
+            setError(`Invalid session code format. Must be 6 characters (letters and numbers only).`);
             return;
         }
 
@@ -79,7 +78,7 @@ const JoinSession = () => {
             participantIdRef.current = participantId;
 
             // Register with signaling service
-            webrtcSignaling.registerParticipant(sessionCode.toUpperCase(), participantId, userName);
+            webrtcSignaling.registerParticipant(sessionCodeUpper, participantId, userName);
 
             // Create peer connection
             const pc = createPeerConnection(webrtcSignaling.iceServers);
@@ -103,7 +102,7 @@ const JoinSession = () => {
             // Handle ICE candidates
             pc.onicecandidate = (event) => {
                 if (event.candidate) {
-                    webrtcSignaling.addICECandidate(sessionCode.toUpperCase(), participantId, event.candidate);
+                    webrtcSignaling.addICECandidate(sessionCodeUpper, participantId, event.candidate);
                 }
             };
 
@@ -128,12 +127,12 @@ const JoinSession = () => {
             setSuccess(`Successfully joined session "${mockHostInfo.sessionTitle}"!`);
 
             // Log connection info
-            console.log(`Participant ${participantId} (${userName}) joined session ${sessionCode.toUpperCase()}`);
+            console.log(`Participant ${participantId} (${userName}) joined session ${sessionCodeUpper}`);
 
             // Poll for host offer and handle WebRTC signaling
             const pollInterval = setInterval(async () => {
                 try {
-                    const messages = webrtcSignaling.getMessagesForParticipant(sessionCode.toUpperCase(), participantId);
+                    const messages = webrtcSignaling.getMessagesForParticipant(sessionCodeUpper, participantId);
                     
                     if (messages && messages.offer && !peerConnectionRef.current.currentRemoteDescription) {
                         console.log('Received offer from host');
@@ -335,6 +334,7 @@ const JoinSession = () => {
                                 ref={videoRef}
                                 autoPlay
                                 muted
+                                playsInline
                                 className="preview-video"
                             />
                             <div className="preview-label">Your camera preview</div>

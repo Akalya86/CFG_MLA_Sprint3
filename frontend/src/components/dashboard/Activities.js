@@ -132,7 +132,7 @@ export default function Activities({ currentUser, onLogout }) {
           </button>
           <div className="panel-content">
             {selectedActivity && selectedActivity.__addMode ? (
-              <TrackExerciseNew currentUser={currentUser} onLogout={onLogout} mode="add" />
+              <TrackExerciseNew currentUser={currentUser} onLogout={onLogout} mode="add" onActivityAdded={fetchActivities} />
             ) : (
               <TrackExerciseNew currentUser={currentUser} onLogout={onLogout} mode="activity" initialExerciseType={selectedActivity?.name || selectedActivity} />
             )}

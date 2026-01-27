@@ -1,7 +1,7 @@
 /* 1. Global Page Background */
 .track-exercise-page.dark-bg {
     /* Assuming a very dark background is set in a global CSS or App.css */
-    background-color: #1a1a1a; 
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
     min-height: 100vh; 
     padding: 30px 0;
     display: flex;
@@ -15,14 +15,14 @@
     width: 100%;
     max-width: 830px;
     
-    /* CRITICAL: Subtle transparency (Frosted Glass Effect) */
+    /* CRITICAL: Card-like appearance with proper background */
     border-radius: 16px;
-    /* background: rgba(250, 250, 250, 0.15); Light transparent background */
-    background: transparent;
+    background: rgba(40, 40, 40, 0.95); /* Darker, more opaque background */
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
-    color: black;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+    border: 1px solid rgba(77, 181, 244, 0.2);
+    color: white;
 }
 
 /* 3. Card Tabs (New Navigation/Header) */
@@ -187,7 +187,189 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    color: #111827; /* dark text for readability on white background */
+    padding: 20px;
+    width: 100%;
+    background-color: transparent !important;
+}
+
+/* Styling for compact panel (used in Activities dashboard) */
+.compact-panel {
+    background-color: transparent !important;
+    border-radius: 12px;
+    padding: 30px;
+    color: #1f2937;
+}
+
+/* Override dark styles for compact/activity mode */
+.compact-panel .form-label,
+.compact-panel label,
+.compact-track-form .form-label,
+.compact-track-form label {
+    color: #374151 !important;
+    font-weight: 500;
+}
+
+.compact-panel .form-control,
+.compact-panel input,
+.compact-panel textarea,
+.compact-track-form .form-control,
+.compact-track-form input,
+.compact-track-form textarea {
+    background-color: #ffffff !important;
+    color: #1f2937 !important;
+    border: 1px solid #d1d5db !important;
+}
+
+.compact-panel .form-control:focus,
+.compact-panel input:focus,
+.compact-panel textarea:focus,
+.compact-track-form .form-control:focus,
+.compact-track-form input:focus,
+.compact-track-form textarea:focus {
+    background-color: #ffffff !important;
+    border-color: #f59e0b !important;
+    box-shadow: 0 0 0 0.25rem rgba(245, 158, 11, 0.15) !important;
+}
+
+.compact-panel .form-control::placeholder,
+.compact-track-form .form-control::placeholder {
+    color: #9ca3af !important;
+}
+
+/* Icon preview and selection in compact mode */
+.compact-panel .icon-preview-container {
+    background-color: #ffffff;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+}
+
+.compact-panel .predefined-icons-grid {
+    background-color: transparent;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.compact-panel .pre-icon {
+    background-color: #f9fafb;
+    border: 1px solid #e5e7eb;
+    color: #374151;
+}
+
+.compact-panel .pre-icon:hover {
+    background-color: #fff7ed;
+    border-color: #f59e0b;
+}
+
+.compact-panel .pre-icon.selected-pre {
+    background-color: #fff7ed;
+    border-color: #f59e0b;
+}
+
+.compact-panel .pre-icon-label {
+    color: #6b7280;
+    display: block;
+}
+
+/* Activity suggestions dropdown in compact mode */
+.compact-panel .activity-suggestions-dropdown {
+    background-color: #ffffff;
+    border: 1px solid #f59e0b;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.compact-panel .suggestion-item {
+    color: #374151;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.compact-panel .suggestion-item:hover {
+    background-color: #fff7ed;
+    color: #f59e0b;
+}
+
+/* Buttons in compact mode */
+.compact-panel .btn-primary {
+    background-color: #ec4899 !important;
+    border-color: #ec4899 !important;
+}
+
+.compact-panel .btn-primary:hover {
+    background-color: #db2777 !important;
+}
+
+.compact-panel .btn-danger {
+    background-color: #ef4444 !important;
+    border-color: #ef4444 !important;
+}
+
+.compact-panel .btn-danger:hover {
+    background-color: #dc2626 !important;
+}
+
+/* Add activity panel specific styling */
+.compact-panel .add-activity-panel {
+    width: 100%;
+}
+
+.compact-panel .add-activity-panel h4,
+.compact-panel h4 {
+    color: #1f2937 !important;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.compact-panel .text-danger {
+    color: #ef4444 !important;
+}
+
+/* Exercise grid in compact mode - light theme */
+.compact-track-form .exercise-types-grid {
+    background-color: transparent;
+}
+
+.compact-track-form .exercise-option {
+    background-color: #f9fafb;
+    border: 2px solid #e5e7eb;
+    color: #374151;
+}
+
+.compact-track-form .exercise-option:hover {
+    background-color: #fff7ed;
+    border-color: #f59e0b;
+}
+
+.compact-track-form .exercise-option.selected-icon {
+    background-color: #fff7ed;
+    border-color: #f59e0b;
+    color: #f59e0b;
+}
+
+.compact-track-form .exercise-option p {
+    color: #374151;
+}
+
+.compact-track-form .exercise-option.selected-icon p {
+    color: #f59e0b;
+    font-weight: 600;
+}
+
+/* Save button in compact mode */
+.compact-track-form .save-btn-blue {
+    background-color: #ec4899 !important;
+    border-color: #ec4899 !important;
+}
+
+.compact-track-form .save-btn-blue:hover {
+    background-color: #db2777 !important;
+}
+
+.compact-track-form .success-message {
+    color: #059669 !important;
+    background-color: #d1fae5;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 15px;
 }
 
 .exercise-selected-badge {
