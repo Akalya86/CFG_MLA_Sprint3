@@ -22,6 +22,8 @@ import DashboardLayout from './components/dashboard/DashboardLayout';
 import Activities from './components/dashboard/Activities';
 import ProfileView from './components/profile/ProfileView';
 import ProfileEdit from './components/profile/ProfileEdit';
+import Nutrition from "./components/Nutrition";
+
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -92,6 +94,9 @@ function App() {
             <Route path="profile/edit" element={<ProfileEdit currentUser={currentUser} />} />
             <Route path="route" element={<RoutePath currentUser={currentUser} onLogout={handleLogout} />} />
             <Route path="go-live" element={<GoLive currentUser={currentUser} onLogout={handleLogout} />} />
+            <Route path="nutrition" element={<Nutrition currentUser={currentUser} />} />
+
+
           </Route>
      
         </Routes>
