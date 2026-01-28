@@ -50,6 +50,23 @@ services:
     networks:
       - app-network
 
+
+  nutrition-service:
+    build:
+      context: ./nutrition-service
+      dockerfile: Dockerfile
+    environment:
+      - NODE_ENV=development
+      - MONGO_URI=mongodb://root:cfgmla23@mongodb:27017/nutrition
+      - USDA_API_KEY=OkWnKUpSiWVjsf7hJtgqm03zPdZ8GBhrintl586l
+    ports:
+      - "4000:4000"
+    depends_on:
+      - mongodb
+    networks:
+      - app-network
+
+
   mongodb:
     image: mongo:latest
     environment:
