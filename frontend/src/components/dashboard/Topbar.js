@@ -2,11 +2,16 @@ import React, { useState, useRef, useEffect } from "react";
 import { BellIcon } from "@heroicons/react/24/outline";
 import "./Topbar.css";
 
+const DEFAULT_AVATAR =
+  "https://via.placeholder.com/150?text=User";
+
 const Topbar = ({ currentUser, onLogout }) => {
+  // Load avatar from localStorage on first render
+  const [selectedAvatar, setSelectedAvatar] = useState(() => {
+    return localStorage.getItem("userAvatar") || DEFAULT_AVATAR;
+  });
+
   const [showProfileOptions, setShowProfileOptions] = useState(false);
-  const [selectedAvatar, setSelectedAvatar] = useState(
-    "https://via.placeholder.com/150?text=User"
-  );
 
   const profileRef = useRef(null);
   const fileInputRef = useRef(null);
@@ -21,6 +26,13 @@ const Topbar = ({ currentUser, onLogout }) => {
     "https://api.dicebear.com/7.x/avataaars/svg?seed=ExtraAva1&backgroundColor=f0f4c3",
     "https://api.dicebear.com/7.x/avataaars/svg?seed=ExtraAva2&backgroundColor=d1c4e9"
   ];
+
+  // Persist avatar whenever it changes
+  useEffect(() => {
+    if (selectedAvatar) {
+      localStorage.setItem("userAvatar", selectedAvatar);
+    }
+  }, [selectedAvatar]);
 
   const handleFileUpload = (e) => {
     const file = e.target.files[0];
@@ -40,10 +52,19 @@ const Topbar = ({ currentUser, onLogout }) => {
     fileInputRef.current.click();
   };
 
+  const handleLogout = () => {
+    // Optional: clear avatar on logout
+    // localStorage.removeItem("userAvatar");
+    onLogout();
+  };
+
   // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
-      if (profileRef.current && !profileRef.current.contains(event.target)) {
+      if (
+        profileRef.current &&
+        !profileRef.current.contains(event.target)
+      ) {
         setShowProfileOptions(false);
       }
     };
@@ -70,7 +91,8 @@ const Topbar = ({ currentUser, onLogout }) => {
           <BellIcon className="icon" />
         </button>
 
-        <div className="logout-option" onClick={onLogout}>
+        {/* Logout */}
+        <div className="logout-option" onClick={handleLogout}>
           Logout
         </div>
 
@@ -97,7 +119,7 @@ const Topbar = ({ currentUser, onLogout }) => {
                 Select Profile Pic
               </div>
 
-              {/* Upload */}
+              {/* Upload from gallery */}
               <div className="upload-section">
                 <button
                   className="upload-btn"
@@ -115,7 +137,7 @@ const Topbar = ({ currentUser, onLogout }) => {
                 />
               </div>
 
-              {/* Avatar List */}
+              {/* Avatar presets */}
               <div className="avatar-list">
                 {avatars.map((avatar, index) => (
                   <img
