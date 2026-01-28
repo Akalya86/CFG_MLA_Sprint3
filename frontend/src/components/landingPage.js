@@ -4,6 +4,7 @@ import Quote from "./quote";
 import "./landingPage.css";
 import fitlogo from '../img/fitness_nav.png'; 
 import logo from '../img/CFG_logo.png'; 
+import defaultAvatar from '../img/default_avatar.png';
 
 // Prefer container service name when running in Docker, fall back to localhost for dev
 const getAuthBaseUrl = () => {
@@ -222,18 +223,38 @@ export default function LandingPage() {
           <div className="feedback-status">No feedback available yet.</div>
         )}
         <div className="feedback-grid">
-          {feedbackData && feedbackData.map(f => (
-            <div className="feedback-card" key={f.id}>
-              <div className="feedback-left">
-                <img className="feedback-avatar" src={f.picture} alt={f.username} />
-                <div className="feedback-username">{f.username}</div>
-                <div className="feedback-stars">
+          {feedbackData && feedbackData.map(f => {
+            // Get initials from username (e.g., John Davis -> JD)
+            let initials = '';
+            if (f.username) {
+              const parts = f.username.trim().split(' ');
+              initials = parts.map(p => p[0]).join('').toUpperCase();
+            }
+            // Build local avatar path (e.g., ../img/JD.svg)
+            let avatarSrc;
+            try {
+              avatarSrc = require(`../img/${initials}.svg`);
+            } catch (e) {
+              avatarSrc = defaultAvatar;
+            }
+            return (
+              <div className="feedback-card" key={f.id}>
+                <div className="feedback-left">
+                  <img
+                    className="feedback-avatar"
+                    src={avatarSrc}
+                    alt={f.username}
+                    onError={e => { e.target.onerror = null; e.target.src = defaultAvatar; }}
+                  />
+                  <div className="feedback-username">{f.username}</div>
+                  <div className="feedback-stars">
                     {'★'.repeat(f.stars)}{'☆'.repeat(5 - f.stars)}
+                  </div>
                 </div>
+                <div className="feedback-text">{f.feedback}</div>
               </div>
-              <div className="feedback-text">{f.feedback}</div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 

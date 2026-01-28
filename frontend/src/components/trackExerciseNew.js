@@ -1069,7 +1069,7 @@ const TrackExerciseNew = ({ currentUser, onLogout, mode = 'full', initialExercis
                     {/* Modals retained for full mode */}
                     <Modal show={showAddModal} onHide={closeAddModal} centered className="add-activity-modal">
                         <Modal.Header closeButton>
-                            <Modal.Title>Add Activity</Modal.Title>
+                            <Modal.Title>Add/Delete Activity</Modal.Title>
                         </Modal.Header>
                         <Modal.Body>
                             {renderAddPanel()}
