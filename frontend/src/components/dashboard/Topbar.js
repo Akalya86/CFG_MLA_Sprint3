@@ -7,6 +7,7 @@ const Topbar = ({ currentUser, onLogout }) => {
   const [selectedAvatar, setSelectedAvatar] = useState(
     "https://via.placeholder.com/150?text=User"
   );
+
   const profileRef = useRef(null);
   const fileInputRef = useRef(null);
 
@@ -28,23 +29,25 @@ const Topbar = ({ currentUser, onLogout }) => {
     const reader = new FileReader();
     reader.onload = (event) => {
       setSelectedAvatar(event.target.result);
-      setShowProfileOptions(false); // close after upload
+      setShowProfileOptions(false);
     };
     reader.readAsDataURL(file);
   };
 
   const triggerFileInput = (e) => {
+    e.preventDefault();
     e.stopPropagation();
     fileInputRef.current.click();
   };
 
-  // Close dropdown if clicking outside
+  // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (profileRef.current && !profileRef.current.contains(event.target)) {
         setShowProfileOptions(false);
       }
     };
+
     document.addEventListener("mousedown", handleClickOutside);
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
@@ -55,7 +58,10 @@ const Topbar = ({ currentUser, onLogout }) => {
     <div className="topbar">
       <div className="greeting">
         <h2>
-          Hello, <span className="userName">{currentUser?.username || "Guest"}</span>
+          Hello,{" "}
+          <span className="userName">
+            {currentUser?.username || "Guest"}
+          </span>
         </h2>
       </div>
 
@@ -64,27 +70,42 @@ const Topbar = ({ currentUser, onLogout }) => {
           <BellIcon className="icon" />
         </button>
 
-        {/* Logout */}
         <div className="logout-option" onClick={onLogout}>
           Logout
         </div>
 
         {/* Avatar */}
         <div
-          className={`profile-pic-container ${showProfileOptions ? "active" : ""}`}
+          className={`profile-pic-container ${
+            showProfileOptions ? "active" : ""
+          }`}
           onClick={() => setShowProfileOptions(!showProfileOptions)}
           ref={profileRef}
         >
-          <img src={selectedAvatar} alt="Profile" className="profile-pic" />
+          <img
+            src={selectedAvatar}
+            alt="Profile"
+            className="profile-pic"
+          />
 
           {showProfileOptions && (
-            <div className="profile-dropdown">
-              <div className="avatar-select-label">Select Profile Pic</div>
+            <div
+              className="profile-dropdown"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="avatar-select-label">
+                Select Profile Pic
+              </div>
 
+              {/* Upload */}
               <div className="upload-section">
-                <button className="upload-btn" onClick={triggerFileInput}>
+                <button
+                  className="upload-btn"
+                  onMouseDown={triggerFileInput}
+                >
                   📁 Upload from Gallery
                 </button>
+
                 <input
                   ref={fileInputRef}
                   type="file"
@@ -94,6 +115,7 @@ const Topbar = ({ currentUser, onLogout }) => {
                 />
               </div>
 
+              {/* Avatar List */}
               <div className="avatar-list">
                 {avatars.map((avatar, index) => (
                   <img
@@ -101,11 +123,13 @@ const Topbar = ({ currentUser, onLogout }) => {
                     src={avatar}
                     alt={`Avatar ${index}`}
                     className={`avatar-option ${
-                      selectedAvatar === avatar ? "selected-avatar" : ""
+                      selectedAvatar === avatar
+                        ? "selected-avatar"
+                        : ""
                     }`}
                     onClick={() => {
                       setSelectedAvatar(avatar);
-                      setShowProfileOptions(false); // close dropdown immediately
+                      setShowProfileOptions(false);
                     }}
                   />
                 ))}
