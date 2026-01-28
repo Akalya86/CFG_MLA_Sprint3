@@ -1,12 +1,13 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { BellIcon } from "@heroicons/react/24/outline";
 import "./Topbar.css";
 
-const Topbar = ({ currentUser }) => {
+const Topbar = ({ currentUser, onLogout }) => {
   const [showProfileOptions, setShowProfileOptions] = useState(false);
   const [selectedAvatar, setSelectedAvatar] = useState(
     "https://via.placeholder.com/150?text=User"
   );
+  const profileRef = useRef(null);
   const fileInputRef = useRef(null);
 
   const avatars = [
@@ -27,7 +28,7 @@ const Topbar = ({ currentUser }) => {
     const reader = new FileReader();
     reader.onload = (event) => {
       setSelectedAvatar(event.target.result);
-      setShowProfileOptions(false);
+      setShowProfileOptions(false); // close after upload
     };
     reader.readAsDataURL(file);
   };
@@ -37,34 +38,49 @@ const Topbar = ({ currentUser }) => {
     fileInputRef.current.click();
   };
 
+  // Close dropdown if clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (profileRef.current && !profileRef.current.contains(event.target)) {
+        setShowProfileOptions(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+
   return (
     <div className="topbar">
-      {/* Left */}
       <div className="greeting">
         <h2>
           Hello, <span className="userName">{currentUser?.username || "Guest"}</span>
         </h2>
       </div>
 
-      {/* Right */}
       <div className="topbar-right">
         <button className="icon-btn">
           <BellIcon className="icon" />
         </button>
 
+        {/* Logout */}
+        <div className="logout-option" onClick={onLogout}>
+          Logout
+        </div>
+
         {/* Avatar */}
         <div
           className={`profile-pic-container ${showProfileOptions ? "active" : ""}`}
           onClick={() => setShowProfileOptions(!showProfileOptions)}
+          ref={profileRef}
         >
           <img src={selectedAvatar} alt="Profile" className="profile-pic" />
 
           {showProfileOptions && (
-            <div
-              className="profile-dropdown"
-              onClick={(e) => e.stopPropagation()}
-            >
-              {/* Upload */}
+            <div className="profile-dropdown">
+              <div className="avatar-select-label">Select Profile Pic</div>
+
               <div className="upload-section">
                 <button className="upload-btn" onClick={triggerFileInput}>
                   📁 Upload from Gallery
@@ -78,17 +94,18 @@ const Topbar = ({ currentUser }) => {
                 />
               </div>
 
-              {/* Avatars */}
               <div className="avatar-list">
                 {avatars.map((avatar, index) => (
                   <img
                     key={index}
                     src={avatar}
                     alt={`Avatar ${index}`}
-                    className="avatar-option"
+                    className={`avatar-option ${
+                      selectedAvatar === avatar ? "selected-avatar" : ""
+                    }`}
                     onClick={() => {
                       setSelectedAvatar(avatar);
-                      setShowProfileOptions(false);
+                      setShowProfileOptions(false); // close dropdown immediately
                     }}
                   />
                 ))}

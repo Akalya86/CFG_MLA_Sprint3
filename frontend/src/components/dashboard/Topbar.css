@@ -1,17 +1,19 @@
-/* Topbar */
+/* ---------- Topbar Container ---------- */
 .topbar {
   width: 100%;
-  height: 100px;
+  height: 70px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0 30px;
-  background: #ffffff;
+  padding: 0 25px;
+  background-color: #ffffff;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  z-index: 10;
 }
 
+/* ---------- Greeting ---------- */
 .greeting h2 {
-  font-size: 28px;
+  font-size: 22px;
   font-weight: 700;
   color: #1f2937;
 }
@@ -20,13 +22,14 @@
   color: #f59e0b;
 }
 
+/* ---------- Right Section ---------- */
 .topbar-right {
   display: flex;
   align-items: center;
-  gap: 25px;
+  gap: 15px;
 }
 
-/* Notification */
+/* ---------- Notification ---------- */
 .icon-btn {
   background: none;
   border: none;
@@ -34,21 +37,38 @@
 }
 
 .icon {
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
   color: #374151;
 }
 
-/* Avatar Container */
+/* ---------- Logout Button ---------- */
+.logout-option {
+  padding: 8px 14px;
+  background-color: #fbbf24;
+  color: #1f2937;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.logout-option:hover {
+  background-color: #f59e0b;
+  color: white;
+}
+
+/* ---------- Profile Pic Container ---------- */
 .profile-pic-container {
   position: relative;
-  width: 100px;
-  height: 100px;
+  width: 70px;
+  height: 70px;
   border-radius: 50%;
   cursor: pointer;
   z-index: 100;
-  padding: 0;
-  background: transparent;
+  padding: 3px;
+  background: linear-gradient(135deg, #fbbf24, #f59e0b, #fde68a); /* ALWAYS yellow gradient ring */
   transition: transform 0.2s ease;
 }
 
@@ -56,14 +76,12 @@
   transform: scale(1.03);
 }
 
-/* 🌈 Active Gradient Ring + Pulse */
+/* 🌟 Active Pulse when dropdown open */
 .profile-pic-container.active {
-  padding: 4px;
-  background: linear-gradient(135deg, #fbbf24, #f59e0b, #fde68a);
   animation: pulse-ring 1.8s infinite;
 }
 
-/* Avatar Image */
+/* ---------- Avatar Image ---------- */
 .profile-pic {
   width: 100%;
   height: 100%;
@@ -72,50 +90,62 @@
   background: #ffffff;
 }
 
-/* Dropdown */
+/* ---------- Dropdown ---------- */
 .profile-dropdown {
   position: absolute;
-  top: 115px;
-  right: -30px;
-  width: 320px;
-  background: #ffffff;
+  top: 80px;
+  right: 0;
+  width: 340px;
+  background-color: #ffffff;
   border-radius: 8px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   padding: 15px;
   z-index: 1000;
 }
 
-/* Upload */
+/* ---------- Label ---------- */
+.avatar-select-label {
+  font-weight: 600;
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: #374151;
+}
+
+/* ---------- Upload ---------- */
 .upload-section {
   padding-bottom: 15px;
   border-bottom: 2px solid #e5e7eb;
+  margin-bottom: 12px;
 }
 
 .upload-btn {
   width: 100%;
-  padding: 12px;
-  background: #fbbf24;
+  padding: 10px;
+  background-color: #fbbf24;
+  color: #1f2937;
   border: none;
   border-radius: 6px;
   font-weight: 600;
   cursor: pointer;
+  font-size: 14px;
 }
 
 .upload-btn:hover {
-  background: #f59e0b;
+  background-color: #f59e0b;
+  color: #fff;
 }
 
-/* Avatar List */
+/* ---------- Avatar List ---------- */
 .avatar-list {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 10px;
-  margin-top: 15px;
+  margin-top: 10px;
 }
 
 .avatar-option {
-  width: 70px;
-  height: 70px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
   object-fit: cover;
   cursor: pointer;
@@ -128,13 +158,18 @@
   transform: scale(1.05);
 }
 
-/* Pulse Animation */
+/* Selected Avatar Highlight */
+.avatar-option.selected-avatar {
+  border: 3px solid #f59e0b;
+}
+
+/* ---------- Pulse Animation ---------- */
 @keyframes pulse-ring {
   0% {
     box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.7);
   }
   70% {
-    box-shadow: 0 0 0 12px rgba(251, 191, 36, 0);
+    box-shadow: 0 0 0 10px rgba(251, 191, 36, 0);
   }
   100% {
     box-shadow: 0 0 0 0 rgba(251, 191, 36, 0);
