@@ -2,14 +2,20 @@ import React, { useState, useRef, useEffect } from "react";
 import { BellIcon } from "@heroicons/react/24/outline";
 import "./Topbar.css";
 
+/* ✅ Clean default avatar */
+const DEFAULT_AVATAR = "https://via.placeholder.com/150?text=User";
+
 const Topbar = ({ currentUser, onLogout }) => {
+  const username = currentUser?.username || "guest";
+  const STORAGE_KEY = `userAvatar_${username}`;
+
   const [showProfileOptions, setShowProfileOptions] = useState(false);
-  const [selectedAvatar, setSelectedAvatar] = useState(
-    "https://via.placeholder.com/150?text=User"
-  );
+  const [selectedAvatar, setSelectedAvatar] = useState(DEFAULT_AVATAR);
+
   const profileRef = useRef(null);
   const fileInputRef = useRef(null);
 
+  /* 🔁 OLD AVATAR SET (unchanged) */
   const avatars = [
     "https://api.dicebear.com/7.x/avataaars/svg?seed=ManAva1&backgroundColor=ffb3ba",
     "https://api.dicebear.com/7.x/avataaars/svg?seed=ManAva2&backgroundColor=bae1ff",
@@ -21,14 +27,45 @@ const Topbar = ({ currentUser, onLogout }) => {
     "https://api.dicebear.com/7.x/avataaars/svg?seed=ExtraAva2&backgroundColor=d1c4e9"
   ];
 
+  /* 🧠 Load avatar on login */
+  useEffect(() => {
+    const savedAvatar = localStorage.getItem(STORAGE_KEY);
+    setSelectedAvatar(savedAvatar || DEFAULT_AVATAR);
+  }, [STORAGE_KEY]);
+
+  /* 💾 Save avatar when changed */
+  useEffect(() => {
+    if (selectedAvatar) {
+      localStorage.setItem(STORAGE_KEY, selectedAvatar);
+    }
+  }, [selectedAvatar, STORAGE_KEY]);
+
+  /* ❌ Close dropdown on outside click */
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (profileRef.current && !profileRef.current.contains(e.target)) {
+        setShowProfileOptions(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () =>
+      document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  /* 📁 Upload from gallery */
   const handleFileUpload = (e) => {
-    const file = e.target.files[0];
+    const file = e.target.files?.[0];
     if (!file) return;
 
+    if (!file.type.startsWith("image/")) {
+      alert("Please select an image file");
+      return;
+    }
+
     const reader = new FileReader();
-    reader.onload = (event) => {
-      setSelectedAvatar(event.target.result);
-      setShowProfileOptions(false); // close after upload
+    reader.onload = () => {
+      setSelectedAvatar(reader.result);
+      setShowProfileOptions(false);
     };
     reader.readAsDataURL(file);
   };
@@ -38,24 +75,11 @@ const Topbar = ({ currentUser, onLogout }) => {
     fileInputRef.current.click();
   };
 
-  // Close dropdown if clicking outside
-  useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (profileRef.current && !profileRef.current.contains(event.target)) {
-        setShowProfileOptions(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
-  }, []);
-
   return (
     <div className="topbar">
       <div className="greeting">
         <h2>
-          Hello, <span className="userName">{currentUser?.username || "Guest"}</span>
+          Hello, <span className="userName">{username}</span>
         </h2>
       </div>
 
@@ -64,22 +88,31 @@ const Topbar = ({ currentUser, onLogout }) => {
           <BellIcon className="icon" />
         </button>
 
-        {/* Logout */}
         <div className="logout-option" onClick={onLogout}>
           Logout
         </div>
 
-        {/* Avatar */}
+        {/* 👤 PROFILE */}
         <div
-          className={`profile-pic-container ${showProfileOptions ? "active" : ""}`}
-          onClick={() => setShowProfileOptions(!showProfileOptions)}
+          className="profile-pic-container"
           ref={profileRef}
+          onClick={() => setShowProfileOptions((prev) => !prev)}
         >
-          <img src={selectedAvatar} alt="Profile" className="profile-pic" />
+          <img
+            src={selectedAvatar}
+            alt="Profile"
+            className="profile-pic"
+            onError={(e) => (e.currentTarget.src = DEFAULT_AVATAR)}
+          />
 
           {showProfileOptions && (
-            <div className="profile-dropdown">
-              <div className="avatar-select-label">Select Profile Pic</div>
+            <div
+              className="profile-dropdown"
+              onClick={(e) => e.stopPropagation()} // 🔑 important
+            >
+              <div className="avatar-select-label">
+                Select Profile Pic
+              </div>
 
               <div className="upload-section">
                 <button className="upload-btn" onClick={triggerFileInput}>
@@ -105,7 +138,7 @@ const Topbar = ({ currentUser, onLogout }) => {
                     }`}
                     onClick={() => {
                       setSelectedAvatar(avatar);
-                      setShowProfileOptions(false); // close dropdown immediately
+                      setShowProfileOptions(false);
                     }}
                   />
                 ))}
