@@ -43,31 +43,58 @@ const GoLive = ({ currentUser, onLogout }) => {
 
     // Start camera when video session is active
     useEffect(() => {
-        if (isVideoSessionActive && videoRef.current && !streamRef.current) {
+        if (isVideoSessionActive && !streamRef.current) {
             const startCamera = async () => {
                 try {
                     console.log('🎥 Requesting camera access...');
-                    const stream = await navigator.mediaDevices.getUserMedia({
-                        video: { 
-                            width: { ideal: 1280 }, 
-                            height: { ideal: 720 },
-                            facingMode: 'user'
-                        },
-                        audio: true,
-                    });
+                    
+                    let stream;
+                    try {
+                        stream = await navigator.mediaDevices.getUserMedia({
+                            video: { 
+                                width: { ideal: 1280 }, 
+                                height: { ideal: 720 },
+                                facingMode: 'user'
+                            },
+                            audio: true,
+                        });
+                    } catch (err) {
+                        // Fallback to basic constraints
+                        console.warn('High-res constraints failed, trying basic constraints:', err.message);
+                        stream = await navigator.mediaDevices.getUserMedia({
+                            video: true,
+                            audio: true,
+                        });
+                    }
+                    
                     console.log('✅ Camera stream obtained:', stream);
+                    console.log('📹 Video tracks:', stream.getVideoTracks().length);
+                    console.log('🎤 Audio tracks:', stream.getAudioTracks().length);
+                    
+                    // Small delay to ensure ref is attached
+                    await new Promise(resolve => setTimeout(resolve, 100));
                     
                     if (videoRef.current) {
                         videoRef.current.srcObject = stream;
+                        videoRef.current.playsinline = true; // Important for iOS
                         console.log('✅ Stream assigned to video element');
                         
-                        videoRef.current.play()
-                            .then(() => console.log('✅ Video playing'))
-                            .catch(err => console.error('❌ Play error:', err));
+                        // Wait for video to load metadata
+                        videoRef.current.onloadedmetadata = async () => {
+                            try {
+                                console.log('✅ Video metadata loaded');
+                                await videoRef.current.play();
+                                console.log('✅ Video playing');
+                            } catch (playErr) {
+                                console.error('❌ Play error after metadata:', playErr);
+                            }
+                        };
                         
                         streamRef.current = stream;
                     } else {
                         console.error('❌ Video ref is null!');
+                        // Clean up stream if we can't use it
+                        stream.getTracks().forEach(track => track.stop());
                     }
 
                     // Register as host in the signaling service
@@ -91,7 +118,21 @@ const GoLive = ({ currentUser, onLogout }) => {
                     return () => clearInterval(pollInterval);
                 } catch (error) {
                     console.error('❌ Error accessing camera:', error);
-                    alert('Unable to access your camera. Please check:\n1. Camera permissions in browser\n2. Camera is not in use by another app\n3. Browser is up to date');
+                    console.error('   Error name:', error.name);
+                    console.error('   Error message:', error.message);
+                    
+                    let errorMessage = 'Unable to access your camera. Please check:\n1. Camera permissions in browser\n2. Camera is not in use by another app\n3. Browser is up to date';
+                    
+                    if (error.name === 'NotAllowedError') {
+                        errorMessage = 'Camera permission denied. Please allow camera access and try again.';
+                    } else if (error.name === 'NotFoundError') {
+                        errorMessage = 'No camera device found. Please connect a camera.';
+                    } else if (error.name === 'NotReadableError') {
+                        errorMessage = 'Camera is being used by another application.';
+                    }
+                    
+                    alert(errorMessage);
+                    setIsVideoSessionActive(false);
                 }
             };
             startCamera();
@@ -227,9 +268,9 @@ const GoLive = ({ currentUser, onLogout }) => {
                         </div>
                     )}
 
-                    {/* //Video Grid */}
+                    {/* Video Grid */}
                     <div className="video-grid">
-                        /* Host Video - Main feed */
+                        {/* Host Video - Main feed */}
                         <div className="video-feed main-video">
                             {isCameraOff ? (
                                 <div className="video-placeholder camera-off">
@@ -242,17 +283,18 @@ const GoLive = ({ currentUser, onLogout }) => {
                                     ref={videoRef}
                                     autoPlay
                                     muted
+                                    playsInline
                                     className="video-placeholder video-stream"
                                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                                 />
                             )}
                             <div className="video-label">
-                                <span className="user-name">{currentUser} (You)</span>
+                                <span className="user-name">{currentUser?.username || 'You'} (You)</span>
                                 <span className="mic-status">{isMuted ? '🔇 Muted' : '🔊 Unmuted'}</span>
                             </div>
                         </div>
 
-                        {/* /* Participant Videos */ }
+                        {/* Participant Videos */}
                         {invitedUsers.map((email, idx) => {
                             const participantId = `participant_${idx}`;
                             const hasStream = participantStreams[participantId];

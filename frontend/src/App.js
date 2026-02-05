@@ -81,7 +81,7 @@ function App() {
           {/* Dashboard layout + nested routes */}
           <Route
             path="/dashboard"
-            element={isLoggedIn ? <DashboardLayout currentUser={currentUser} /> : <Navigate to="/" />}
+            element={isLoggedIn ? <DashboardLayout currentUser={currentUser} onLogout={handleLogout} /> : <Navigate to="/" />}
           >
             <Route index element={<Dashboard currentUser={currentUser} />} />
             <Route path="trackExercisenew" element={<TrackExerciseNew currentUser={currentUser} onLogout={handleLogout} />} />

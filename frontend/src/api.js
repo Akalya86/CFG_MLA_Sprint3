@@ -9,12 +9,47 @@ function getUrl() {
 }
 
 const baseURL = getUrl();
+console.log('🌐 API Base URL:', baseURL);
 
 const api = axios.create({
     baseURL
 });
 
-export const trackExercise = payload => api.post(`/exercises/add`, payload);
+// Add request interceptor for logging
+api.interceptors.request.use(
+    config => {
+        console.log(`📤 API Request: ${config.method.toUpperCase()} ${config.baseURL}${config.url}`);
+        return config;
+    },
+    error => {
+        console.error('❌ Request Error:', error);
+        return Promise.reject(error);
+    }
+);
+
+// Add response interceptor for logging
+api.interceptors.response.use(
+    response => {
+        console.log(`✅ API Response: ${response.config.method.toUpperCase()} ${response.config.url} - Status: ${response.status}`);
+        return response;
+    },
+    error => {
+        if (error.response) {
+            console.error(`❌ API Error Response: ${error.config.method.toUpperCase()} ${error.config.url} - Status: ${error.response.status}`, error.response.data);
+        } else if (error.request) {
+            console.error(`❌ API No Response: ${error.config.method.toUpperCase()} ${error.config.url} - Network error or server not responding`);
+        } else {
+            console.error('❌ API Request Setup Error:', error.message);
+        }
+        return Promise.reject(error);
+    }
+);
+
+export const trackExercise = payload => {
+    console.log('📝 Tracking exercise:', payload);
+    return api.post(`/exercises/add`, payload);
+};
+
 export const sendVideoInvitations = async (sessionCode, videoTitle, emails) => {
     try {
         return await api.post(`/video/send-invitations`, {
@@ -29,6 +64,18 @@ export const sendVideoInvitations = async (sessionCode, videoTitle, emails) => {
         return { status: 200, data: { message: 'Invitations queued for sending' } };
     }
 };
-export const getActivities = () => api.get(`/activities`);
-export const addActivity = payload => api.post(`/activities/add`, payload);
-export const deleteActivity = name => api.delete(`/activities/delete/${encodeURIComponent(name)}`);
+
+export const getActivities = () => {
+    console.log('📋 Fetching activities...');
+    return api.get(`/activities`);
+};
+
+export const addActivity = payload => {
+    console.log('➕ Adding activity:', payload);
+    return api.post(`/activities/add`, payload);
+};
+
+export const deleteActivity = name => {
+    console.log('🗑️ Deleting activity:', name);
+    return api.delete(`/activities/delete/${encodeURIComponent(name)}`);
+};

@@ -23,8 +23,11 @@ const TrackExercise = ({ currentUser }) => {
   const onSubmit = async (e) => {
     e.preventDefault();
 
+    // Extract username from currentUser object
+    const username = currentUser?.username || currentUser?.id || currentUser;
+    
     const dataToSubmit = {
-      username: currentUser,
+      username: username,
       ...state,
     };
 

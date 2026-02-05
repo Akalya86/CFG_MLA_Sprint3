@@ -1,93 +1,126 @@
+/* ---------- Topbar Container ---------- */
 .topbar {
   width: 100%;
-  height: 100px;
+  height: 70px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0 30px;
+  padding: 0 25px;
   background-color: #ffffff;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   z-index: 10;
 }
 
+/* ---------- Greeting ---------- */
 .greeting h2 {
-  font-size: 28px;
+  font-size: 22px;
   font-weight: 700;
   color: #1f2937;
 }
 
 .userName {
-  color: #f59e0b; /* highlight username */
+  color: #f59e0b;
 }
 
+/* ---------- Right Section ---------- */
 .topbar-right {
   display: flex;
   align-items: center;
-  gap: 25px;
+  gap: 15px;
 }
 
+/* ---------- Notification ---------- */
 .icon-btn {
   background: none;
   border: none;
   cursor: pointer;
-  padding: 5px;
 }
 
 .icon {
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
   color: #374151;
 }
 
-.profile-pic-container {
-  position: relative;
-  width: 100px; /* passport-size */
-  height: 100px;
-  border-radius: 50%;
-  overflow: visible;
-  border: 3px solid #fbbf24;
+/* ---------- Logout Button ---------- */
+.logout-option {
+  padding: 8px 14px;
+  background-color: #fbbf24;
+  color: #1f2937;
+  border-radius: 6px;
   cursor: pointer;
-  z-index: 100;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  white-space: nowrap;
 }
 
+.logout-option:hover {
+  background-color: #f59e0b;
+  color: white;
+}
+
+/* ---------- Profile Pic Container ---------- */
+.profile-pic-container {
+  position: relative;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 100;
+  padding: 3px;
+  background: linear-gradient(135deg, #fbbf24, #f59e0b, #fde68a); /* ALWAYS yellow gradient ring */
+  transition: transform 0.2s ease;
+}
+
+.profile-pic-container:hover {
+  transform: scale(1.03);
+}
+
+/* 🌟 Active Pulse when dropdown open */
+.profile-pic-container.active {
+  animation: pulse-ring 1.8s infinite;
+}
+
+/* ---------- Avatar Image ---------- */
 .profile-pic {
   width: 100%;
   height: 100%;
+  border-radius: 50%;
   object-fit: cover;
+  background: #ffffff;
 }
 
-/* Dropdown */
+/* ---------- Dropdown ---------- */
 .profile-dropdown {
   position: absolute;
-  top: 115px; /* below profile picture */
-  right: -30px;
-  background-color: #fff;
-  border: 1px solid #ddd;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-  border-radius: 6px;
-  z-index: 1000;
-  width: 320px;
-  max-height: 500px;
-  overflow-y: auto;
+  top: 80px;
+  right: 0;
+  width: 340px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   padding: 15px;
+  z-index: 1000;
 }
 
-.avatar-category {
-  margin-bottom: 15px;
+/* ---------- Label ---------- */
+.avatar-select-label {
+  font-weight: 600;
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: #374151;
 }
 
-.avatar-category:last-child {
-  margin-bottom: 0;
-}
-
+/* ---------- Upload ---------- */
 .upload-section {
   padding-bottom: 15px;
   border-bottom: 2px solid #e5e7eb;
+  margin-bottom: 12px;
 }
 
 .upload-btn {
   width: 100%;
-  padding: 12px;
+  padding: 10px;
   background-color: #fbbf24;
   color: #1f2937;
   border: none;
@@ -95,56 +128,50 @@
   font-weight: 600;
   cursor: pointer;
   font-size: 14px;
-  transition: all 0.2s ease;
 }
 
 .upload-btn:hover {
   background-color: #f59e0b;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(245, 158, 11, 0.3);
+  color: #fff;
 }
 
-.category-title {
-  font-size: 14px;
-  font-weight: 600;
-  color: #374151;
-  margin: 0 0 10px 0;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
+/* ---------- Avatar List ---------- */
 .avatar-list {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 10px;
+  margin-top: 10px;
 }
 
 .avatar-option {
-  width: 70px;
-  height: 70px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
+  object-fit: cover;
   cursor: pointer;
   border: 2px solid #e5e7eb;
-  transition: all 0.2s ease;
-  object-fit: cover;
+  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
 .avatar-option:hover {
   border-color: #fbbf24;
   transform: scale(1.05);
-  box-shadow: 0 2px 8px rgba(251, 191, 36, 0.3);
 }
 
-.dropdown-item {
-  padding: 12px;
-  width: 100%;
-  text-align: left;
-  background: none;
-  border: none;
-  cursor: pointer;
+/* Selected Avatar Highlight */
+.avatar-option.selected-avatar {
+  border: 3px solid #f59e0b;
 }
 
-.dropdown-item:hover {
-  background-color: #fbbf24;
-  color: white;
+/* ---------- Pulse Animation ---------- */
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(251, 191, 36, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(251, 191, 36, 0);
+  }
 }

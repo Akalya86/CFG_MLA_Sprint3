@@ -23,7 +23,7 @@ import './trackExerciseNew.css';
 import { useNavigate } from 'react-router-dom';
 
 // CRITICAL: Accept onLogout prop here, as the logout button is now inside this page
-const TrackExerciseNew = ({ currentUser, onLogout, mode = 'full', initialExerciseType = '' }) => { 
+const TrackExerciseNew = ({ currentUser, onLogout, mode = 'full', initialExerciseType = '', onActivityAdded = null }) => { 
     const [state, setState] = useState({
         // Renamed 'Gym' to 'Weights' and added 'Yoga' for the new icons
         exerciseType: initialExerciseType || 'Running', 
@@ -397,6 +397,7 @@ const TrackExerciseNew = ({ currentUser, onLogout, mode = 'full', initialExercis
 
     const handleAddActivity = async () => {
         try {
+            setNewActivityError('');
             const name = newActivityName.trim();
             if (!name) {
                 setNewActivityError('Activity name is required');
@@ -408,6 +409,7 @@ const TrackExerciseNew = ({ currentUser, onLogout, mode = 'full', initialExercis
                 return;
             }
 
+            console.log('📝 Adding activity:', { name, icon: newActivityIcon });
             const payload = { name, icon: newActivityIcon };
             const res = await addActivity(payload);
             if (res && res.status === 409) {
@@ -418,26 +420,43 @@ const TrackExerciseNew = ({ currentUser, onLogout, mode = 'full', initialExercis
             await fetchActivities();
             closeAddModal();
         } catch (err) {
-            if (err.response && err.response.status === 409) {
-                setNewActivityError('That activity already exists');
-                return;
+            console.error('❌ Failed to add activity:', err);
+            if (err.response) {
+                console.error('   Response status:', err.response.status);
+                console.error('   Response data:', err.response.data);
+                
+                if (err.response.status === 409) {
+                    setNewActivityError('That activity already exists');
+                    return;
+                }
+                
+                const errorMsg = err.response.data?.error || err.response.data?.message || 'Failed to add activity';
+                setNewActivityError(errorMsg);
+            } else {
+                setNewActivityError('Network error - server not responding');
             }
-            console.error('Failed to add activity', err);
-            setNewActivityError('Failed to add activity');
         }
     };
 
     const onSubmit = async (e) => {
         e.preventDefault();
-        // ... (onSubmit logic remains the same) ...
+        
+        // Extract username from currentUser object
+        const username = currentUser?.username || currentUser?.id || currentUser;
+        
         const dataToSubmit = {
-            username: currentUser,
-            ...state,
+            username: username,
+            exerciseType: state.exerciseType,
+            description: state.description,
+            duration: Number(state.duration),
+            date: state.date,
         };
+
+        console.log('📊 Submitting exercise data:', dataToSubmit);
 
         try {
             const response = await trackExercise(dataToSubmit);
-            console.log(response.data);
+            console.log('✅ Exercise tracked successfully:', response.data);
 
             setState({
                 exerciseType: '',
@@ -450,7 +469,14 @@ const TrackExerciseNew = ({ currentUser, onLogout, mode = 'full', initialExercis
             setTimeout(() => setMessage(''), 2000);
 
         } catch (error) {
-            console.error('There was an error logging your activity!', error);
+            console.error('❌ There was an error logging your activity!', error);
+            if (error.response) {
+                console.error('   Response status:', error.response.status);
+                console.error('   Response data:', error.response.data);
+                alert(`Failed to log activity: ${error.response.data?.error || error.response.data?.message || 'Unknown error'}`);
+            } else {
+                alert('Failed to log activity: Network error or server not responding');
+            }
         }
     };
 
@@ -839,8 +865,8 @@ const TrackExerciseNew = ({ currentUser, onLogout, mode = 'full', initialExercis
     // ============================================
 
     return (
-        // Changed className to dark-bg for the global page style
-        <div className="track-exercise-page dark-bg">
+        // Apply dark-bg only for video session and full mode, not for embedded modes
+        <div className={`track-exercise-page ${(isVideoSessionActive || mode === 'full') ? 'dark-bg' : ''}`}>
             {/* Video Conference Interface */}
             {isVideoSessionActive ? (
                 <div className="video-conference-container">
@@ -1043,7 +1069,7 @@ const TrackExerciseNew = ({ currentUser, onLogout, mode = 'full', initialExercis
                     {/* Modals retained for full mode */}
                     <Modal show={showAddModal} onHide={closeAddModal} centered className="add-activity-modal">
                         <Modal.Header closeButton>
-                            <Modal.Title>Add Activity</Modal.Title>
+                            <Modal.Title>Add/Delete Activity</Modal.Title>
                         </Modal.Header>
                         <Modal.Body>
                             {renderAddPanel()}

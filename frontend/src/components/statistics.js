@@ -18,18 +18,29 @@ const Statistics = ({ currentUser }) => {
 
   const fetchData = async () => {
     try {
-      const url = `http://localhost:5050/stats/weekly/?user=${currentUser}&start=${moment(
+      // Extract username from currentUser object
+      const username = currentUser?.username || currentUser?.id || currentUser;
+      
+      const url = `http://localhost:5050/stats/weekly/?user=${username}&start=${moment(
         startDate
       ).format('YYYY-MM-DD')}&end=${moment(endDate).format('YYYY-MM-DD')}`;
 
+      console.log('📊 Fetching stats from:', url);
+      
       const resp = await axios.get(url);
+      console.log('✅ Stats response:', resp.data);
+      
       if (Array.isArray(resp.data.stats)) {
         setData(resp.data.stats);
       } else {
         setData([]);
       }
     } catch (err) {
-      console.error("Failed to fetch stats", err);
+      console.error("❌ Failed to fetch stats:", err);
+      if (err.response) {
+        console.error('   Response status:', err.response.status);
+        console.error('   Response data:', err.response.data);
+      }
       setData([]);
     }
   };

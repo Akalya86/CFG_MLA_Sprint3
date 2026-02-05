@@ -22,10 +22,16 @@ const Journal = ({ currentUser, onLogout }) => {
 
     const fetchExercises = async () => {
         try {
+            // Extract username from currentUser object
+            const username = currentUser?.username || currentUser?.id || currentUser;
+            
             // Using the current date states to construct the API URL
-            const url = `http://localhost:5050/stats/weekly/?user=${currentUser}&start=${moment(startDate).format('YYYY-MM-DD')}&end=${moment(endDate).format('YYYY-MM-DD')}`;
+            const url = `http://localhost:5050/stats/weekly/?user=${username}&start=${moment(startDate).format('YYYY-MM-DD')}&end=${moment(endDate).format('YYYY-MM-DD')}`;
+            console.log('📓 Fetching journal data from:', url);
+            
             const response = await axios.get(url);
-            console.log('API Response:', response.data);
+            console.log('✅ Journal API Response:', response.data);
+            
             if (response.data.stats && Array.isArray(response.data.stats)) {
                 setExercises(response.data.stats);
             } else {
@@ -33,7 +39,11 @@ const Journal = ({ currentUser, onLogout }) => {
                 setExercises([]);
             }
         } catch (error) {
-            console.error('Failed to fetch exercises', error);
+            console.error('❌ Failed to fetch exercises:', error);
+            if (error.response) {
+                console.error('   Response status:', error.response.status);
+                console.error('   Response data:', error.response.data);
+            }
         }
     };
 
