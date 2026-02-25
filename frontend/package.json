@@ -6,15 +6,16 @@
     "@heroicons/react": "^2.2.0",
     "@material-ui/core": "^4.12.4",
     "@material-ui/icons": "^4.11.3",
-    "@testing-library/jest-dom": "^5.14.1",
-    "@testing-library/react": "^13.0.0",
+    "@testing-library/jest-dom": "^5.16.5",
+    "@testing-library/react": "^12.1.5",
     "@testing-library/user-event": "^13.2.1",
     "ajv": "^8.17.1",
     "axios": "^1.5.1",
     "bootstrap": "^5.3.2",
-    "leaflet": "^1.9.4",
     "chart.js": "^3.9.1",
     "framer-motion": "^12.23.26",
+    "identity-obj-proxy": "^3.0.0",
+    "leaflet": "^1.9.4",
     "moment": "^2.29.4",
     "react": "^17.0.2",
     "react-bootstrap": "^2.9.0",
@@ -31,10 +32,14 @@
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
+    "test:coverage": "react-scripts test --coverage --watchAll=false",
+    "test:ci": "cross-env CI=true react-scripts test --coverage",
     "eject": "react-scripts eject",
     "cy:open": "cypress open",
     "cy:run": "cypress run",
-    "test:bdd": "cucumber-js src/__tests__/**/*.feature"
+    "test:bdd": "cucumber-js src/__tests__/**/*.feature",
+    "lint": "eslint src/ --fix",
+    "lint:check": "eslint src/"
   },
   "eslintConfig": {
     "extends": [
@@ -55,11 +60,13 @@
     ]
   },
   "devDependencies": {
-    "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
+    "@babel/preset-env": "^7.29.0",
+    "@babel/preset-react": "^7.28.5",
     "@cucumber/cucumber": "^12.2.0",
-    "@testing-library/jest-dom": "^6.0.0",
-    "@testing-library/react": "^14.0.0",
     "babel-jest": "^29.0.0",
-    "jest": "^29.0.0"
+    "cross-env": "^10.1.0",
+    "cypress": "^13.3.0",
+    "jest": "^29.0.0",
+    "jest-junit": "^16.0.0"
   }
 }
