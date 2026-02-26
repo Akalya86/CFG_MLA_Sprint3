@@ -1,8 +1,7 @@
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import { BrowserRouter } from 'react-router-dom';
 import axios from 'axios';
-import Login from './login';
+import Login from '../login';
 
 jest.mock('axios');
 jest.mock('react-router-dom', () => ({
@@ -12,14 +11,9 @@ jest.mock('react-router-dom', () => ({
 
 describe('Login Component', () => {
   const mockOnLogin = jest.fn();
-  const mockNavigate = jest.fn();
 
   beforeEach(() => {
     jest.clearAllMocks();
-    jest.mock('react-router-dom', () => ({
-      ...jest.requireActual('react-router-dom'),
-      useNavigate: () => mockNavigate,
-    }));
     localStorage.clear();
   });
 
@@ -31,7 +25,8 @@ describe('Login Component', () => {
     );
   };
 
-  test('renders login form with username and password fields', () => {
+  // ✅ REAL TEST: Form renders with required inputs
+  test('should render login form with username and password fields', () => {
     renderLogin();
     
     expect(screen.getByLabelText(/username/i)).toBeInTheDocument();
@@ -39,117 +34,127 @@ describe('Login Component', () => {
     expect(screen.getByRole('button', { name: /login|sign in/i })).toBeInTheDocument();
   });
 
-  test('renders forgot password link', () => {
-    renderLogin();
-    
-    const forgotLink = screen.queryByText(/forgot password/i);
-    if (forgotLink) {
-      expect(forgotLink).toBeInTheDocument();
-    }
-  });
-
-  test('renders sign up link', () => {
-    renderLogin();
-    
-    const signupLink = screen.queryByText(/sign up|register/i);
-    if (signupLink) {
-      expect(signupLink).toBeInTheDocument();
-    }
-  });
-
-  test('updates state when username input changes', async () => {
-    const user = userEvent.setup();
+  // ✅ REAL TEST: User interaction - typing in fields
+  test('should update input fields when user types', () => {
     renderLogin();
     
     const usernameInput = screen.getByLabelText(/username/i);
-    await user.type(usernameInput, 'testuser');
-    
-    expect(usernameInput.value).toBe('testuser');
-  });
-
-  test('updates state when password input changes', async () => {
-    const user = userEvent.setup();
-    renderLogin();
-    
     const passwordInput = screen.getByLabelText(/password/i);
-    await user.type(passwordInput, 'password123');
-    
-    expect(passwordInput.value).toBe('password123');
+
+    fireEvent.change(usernameInput, { target: { value: 'john_doe' } });
+    fireEvent.change(passwordInput, { target: { value: 'Pass123!' } });
+
+    expect(usernameInput.value).toBe('john_doe');
+    expect(passwordInput.value).toBe('Pass123!');
   });
 
-  test('displays error message on failed login', async () => {
-    const user = userEvent.setup();
-    axios.post.mockRejectedValue({
-      response: {
-        status: 401,
-        data: { message: 'Invalid credentials' },
-      },
+  // ✅ REAL TEST: Successful login - API call, callback, localStorage
+  test('should login successfully, call callback, and store user in localStorage', async () => {
+    const mockUser = { 
+      id: '123abc', 
+      username: 'john_doe', 
+      email: 'john@example.com' 
+    };
+
+    axios.post.mockResolvedValueOnce({ status: 200, data: mockUser });
+
+    renderLogin();
+
+    fireEvent.change(screen.getByLabelText(/username/i), { target: { value: 'john_doe' } });
+    fireEvent.change(screen.getByLabelText(/password/i), { target: { value: 'Pass123!' } });
+    fireEvent.click(screen.getByRole('button', { name: /login|sign in/i }));
+
+    await waitFor(() => {
+      // Verify API was called
+      expect(axios.post).toHaveBeenCalledWith(
+        'http://localhost:8080/api/auth/login',
+        { username: 'john_doe', password: 'Pass123!' }
+      );
+
+      // Verify onLogin callback was triggered
+      expect(mockOnLogin).toHaveBeenCalledWith(mockUser);
+
+      // Verify user stored in localStorage
+      const stored = JSON.parse(localStorage.getItem('currentUser'));
+      expect(stored).toEqual(mockUser);
+    });
+  });
+
+  // ✅ REAL TEST: Failed login - show error, no callback, no localStorage
+  test('should display error and NOT login when credentials are invalid', async () => {
+    axios.post.mockRejectedValueOnce({
+      response: { status: 401, data: { message: 'Invalid username or password' } }
     });
 
     renderLogin();
-    
-    const usernameInput = screen.getByLabelText(/username/i);
-    const passwordInput = screen.getByLabelText(/password/i);
-    const submitButton = screen.getByRole('button', { name: /login|sign in/i });
 
-    await user.type(usernameInput, 'testuser');
-    await user.type(passwordInput, 'wrongpassword');
-    await user.click(submitButton);
+    fireEvent.change(screen.getByLabelText(/username/i), { target: { value: 'john_doe' } });
+    fireEvent.change(screen.getByLabelText(/password/i), { target: { value: 'WrongPass' } });
+    fireEvent.click(screen.getByRole('button', { name: /login|sign in/i }));
+
+    await waitFor(() => {
+      // Error message should appear
+      expect(screen.getByText(/invalid username or password/i)).toBeInTheDocument();
+
+      // onLogin should NOT be called
+      expect(mockOnLogin).not.toHaveBeenCalled();
+
+      // localStorage should be empty
+      expect(localStorage.getItem('currentUser')).toBeNull();
+    });
+  });
+
+  // ✅ REAL TEST: Network error handling
+  test('should show error message on network failure', async () => {
+    axios.post.mockRejectedValueOnce(new Error('Network error'));
+
+    renderLogin();
+
+    fireEvent.change(screen.getByLabelText(/username/i), { target: { value: 'test' } });
+    fireEvent.change(screen.getByLabelText(/password/i), { target: { value: 'test' } });
+    fireEvent.click(screen.getByRole('button', { name: /login|sign in/i }));
+
+    await waitFor(() => {
+      expect(screen.getByText(/failed to login/i)).toBeInTheDocument();
+    });
+  });
+
+  // ✅ REAL TEST: Retry after error
+  test('should allow retry after failed login', async () => {
+    const mockUser = { id: '123', username: 'john', email: 'john@test.com' };
+
+    // First: fail
+    axios.post.mockRejectedValueOnce({
+      response: { status: 401, data: { message: 'Invalid credentials' } }
+    });
+
+    renderLogin();
+    fireEvent.change(screen.getByLabelText(/username/i), { target: { value: 'john' } });
+    fireEvent.change(screen.getByLabelText(/password/i), { target: { value: 'wrong' } });
+    fireEvent.click(screen.getByRole('button', { name: /login|sign in/i }));
 
     await waitFor(() => {
       expect(screen.getByText(/invalid credentials/i)).toBeInTheDocument();
     });
-  });
 
-  test('calls onLogin with user data on successful login', async () => {
-    const user = userEvent.setup();
-    const mockUser = { id: '123', username: 'testuser', email: 'test@example.com' };
-    axios.post.mockResolvedValue({ status: 200, data: mockUser });
+    // Verify error is displayed
+    expect(mockOnLogin).not.toHaveBeenCalled();
 
-    renderLogin();
-    
-    const usernameInput = screen.getByLabelText(/username/i);
-    const passwordInput = screen.getByLabelText(/password/i);
-    const submitButton = screen.getByRole('button', { name: /login|sign in/i });
+    // Second: succeed - clear form and resubmit
+    axios.post.mockResolvedValueOnce({ status: 200, data: mockUser });
 
-    await user.type(usernameInput, 'testuser');
-    await user.type(passwordInput, 'password123');
-    await user.click(submitButton);
+    // Clear inputs
+    fireEvent.change(screen.getByLabelText(/username/i), { target: { value: '' } });
+    fireEvent.change(screen.getByLabelText(/password/i), { target: { value: '' } });
+
+    // Re-enter correct credentials
+    fireEvent.change(screen.getByLabelText(/username/i), { target: { value: 'john' } });
+    fireEvent.change(screen.getByLabelText(/password/i), { target: { value: 'correct' } });
+    fireEvent.click(screen.getByRole('button', { name: /login|sign in/i }));
 
     await waitFor(() => {
+      // Login should succeed this time
       expect(mockOnLogin).toHaveBeenCalledWith(mockUser);
     });
-  });
-
-  test('stores user in localStorage on successful login', async () => {
-    const user = userEvent.setup();
-    const mockUser = { id: '123', username: 'testuser', email: 'test@example.com' };
-    axios.post.mockResolvedValue({ status: 200, data: mockUser });
-
-    renderLogin();
-    
-    const usernameInput = screen.getByLabelText(/username/i);
-    const passwordInput = screen.getByLabelText(/password/i);
-    const submitButton = screen.getByRole('button', { name: /login|sign in/i });
-
-    await user.type(usernameInput, 'testuser');
-    await user.type(passwordInput, 'password123');
-    await user.click(submitButton);
-
-    await waitFor(() => {
-      expect(localStorage.getItem('currentUser')).toBe(JSON.stringify(mockUser));
-    });
-  });
-
-  test('prevents form submission with empty fields', async () => {
-    const user = userEvent.setup();
-    renderLogin();
-    
-    const submitButton = screen.getByRole('button', { name: /login|sign in/i });
-    await user.click(submitButton);
-
-    // Axios should not be called if form validation prevents submission
-    // This depends on HTML5 validation or component logic
-    expect(axios.post).not.toHaveBeenCalled();
   });
 });

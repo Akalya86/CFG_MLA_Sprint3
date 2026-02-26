@@ -4,6 +4,7 @@ module.exports = {
   moduleNameMapper: {
     '\\.(css|less|scss|sass)$': 'identity-obj-proxy',
     '\\.(jpg|jpeg|png|gif|svg)$': '<rootDir>/src/__mocks__/fileMock.js',
+    '^axios$': '<rootDir>/src/__mocks__/axios.js',
   },
   transform: {
     '^.+\\.(js|jsx)$': 'babel-jest',
@@ -40,6 +41,6 @@ module.exports = {
     'NODE_ENV': 'test',
   },
   timers: 'modern',
-  bail: 1,
+  bail: false,
   verbose: true,
 };

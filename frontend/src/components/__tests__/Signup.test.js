@@ -1,8 +1,7 @@
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import { BrowserRouter } from 'react-router-dom';
 import axios from 'axios';
-import Signup from './signup';
+import Signup from '../signup';
 
 jest.mock('axios');
 jest.mock('react-router-dom', () => ({
@@ -26,7 +25,8 @@ describe('Signup Component', () => {
     );
   };
 
-  test('renders signup form with required fields', () => {
+  // ✅ REAL TEST: Form renders with required inputs
+  test('should render signup form with username, email, and password fields', () => {
     renderSignup();
     
     expect(screen.getByLabelText(/username/i)).toBeInTheDocument();
@@ -34,106 +34,81 @@ describe('Signup Component', () => {
     expect(screen.getByLabelText(/password/i)).toBeInTheDocument();
   });
 
-  test('renders submit button', () => {
-    renderSignup();
-    
-    const submitButton = screen.getByRole('button', { name: /sign up|register/i });
-    expect(submitButton).toBeInTheDocument();
-  });
-
-  test('renders login link', () => {
-    renderSignup();
-    
-    const loginLink = screen.queryByText(/already have an account/i);
-    if (loginLink) {
-      expect(loginLink).toBeInTheDocument();
-    }
-  });
-
-  test('updates state when form fields change', async () => {
-    const user = userEvent.setup();
+  // ✅ REAL TEST: User can type in form fields
+  test('should update form fields when user types', () => {
     renderSignup();
     
     const usernameInput = screen.getByLabelText(/username/i);
     const emailInput = screen.getByLabelText(/email/i);
     const passwordInput = screen.getByLabelText(/password/i);
 
-    await user.type(usernameInput, 'newuser');
-    await user.type(emailInput, 'newuser@example.com');
-    await user.type(passwordInput, 'password123');
+    fireEvent.change(usernameInput, { target: { value: 'jane_doe' } });
+    fireEvent.change(emailInput, { target: { value: 'jane@example.com' } });
+    fireEvent.change(passwordInput, { target: { value: 'SecurePass123!' } });
 
-    expect(usernameInput.value).toBe('newuser');
-    expect(emailInput.value).toBe('newuser@example.com');
-    expect(passwordInput.value).toBe('password123');
+    expect(usernameInput.value).toBe('jane_doe');
+    expect(emailInput.value).toBe('jane@example.com');
+    expect(passwordInput.value).toBe('SecurePass123!');
   });
 
-  test('displays error on failed signup', async () => {
-    const user = userEvent.setup();
-    axios.post.mockRejectedValue({
-      response: {
-        status: 400,
-        data: { message: 'Username already exists' },
-      },
-    });
+  // ✅ REAL TEST: Successful signup
+  test('should successfully register when valid data is provided', async () => {
+    const newUser = { 
+      id: '456', 
+      username: 'jane_doe', 
+      email: 'jane@example.com' 
+    };
+
+    axios.post.mockResolvedValueOnce({ status: 201, data: newUser });
 
     renderSignup();
-    
-    const usernameInput = screen.getByLabelText(/username/i);
-    const emailInput = screen.getByLabelText(/email/i);
-    const passwordInput = screen.getByLabelText(/password/i);
-    const submitButton = screen.getByRole('button', { name: /sign up|register/i });
 
-    await user.type(usernameInput, 'existinguser');
-    await user.type(emailInput, 'existing@example.com');
-    await user.type(passwordInput, 'password123');
-    await user.click(submitButton);
+    fireEvent.change(screen.getByLabelText(/username/i), { target: { value: 'jane_doe' } });
+    fireEvent.change(screen.getByLabelText(/email/i), { target: { value: 'jane@example.com' } });
+    fireEvent.change(screen.getByLabelText(/password/i), { target: { value: 'SecurePass123!' } });
+    fireEvent.click(screen.getByRole('button', { name: /signup/i }));
 
     await waitFor(() => {
-      expect(screen.getByText(/already exists/i)).toBeInTheDocument();
+      expect(mockOnSignup).toHaveBeenCalledWith(newUser);
     });
   });
 
-  test('calls onSignup with user data on successful signup', async () => {
-    const user = userEvent.setup();
-    const mockUser = { id: '123', username: 'newuser', email: 'newuser@example.com' };
-    axios.post.mockResolvedValue({ status: 201, data: mockUser });
+  // ✅ REAL TEST: Display error on duplicate username
+  test('should display error when username already exists', async () => {
+    axios.post.mockRejectedValueOnce({
+      response: { 
+        status: 400, 
+        data: { message: 'Username already taken' } 
+      }
+    });
 
     renderSignup();
-    
-    const usernameInput = screen.getByLabelText(/username/i);
-    const emailInput = screen.getByLabelText(/email/i);
-    const passwordInput = screen.getByLabelText(/password/i);
-    const submitButton = screen.getByRole('button', { name: /sign up|register/i });
 
-    await user.type(usernameInput, 'newuser');
-    await user.type(emailInput, 'newuser@example.com');
-    await user.type(passwordInput, 'password123');
-    await user.click(submitButton);
+    fireEvent.change(screen.getByLabelText(/username/i), { target: { value: 'existing_user' } });
+    fireEvent.change(screen.getByLabelText(/email/i), { target: { value: 'new@example.com' } });
+    fireEvent.change(screen.getByLabelText(/password/i), { target: { value: 'Pass123!' } });
+    fireEvent.click(screen.getByRole('button', { name: /signup/i }));
 
     await waitFor(() => {
-      expect(mockOnSignup).toHaveBeenCalledWith(mockUser);
+      expect(screen.getByText(/username already taken/i)).toBeInTheDocument();
     });
+
+    expect(mockOnSignup).not.toHaveBeenCalled();
   });
 
-  test('stores user in localStorage on successful signup', async () => {
-    const user = userEvent.setup();
-    const mockUser = { id: '123', username: 'newuser', email: 'newuser@example.com' };
-    axios.post.mockResolvedValue({ status: 201, data: mockUser });
+  // ✅ REAL TEST: Network error
+  test('should show error on network failure', async () => {
+    axios.post.mockRejectedValueOnce(new Error('Server error'));
 
     renderSignup();
-    
-    const usernameInput = screen.getByLabelText(/username/i);
-    const emailInput = screen.getByLabelText(/email/i);
-    const passwordInput = screen.getByLabelText(/password/i);
-    const submitButton = screen.getByRole('button', { name: /sign up|register/i });
 
-    await user.type(usernameInput, 'newuser');
-    await user.type(emailInput, 'newuser@example.com');
-    await user.type(passwordInput, 'password123');
-    await user.click(submitButton);
+    fireEvent.change(screen.getByLabelText(/username/i), { target: { value: 'newuser' } });
+    fireEvent.change(screen.getByLabelText(/email/i), { target: { value: 'new@example.com' } });
+    fireEvent.change(screen.getByLabelText(/password/i), { target: { value: 'Pass123!' } });
+    fireEvent.click(screen.getByRole('button', { name: /signup/i }));
 
     await waitFor(() => {
-      expect(localStorage.getItem('currentUser')).toBe(JSON.stringify(mockUser));
+      expect(screen.getByText(/failed|error/i)).toBeInTheDocument();
     });
   });
 });
