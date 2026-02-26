@@ -55,11 +55,11 @@ const Signup = ({ onSignup }) => {
         onSignup(userObj);
         navigate('/'); // redirect after signup
       } else {
-        setError(response.data);
+        setError(response.data?.message || JSON.stringify(response.data) || 'Signup failed');
       }
     } catch (error) {
       console.error('Error during registration', error);
-      setError(error.response?.data || 'An error occurred during registration. Please try again.');
+      setError(error.response?.data?.message || error.response?.data || 'An error occurred during registration. Please try again.');
     }
   };
 

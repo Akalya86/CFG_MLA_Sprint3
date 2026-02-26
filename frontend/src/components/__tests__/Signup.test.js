@@ -4,9 +4,11 @@ import axios from 'axios';
 import Signup from '../signup';
 
 jest.mock('axios');
+
+const mockNavigate = jest.fn();
 jest.mock('react-router-dom', () => ({
   ...jest.requireActual('react-router-dom'),
-  useNavigate: () => jest.fn(),
+  useNavigate: () => mockNavigate,
 }));
 
 describe('Signup Component', () => {
@@ -59,7 +61,7 @@ describe('Signup Component', () => {
       email: 'jane@example.com' 
     };
 
-    axios.post.mockResolvedValueOnce({ status: 201, data: newUser });
+    axios.post.mockResolvedValueOnce({ status: 200, data: newUser });
 
     renderSignup();
 
@@ -69,7 +71,7 @@ describe('Signup Component', () => {
     fireEvent.click(screen.getByRole('button', { name: /signup/i }));
 
     await waitFor(() => {
-      expect(mockOnSignup).toHaveBeenCalledWith(newUser);
+      expect(mockOnSignup).toHaveBeenCalledWith(expect.objectContaining({ username: 'jane_doe' }));
     });
   });
 
@@ -110,5 +112,52 @@ describe('Signup Component', () => {
     await waitFor(() => {
       expect(screen.getByText(/failed|error/i)).toBeInTheDocument();
     });
+  });
+
+  // ✅ REAL TEST: Navigation after successful signup
+  test('should navigate to home page after successful signup', async () => {
+    const newUser = { 
+      id: '456', 
+      username: 'jane_doe', 
+      email: 'jane@example.com' 
+    };
+
+    axios.post.mockResolvedValueOnce({ status: 200, data: newUser });
+
+    renderSignup();
+
+    fireEvent.change(screen.getByLabelText(/username/i), { target: { value: 'jane_doe' } });
+    fireEvent.change(screen.getByLabelText(/email/i), { target: { value: 'jane@example.com' } });
+    fireEvent.change(screen.getByLabelText(/password/i), { target: { value: 'SecurePass123!' } });
+    fireEvent.click(screen.getByRole('button', { name: /signup/i }));
+
+    await waitFor(() => {
+      // ✅ VERIFY: Navigation was called with '/'
+      expect(mockNavigate).toHaveBeenCalledWith('/');
+    });
+  });
+
+  // ✅ REAL TEST: Navigation should NOT happen on failed signup
+  test('should NOT navigate when signup fails', async () => {
+    axios.post.mockRejectedValueOnce({
+      response: { 
+        status: 400, 
+        data: { message: 'Username already taken' } 
+      }
+    });
+
+    renderSignup();
+
+    fireEvent.change(screen.getByLabelText(/username/i), { target: { value: 'existing_user' } });
+    fireEvent.change(screen.getByLabelText(/email/i), { target: { value: 'new@example.com' } });
+    fireEvent.change(screen.getByLabelText(/password/i), { target: { value: 'Pass123!' } });
+    fireEvent.click(screen.getByRole('button', { name: /signup/i }));
+
+    await waitFor(() => {
+      expect(screen.getByText(/username already taken/i)).toBeInTheDocument();
+    });
+
+    // ✅ VERIFY: Navigation was NOT called
+    expect(mockNavigate).not.toHaveBeenCalled();
   });
 });

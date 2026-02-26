@@ -4,9 +4,12 @@ import axios from 'axios';
 import Login from '../login';
 
 jest.mock('axios');
+
+// Mock useNavigate to track navigation calls
+const mockNavigate = jest.fn();
 jest.mock('react-router-dom', () => ({
   ...jest.requireActual('react-router-dom'),
-  useNavigate: () => jest.fn(),
+  useNavigate: () => mockNavigate,
 }));
 
 describe('Login Component', () => {
@@ -156,5 +159,43 @@ describe('Login Component', () => {
       // Login should succeed this time
       expect(mockOnLogin).toHaveBeenCalledWith(mockUser);
     });
+  });
+
+  // ✅ REAL TEST: Navigation after successful login
+  test('should navigate to home page after successful login', async () => {
+    const mockUser = { id: '123', username: 'john', email: 'john@test.com' };
+
+    axios.post.mockResolvedValueOnce({ status: 200, data: mockUser });
+
+    renderLogin();
+
+    fireEvent.change(screen.getByLabelText(/username/i), { target: { value: 'john' } });
+    fireEvent.change(screen.getByLabelText(/password/i), { target: { value: 'correct' } });
+    fireEvent.click(screen.getByRole('button', { name: /login|sign in/i }));
+
+    await waitFor(() => {
+      // ✅ VERIFY: Navigation was called with '/'
+      expect(mockNavigate).toHaveBeenCalledWith('/');
+    });
+  });
+
+  // ✅ REAL TEST: Navigation should NOT happen on failed login
+  test('should NOT navigate when login fails', async () => {
+    axios.post.mockRejectedValueOnce({
+      response: { status: 401, data: { message: 'Invalid credentials' } }
+    });
+
+    renderLogin();
+
+    fireEvent.change(screen.getByLabelText(/username/i), { target: { value: 'john' } });
+    fireEvent.change(screen.getByLabelText(/password/i), { target: { value: 'wrong' } });
+    fireEvent.click(screen.getByRole('button', { name: /login|sign in/i }));
+
+    await waitFor(() => {
+      expect(screen.getByText(/invalid credentials/i)).toBeInTheDocument();
+    });
+
+    // ✅ VERIFY: Navigation was NOT called
+    expect(mockNavigate).not.toHaveBeenCalled();
   });
 });
