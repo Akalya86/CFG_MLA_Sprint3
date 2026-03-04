@@ -1,4 +1,3 @@
-// Activities.js - Main component for displaying and managing user activities on the dashboard.
 import React, { useState, useEffect } from "react";
 import { getActivities } from "../../api";
 import TrackExerciseNew from "../trackExerciseNew";
