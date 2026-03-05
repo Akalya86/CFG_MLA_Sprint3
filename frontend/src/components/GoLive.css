@@ -1,0 +1,424 @@
+/* ==================== Go Live Page ==================== */
+
+.go-live-page.dark-bg {
+    min-height: 100vh;
+    padding: 30px 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+}
+
+/* ==================== Go Live Setup ==================== */
+
+.go-live-setup {
+    width: 100%;
+    max-width: 700px;
+    padding: 40px 20px;
+}
+
+.go-live-card {
+    background: rgba(30, 30, 30, 0.8);
+    border: 1px solid rgba(77, 181, 244, 0.2);
+    border-radius: 16px;
+    padding: 40px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.go-live-card h2 {
+    color: #4DB5F4;
+    margin-bottom: 30px;
+    font-size: 1.8em;
+    font-weight: 600;
+    text-align: center;
+}
+
+.go-live-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.go-live-form .form-group label {
+    color: #ccc;
+    font-weight: 500;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.go-live-form .form-control {
+    background-color: rgba(51, 51, 51, 0.6) !important;
+    color: white !important;
+    border: 1px solid rgba(77, 181, 244, 0.3) !important;
+    padding: 12px;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+.go-live-form .form-control:focus {
+    background-color: rgba(51, 51, 51, 0.8) !important;
+    border-color: #4DB5F4 !important;
+    box-shadow: 0 0 0 0.25rem rgba(77, 181, 244, 0.25);
+}
+
+.go-live-form .form-control::placeholder {
+    color: #888;
+}
+
+/* ==================== Invite Input Group ==================== */
+
+.invite-input-group {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.invite-input-group .form-control {
+    flex: 1;
+}
+
+.invite-btn {
+    background-color: #4DB5F4 !important;
+    border: none !important;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.invite-btn:hover {
+    background-color: #3895d3 !important;
+}
+
+/* ==================== Invited Users List ==================== */
+
+.invited-users-list {
+    background-color: rgba(51, 51, 51, 0.4);
+    border: 1px solid rgba(77, 181, 244, 0.2);
+    border-radius: 6px;
+    padding: 15px;
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+.invited-user-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    background-color: rgba(40, 40, 40, 0.5);
+    border-radius: 4px;
+    margin-bottom: 8px;
+    border-left: 3px solid #4DB5F4;
+}
+
+.invited-user-item span {
+    color: #ccc;
+    font-size: 0.95rem;
+}
+
+.remove-user-btn {
+    padding: 4px 10px !important;
+    font-size: 0.85rem !important;
+}
+
+/* ==================== Go Live Button ==================== */
+
+.go-live-btn {
+    background-color: #4DB5F4 !important;
+    border: none !important;
+    color: white !important;
+    padding: 15px 40px;
+    font-size: 1.1em;
+    font-weight: 600;
+    border-radius: 8px;
+    margin-top: 20px;
+    transition: all 0.3s;
+    width: 100%;
+}
+
+.go-live-btn:hover {
+    background-color: #3895d3 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(77, 181, 244, 0.4);
+}
+
+/* ==================== Video Conference Container ==================== */
+
+.video-conference-container {
+    width: 100%;
+    max-width: 1400px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+}
+
+/* ==================== Video Header ==================== */
+
+.video-header {
+    background: rgba(30, 30, 30, 0.8);
+    border: 1px solid rgba(77, 181, 244, 0.2);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(8px);
+}
+
+.header-left h2 {
+    color: #4DB5F4;
+    margin: 0;
+    font-size: 1.6em;
+    margin-bottom: 10px;
+}
+
+.session-code-display {
+    color: #ccc;
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+}
+
+.code-badge {
+    background-color: rgba(77, 181, 244, 0.2);
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-weight: 600;
+    color: #4DB5F4;
+}
+
+.invitation-status {
+    color: #4ade80;
+    font-size: 0.9rem;
+    margin-top: 8px;
+}
+
+.end-call-btn {
+    height: fit-content;
+}
+
+/* ==================== Invitation Notification ==================== */
+
+.invitation-notification {
+    background: rgba(79, 172, 254, 0.1);
+    border: 1px solid rgba(77, 181, 244, 0.3);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.notification-content h4 {
+    color: #4DB5F4;
+    margin-bottom: 12px;
+}
+
+.notification-content p {
+    color: #ccc;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+.notification-note {
+    color: #888;
+    font-size: 0.85rem;
+    margin-top: 10px;
+}
+
+/* ==================== Video Grid ==================== */
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    width: 100%;
+}
+
+.video-feed {
+    position: relative;
+    background: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    height: 300px;
+    border: 2px solid rgba(77, 181, 244, 0.2);
+}
+
+.video-feed.main-video {
+    grid-column: 1;
+    max-height: 500px;
+    height: 400px;
+}
+
+.video-stream,
+.video-stream-participant {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: #000;
+}
+
+.video-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+}
+
+.video-placeholder.camera-off {
+    background: linear-gradient(135deg, #4d1a1a 0%, #2d1a2d 100%);
+}
+
+.camera-off-message p {
+    color: #ff4444;
+    font-size: 1.2em;
+    font-weight: 600;
+    margin: 0;
+}
+
+.video-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.participant-icon,
+.empty-icon {
+    font-size: 3em;
+}
+
+.empty-icon {
+    color: #666;
+    font-size: 2.5em;
+    font-weight: bold;
+}
+
+.video-label {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 8px 12px;
+    border-radius: 6px;
+    backdrop-filter: blur(4px);
+}
+
+.user-name {
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.mic-status,
+.connection-status {
+    font-size: 0.85rem;
+}
+
+.connection-status.connected {
+    color: #4ade80;
+}
+
+.connection-status.waiting {
+    color: #fbbf24;
+}
+
+.empty-slot .video-label {
+    justify-content: center;
+    bottom: 50%;
+    transform: translateY(50%);
+}
+
+/* ==================== Video Controls ==================== */
+
+.video-controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(30, 30, 30, 0.8);
+    border: 1px solid rgba(77, 181, 244, 0.2);
+    border-radius: 12px;
+    flex-wrap: wrap;
+}
+
+.control-btn {
+    padding: 12px 24px !important;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.2s;
+    min-width: 120px;
+}
+
+.control-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.end-session-btn {
+    background-color: #f87171 !important;
+}
+
+.end-session-btn:hover {
+    background-color: #dc2626 !important;
+}
+
+/* ==================== Session Info ==================== */
+
+.session-info {
+    text-align: center;
+    color: #ccc;
+    padding: 15px;
+    background: rgba(30, 30, 30, 0.5);
+    border-radius: 8px;
+    font-size: 0.95rem;
+}
+
+.session-info p {
+    margin: 0;
+}
+
+/* ==================== Responsive ==================== */
+
+@media (max-width: 768px) {
+    .go-live-card {
+        padding: 20px;
+    }
+
+    .go-live-card h2 {
+        font-size: 1.3em;
+    }
+
+    .video-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .video-feed.main-video {
+        grid-column: 1;
+    }
+
+    .video-controls {
+        flex-direction: column;
+    }
+
+    .control-btn {
+        width: 100%;
+    }
+
+    .video-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .end-call-btn {
+        width: 100%;
+    }
+}

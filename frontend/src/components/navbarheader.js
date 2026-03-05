@@ -49,6 +49,7 @@ export default function Navbar1() {
         <a href="#features" className="login-btn">Features</a> */}
         <a href="/login" className="login-btn">Login</a>
         <a href="/signup" className="signup-btn">Sign Up</a>
+       
         <div style={{ display: 'inline-flex', gap: 8, alignItems: 'center' }}>
           <button
             type="button"

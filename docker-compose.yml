@@ -50,6 +50,24 @@ services:
     networks:
       - app-network
 
+
+  nutrition-service:
+    build:
+      context: ./nutrition-service
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=development
+      - MONGO_URI=mongodb://root:cfgmla23@mongodb:27017/nutrition
+      - USDA_API_KEY=OkWnKUpSiWVjsf7hJtgqm03zPdZ8GBhrintl586l
+    ports:
+      - "4000:4000"
+    depends_on:
+      - mongodb
+    networks:
+      - app-network
+
+
   mongodb:
     image: mongo:latest
     environment:
@@ -61,6 +79,71 @@ services:
       - mongodbdata:/data/db
     networks:
       - app-network
+  
+  prometheus:
+    image: prom/prometheus:latest
+    volumes:
+      - ./prometheus:/etc/prometheus
+    ports:
+      - "9090:9090"
+    networks:
+      - app-network
+
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=cfgmla23
+      - GF_USERS_ALLOW_SIGN_UP=false
+    depends_on:
+      - prometheus
+    networks:
+      - app-network
+
+  node_exporter:
+    image: prom/node-exporter:latest
+    container_name: node_exporter
+    pid: host  
+    volumes:
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - /:/rootfs:ro  
+    command:
+      - '--path.procfs=/host/proc'
+      - '--path.sysfs=/host/sys'
+      - '--path.rootfs=/host'
+    restart: unless-stopped
+    networks:
+      - app-network
+    ports:
+      - "9100:9100"
+
+  nginx_exporter:
+    image: nginx/nginx-prometheus-exporter:latest
+    command:
+      - -nginx.scrape-uri=http://frontend/nginx_status
+    ports:
+      - "9113:9113"
+    depends_on:
+      - frontend
+    networks:
+      - app-network
+
+  mongodb_exporter:
+    image: percona/mongodb_exporter:0.40.0
+    container_name: mongodb_exporter
+    environment:
+      - MONGODB_URI=mongodb://root:cfgmla23@mongodb:27017
+    ports:
+      - "9216:9216"
+    depends_on:
+      - mongodb
+    networks:
+      - app-network
+
 
 networks:
   app-network:
@@ -68,3 +151,4 @@ networks:
 
 volumes:
   mongodbdata:
+  grafana_data:

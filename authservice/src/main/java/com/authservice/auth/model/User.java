@@ -18,6 +18,9 @@ public class User {
     private String firstname;
     private String lastname;
     private String gender;
+    private boolean profileCompleted = false;
+
+    private Profile profile; // nested object
 
 // Getters and setters
 
@@ -96,6 +99,22 @@ public class User {
 
     public void setResetToken(String token) { this.resetToken = token; }
     public void setResetTokenExpiry(LocalDateTime expiry) { this.resetTokenExpiry = expiry; }
+
+    public boolean isProfileCompleted() { 
+          return profileCompleted; 
+    }
+
+    public void setProfileCompleted(boolean profileCompleted) { 
+          this.profileCompleted = profileCompleted; 
+    }
+
+    public Profile getProfile() { 
+          return profile; 
+    }
+
+    public void setProfile(Profile profile) { 
+          this.profile = profile; 
+    }
 
     
 }

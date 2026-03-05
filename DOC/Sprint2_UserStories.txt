@@ -24,7 +24,7 @@ Discussing on the user stories
 6.	Adding BMI Calculator - Moni
 7.	Explore Dashboard (Look and feel) - Akalya
 
-8.	Importing tickets from Jira to click up - supriya
+8.	Importing tickets from Jira to click up - supriya********
 9.	TDD 
 10.	BDD
 11.	CI

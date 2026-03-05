@@ -1,0 +1,90 @@
+/* Profile container card */
+.profile-container {
+  max-width: 720px;
+  margin: 40px auto;
+  padding: 40px;
+  background-color: #1e1e1e;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  color: #fff;
+}
+
+/* Main title (same as signup) */
+.signup-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #00d4ff;   /* cyan accent */
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+/* Step headings */
+.step-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #00d4ff;   /* cyan accent */
+  margin-bottom: 15px;
+}
+
+/* Section headings inside review block */
+.review-block h5 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #00d4ff;   /* cyan accent */
+  margin-top: 15px;
+}
+
+/* Labels (same as signup) */
+.profile-container label {
+  font-weight: 500;
+  margin-bottom: 6px;
+  display: block;
+  color: #ddd;      /* light gray */
+}
+
+/* Inputs & selects */
+.profile-container input,
+.profile-container select {
+  background-color: #2a2a2a;
+  color: #fff;
+  border: 1px solid #555;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 15px;
+  width: 100%;
+}
+
+.profile-container input:focus,
+.profile-container select:focus {
+  border-color: #00d4ff;
+  outline: none;
+  box-shadow: 0 0 6px rgba(0, 212, 255, 0.6);
+}
+
+/* Buttons (same gradient as signup) */
+.profile-btn {
+  background: linear-gradient(90deg, #00d4ff, #0077ff);
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  color: white;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.profile-btn:hover {
+  background: linear-gradient(90deg, #0077ff, #00d4ff);
+}
+
+/* Review block */
+.review-block {
+  background-color: #2a2a2a;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.review-block p {
+  margin: 6px 0;
+  color: #ccc;
+}
