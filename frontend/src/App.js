@@ -24,6 +24,7 @@ import Activities from './components/dashboard/Activities';
 import ProfileView from './components/profile/ProfileView';
 import ProfileEdit from './components/profile/ProfileEdit';
 import Nutrition from "./components/Nutrition";
+import { getAuthBaseUrl } from './services/authBaseUrl';
 import {
   clearSessionActivityCookie,
   getSessionIdleTimeoutMs,
@@ -31,7 +32,7 @@ import {
   setSessionActivityNow
 } from './services/sessionCookie';
 
-const AUTH_BASE_URL = process.env.REACT_APP_AUTH_BASE_URL || 'http://localhost:8080';
+const AUTH_BASE_URL = getAuthBaseUrl();
 const HEARTBEAT_MIN_INTERVAL_MS = 60 * 1000;
 
 

@@ -63,6 +63,7 @@ spec:
         values:
           - nutrition-service
           - activity-tracking
+          - authservice
   policyTypes:
     - Egress
   egress:

@@ -2,8 +2,9 @@ import React, { useState } from 'react';
 import { Button, Form, Alert } from 'react-bootstrap';
 import axios from 'axios';
 import { Link, useNavigate } from 'react-router-dom';
+import { getAuthBaseUrl } from '../services/authBaseUrl';
 
-const AUTH_BASE_URL = process.env.REACT_APP_AUTH_BASE_URL || 'http://localhost:8080';
+const AUTH_BASE_URL = getAuthBaseUrl();
 
 const Login = ({ onLogin }) => {
   const navigate = useNavigate(); 
