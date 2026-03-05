@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import axios from 'axios';
 import './App.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
 
@@ -23,38 +24,143 @@ import Activities from './components/dashboard/Activities';
 import ProfileView from './components/profile/ProfileView';
 import ProfileEdit from './components/profile/ProfileEdit';
 import Nutrition from "./components/Nutrition";
+import {
+  clearSessionActivityCookie,
+  getSessionIdleTimeoutMs,
+  hasSessionIdleTimedOut,
+  setSessionActivityNow
+} from './services/sessionCookie';
+
+const AUTH_BASE_URL = process.env.REACT_APP_AUTH_BASE_URL || 'http://localhost:8080';
+const HEARTBEAT_MIN_INTERVAL_MS = 60 * 1000;
 
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [currentUser, setCurrentUser] = useState(null);
 
-  // Restore state from localStorage on refresh
-  useEffect(() => {
-    const savedUser = localStorage.getItem("currentUser");
-    if (savedUser) {
-      setIsLoggedIn(true);
-      setCurrentUser(JSON.parse(savedUser));
-    }
-  }, []);
-
-  const handleLogout = () => {
+  const clearClientSession = () => {
     setIsLoggedIn(false);
     setCurrentUser(null);
-    localStorage.clear();
+    clearSessionActivityCookie();
   };
 
+  const notifyServerLogout = async () => {
+    try {
+      await axios.post(`${AUTH_BASE_URL}/api/auth/logout`, {}, { withCredentials: true });
+    } catch (error) {
+      console.warn('Logout request failed:', error?.message || error);
+    }
+  };
+
+  const handleLogout = async () => {
+    clearClientSession();
+    await notifyServerLogout();
+  };
+
+
+  // Restore state from secure cookie-backed session on refresh
+  useEffect(() => {
+    let isMounted = true;
+
+    const restoreSession = async () => {
+      if (hasSessionIdleTimedOut()) {
+        clearClientSession();
+        await notifyServerLogout();
+        return;
+      }
+
+      try {
+        const response = await axios.get(`${AUTH_BASE_URL}/api/auth/session`, {
+          withCredentials: true
+        });
+
+        if (!isMounted) {
+          return;
+        }
+
+        if (response.status === 200 && response.data?.id) {
+          const user = {
+            id: response.data.id,
+            username: response.data.username,
+            email: response.data.email
+          };
+
+          setIsLoggedIn(true);
+          setCurrentUser(user);
+          setSessionActivityNow();
+        } else {
+          clearClientSession();
+        }
+      } catch (_error) {
+        if (isMounted) {
+          clearClientSession();
+        }
+      }
+    };
+
+    restoreSession();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
   const handleLogin = (user) => {
-    // user should be { id, username } from backend
     setIsLoggedIn(true);
-    setCurrentUser({ id: user.id, username: user.username });
-    localStorage.setItem("currentUser", JSON.stringify(user));
+    setCurrentUser({ id: user.id, username: user.username, email: user.email });
+    setSessionActivityNow();
   };
 
   const handleProfileUpdate = (updatedUser) => {
     setCurrentUser(updatedUser);
-    localStorage.setItem("currentUser", JSON.stringify(updatedUser));
+   
   };
+
+  useEffect(() => {
+    if (!isLoggedIn) {
+      return undefined;
+    }
+
+    let lastHeartbeatAt = 0;
+
+    const sendHeartbeat = async () => {
+      const now = Date.now();
+      if (now - lastHeartbeatAt < HEARTBEAT_MIN_INTERVAL_MS) {
+        return;
+      }
+
+      lastHeartbeatAt = now;
+
+      try {
+        await axios.post(`${AUTH_BASE_URL}/api/auth/session/heartbeat`, {}, { withCredentials: true });
+      } catch (error) {
+        if (error?.response?.status === 401) {
+          await handleLogout();
+        }
+      }
+    };
+
+    const onUserActivity = () => {
+      setSessionActivityNow();
+      sendHeartbeat();
+    };
+
+    const events = ['click', 'keydown', 'mousemove', 'scroll', 'touchstart'];
+    events.forEach((eventName) => window.addEventListener(eventName, onUserActivity));
+
+    const idleCheckInterval = window.setInterval(async () => {
+      if (hasSessionIdleTimedOut()) {
+        await handleLogout();
+      }
+    }, Math.min(getSessionIdleTimeoutMs(), 60 * 1000));
+
+    return () => {
+      events.forEach((eventName) => window.removeEventListener(eventName, onUserActivity));
+      window.clearInterval(idleCheckInterval);
+    };
+  }, [isLoggedIn]);
+
 
   return (
     <div className="App">

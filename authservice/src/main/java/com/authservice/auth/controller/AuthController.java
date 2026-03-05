@@ -18,11 +18,23 @@ import javax.mail.MessagingException;
 import javax.mail.internet.InternetAddress;
 import com.authservice.auth.dto.LoginResponse;
 import com.authservice.auth.dto.SignupResponse;
+import com.authservice.auth.service.SessionService;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseCookie;
+
+import javax.servlet.http.Cookie;
+import javax.servlet.http.HttpServletRequest;
+
+import java.time.Duration;
 
 @RestController
 @CrossOrigin(origins = "*", allowedHeaders = "*")
 @RequestMapping("/api/auth")
 public class AuthController {
+
+    private static final String SESSION_COOKIE_NAME = "mla_session_id";
+    private static final Duration SESSION_COOKIE_MAX_AGE = Duration.ofHours(1);
 
     @Autowired
     private UserRepository userRepository;
@@ -32,6 +44,9 @@ public class AuthController {
 
     @Autowired
     private JavaMailSender mailSender;
+
+    @Autowired
+    private SessionService sessionService;
 
     @PostMapping("/signup")
     public ResponseEntity<?> registerUser(@RequestBody User user) {
@@ -71,20 +86,93 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<?> authenticateUser(@RequestBody User user) {
+    public ResponseEntity<?> authenticateUser(@RequestBody User user, HttpServletRequest request) {
+        if (!isAllowedHttpScheme(request)) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body("Unsupported request scheme. Only HTTP/HTTPS are allowed.");
+        }
         User existingUser = userRepository.findByUsername(user.getUsername());
 
         if (existingUser != null && passwordEncoder.matches(user.getPassword(), existingUser.getPassword())) {
+
+            String sessionId = sessionService.createSession(existingUser);
+            ResponseCookie cookie = createSessionCookie(sessionId, isSecureRequest(request));
             // ✅ Only return id, username, email
-            return ResponseEntity.ok(new LoginResponse(
-                existingUser.getId(),
-                existingUser.getUsername(),
-                existingUser.getEmail()
+            return ResponseEntity.ok()
+                    .header(HttpHeaders.SET_COOKIE, cookie.toString())
+                    .body(new LoginResponse(
+                            existingUser.getId(),
+                            existingUser.getUsername(),
+                            existingUser.getEmail()
             ));
         } else {
             return ResponseEntity.status(401).body("Invalid credentials");
         }
     }
+
+    @GetMapping("/session")
+    public ResponseEntity<?> getSession(HttpServletRequest request) {
+        if (!isAllowedHttpScheme(request)) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body("Unsupported request scheme. Only HTTP/HTTPS are allowed.");
+        }
+
+        String sessionId = readCookie(request, SESSION_COOKIE_NAME);
+        if (sessionId == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("No active session");
+        }
+
+        LoginResponse loginResponse = sessionService.validateAndTouchSession(sessionId);
+        if (loginResponse == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .header(HttpHeaders.SET_COOKIE, clearSessionCookie(isSecureRequest(request)).toString())
+                    .body("Session expired");
+        }
+
+        return ResponseEntity.ok()
+                .header(HttpHeaders.SET_COOKIE, createSessionCookie(sessionId, isSecureRequest(request)).toString())
+                .body(loginResponse);
+    }
+
+    @PostMapping("/session/heartbeat")
+    public ResponseEntity<?> heartbeat(HttpServletRequest request) {
+        if (!isAllowedHttpScheme(request)) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body("Unsupported request scheme. Only HTTP/HTTPS are allowed.");
+        }
+
+        String sessionId = readCookie(request, SESSION_COOKIE_NAME);
+        if (sessionId == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("No active session");
+        }
+
+        LoginResponse loginResponse = sessionService.validateAndTouchSession(sessionId);
+        if (loginResponse == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .header(HttpHeaders.SET_COOKIE, clearSessionCookie(isSecureRequest(request)).toString())
+                    .body("Session expired");
+        }
+
+        return ResponseEntity.ok()
+                .header(HttpHeaders.SET_COOKIE, createSessionCookie(sessionId, isSecureRequest(request)).toString())
+                .body("Session refreshed");
+    }
+
+    @PostMapping("/logout")
+    public ResponseEntity<?> logout(HttpServletRequest request) {
+        if (!isAllowedHttpScheme(request)) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body("Unsupported request scheme. Only HTTP/HTTPS are allowed.");
+        }
+
+        String sessionId = readCookie(request, SESSION_COOKIE_NAME);
+        sessionService.invalidate(sessionId);
+
+        return ResponseEntity.ok()
+                .header(HttpHeaders.SET_COOKIE, clearSessionCookie(isSecureRequest(request)).toString())
+                .body("Logged out successfully");
+    }
+
 
     @PostMapping("/forgot-password")
     public ResponseEntity<?> forgotPassword(@RequestBody ForgotPasswordRequest request) {
@@ -147,4 +235,59 @@ public class AuthController {
 
         return ResponseEntity.ok("Password reset successful");
     }
+
+    private String readCookie(HttpServletRequest request, String cookieName) {
+        Cookie[] cookies = request.getCookies();
+        if (cookies == null) {
+            return null;
+        }
+
+        for (Cookie cookie : cookies) {
+            if (cookieName.equals(cookie.getName())) {
+                return cookie.getValue();
+            }
+        }
+
+        return null;
+    }
+
+    private ResponseCookie createSessionCookie(String sessionId, boolean secure) {
+        return ResponseCookie.from(SESSION_COOKIE_NAME, sessionId)
+                .httpOnly(true)
+                .secure(secure)
+                .sameSite("Strict")
+                .path("/")
+                .maxAge(SESSION_COOKIE_MAX_AGE)
+                .build();
+    }
+
+    private ResponseCookie clearSessionCookie(boolean secure) {
+        return ResponseCookie.from(SESSION_COOKIE_NAME, "")
+                .httpOnly(true)
+                .secure(secure)
+                .sameSite("Strict")
+                .path("/")
+                .maxAge(0)
+                .build();
+    }
+
+    private boolean isSecureRequest(HttpServletRequest request) {
+        return "https".equalsIgnoreCase(getRequestScheme(request));
+    }
+
+    private boolean isAllowedHttpScheme(HttpServletRequest request) {
+        String scheme = getRequestScheme(request);
+        return "http".equalsIgnoreCase(scheme) || "https".equalsIgnoreCase(scheme);
+    }
+
+    private String getRequestScheme(HttpServletRequest request) {
+        String forwardedProto = request.getHeader("X-Forwarded-Proto");
+        if (forwardedProto != null && !forwardedProto.trim().isEmpty()) {
+            return forwardedProto.split(",")[0].trim().toLowerCase();
+        }
+        return request.getScheme();
+    }
+
 }
+
+    

@@ -3,6 +3,8 @@ import { Button, Form, Alert } from 'react-bootstrap';
 import axios from 'axios';
 import { Link, useNavigate } from 'react-router-dom';
 
+const AUTH_BASE_URL = process.env.REACT_APP_AUTH_BASE_URL || 'http://localhost:8080';
+
 const Login = ({ onLogin }) => {
   const navigate = useNavigate(); 
   const [username, setUsername] = useState('');
@@ -13,10 +15,14 @@ const Login = ({ onLogin }) => {
     e.preventDefault();
 
     try {
-      const response = await axios.post('http://localhost:8080/api/auth/login', {
-        username,
-        password,
-      });
+      const response = await axios.post(
+        `${AUTH_BASE_URL}/api/auth/login`,
+        {
+          username,
+          password
+        },
+        {withCredentials: true} // Include cookies for session management
+      );
 
       if (response.status === 200) {
         // Backend should return { id, username, email }

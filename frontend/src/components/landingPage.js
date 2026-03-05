@@ -15,7 +15,7 @@ const getAuthBaseUrl = () => {
     return "http://localhost:8080";
   }
 
-  return "http://authservice:8080";
+  return `${window.location.protocol}//${hostname}:8080`;
 };
 
 export default function LandingPage() {
