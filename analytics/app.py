@@ -17,8 +17,9 @@ CORS(app, resources={r"/*": {"origins": "*"}},
      methods="GET,HEAD,POST,OPTIONS,PUT,PATCH,DELETE")
 
 load_dotenv()
-mongo_uri = os.getenv('MONGO_URI')
-mongo_db = os.getenv('MONGO_DB')
+mongo_uri = os.getenv('MONGO_URI', 'mongodb://localhost:27017')
+mongo_db = os.getenv('MONGO_DB', 'analytics')
+
 
 client = MongoClient(mongo_uri)
 db = client[mongo_db]

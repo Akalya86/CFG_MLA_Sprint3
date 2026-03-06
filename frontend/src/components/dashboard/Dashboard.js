@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";   // ✅ use axios like ProfileView
-import Cards from "./Cards";
 import Charts from "./Charts";
 import "./Dashboard.css";
+import GPSRoutes from "./GPSRoutes";
 
 export default function Dashboard({ currentUser }) {
   const [user, setUser] = useState(null);
@@ -45,26 +45,17 @@ export default function Dashboard({ currentUser }) {
 
   const profile = user.profile || {};
   console.log("Dashboard: extracted profile object:", profile);
+    return (
+      <>
+        {/* GPS Routes Section - Week-based aggregation with BMI */}
+      
+          <GPSRoutes
+            bmi={profile.bmi}
+            bmiCategory={profile.bmiCategory}
+          />
+      
 
-  return (
-    <>
-      <div className="cards-container">
-        <Cards title="Calories Burned" value="-- kcal" />
-        <Cards title="Steps Taken" value="-- steps" />
-
-        {/* ✅ BMI Card */}
-        <Cards
-          title="BMI"
-          value={
-            profile.bmi
-              ? `${profile.bmi} (${profile.bmiCategory})`
-              : "--"
-          }
-        />
-
-        <Cards title="Other Info" value="--" />
-      </div>
-
+  
       <Charts />
     </>
   );

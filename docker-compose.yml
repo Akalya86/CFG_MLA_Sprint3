@@ -55,6 +55,7 @@ services:
     build:
       context: ./nutrition-service
       dockerfile: Dockerfile
+    restart: unless-stopped
     environment:
       - NODE_ENV=development
       - MONGO_URI=mongodb://root:cfgmla23@mongodb:27017/nutrition

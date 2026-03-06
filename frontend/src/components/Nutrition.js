@@ -2,6 +2,25 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import "./Nutrition.css";
 
+const getNutritionBaseUrl = () => {
+  if (process.env.REACT_APP_NUTRITION_BASE_URL) {
+    return process.env.REACT_APP_NUTRITION_BASE_URL;
+  }
+
+  if (typeof window === "undefined") {
+    return "http://localhost:4000";
+  }
+
+  const hostname = window.location.hostname;
+  if (hostname === "localhost" || hostname === "127.0.0.1") {
+    return "http://localhost:4000";
+  }
+
+  return `${window.location.protocol}//${hostname}:4000`;
+};
+
+const NUTRITION_BASE_URL = getNutritionBaseUrl();
+
 export default function Nutrition({ currentUser }) {
   const [foodName, setFoodName] = useState("");
   const [mealType, setMealType] = useState("breakfast");
@@ -20,12 +39,12 @@ export default function Nutrition({ currentUser }) {
     fetchTotals(selectedDate);
 
     axios
-      .get(`http://localhost:4000/meals/dailyTotals?userId=${userId}&date=${selectedDate}`)
+      .get(`${NUTRITION_BASE_URL}/meals/dailyTotals?userId=${userId}&date=${selectedDate}`)
       .then((res) => setTotals(res.data))
       .catch((err) => console.error(err));
 
     axios
-      .get(`http://localhost:4000/meals/mealsByType?userId=${userId}&date=${selectedDate}`)
+      .get(`${NUTRITION_BASE_URL}/meals/mealsByType?userId=${userId}&date=${selectedDate}`)
       .then((res) => {
         const allMeals = [
           ...res.data.breakfast,
@@ -40,7 +59,7 @@ export default function Nutrition({ currentUser }) {
 
   const logMeal = async () => {
     try {
-      const res = await axios.post("http://localhost:4000/meals", {
+      const res = await axios.post(`${NUTRITION_BASE_URL}/meals`, {
         userId,
         mealType,
         foodName,
@@ -59,7 +78,7 @@ export default function Nutrition({ currentUser }) {
 
   const deleteMeal = async (id) => {
     try {
-      await axios.delete(`http://localhost:4000/meals/${id}`);
+      await axios.delete(`${NUTRITION_BASE_URL}/meals/${id}`);
       setMeals(meals.filter((m) => m._id !== id));
     } catch (err) {
       console.error("Error deleting meal:", err);
@@ -74,7 +93,7 @@ export default function Nutrition({ currentUser }) {
     if (!newFoodName || !newQuantity || !newUnit) return;
 
     try {
-      const res = await axios.put(`http://localhost:4000/meals/${meal._id}`, {
+      const res = await axios.put(`${NUTRITION_BASE_URL}/meals/${meal._id}`, {
         foodName: newFoodName,
         mealType: meal.mealType,
         quantity: Number(newQuantity),
@@ -98,7 +117,7 @@ export default function Nutrition({ currentUser }) {
   const fetchTotals = async (date = selectedDate) => {
   try {
     const res = await axios.get(
-      `http://localhost:4000/meals/dailyTotals?userId=${userId}&date=${date}`
+        `${NUTRITION_BASE_URL}/meals/dailyTotals?userId=${userId}&date=${date}`
     );
     setTotals(res.data);
   } catch (err) {
