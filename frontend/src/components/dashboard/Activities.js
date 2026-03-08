@@ -1,3 +1,4 @@
+// Activities.js
 import React, { useState, useEffect } from "react";
 import { getActivities } from "../../api";
 import TrackExerciseNew from "../trackExerciseNew";
