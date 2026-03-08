@@ -107,3 +107,28 @@ jobs:
         run: |
           docker build -t akalyak/group3-mla-nutrition-service:latest ./nutrition-service
           docker push akalyak/group3-mla-nutrition-service:latest
+
+# ---------------------------------
+# DEPLOY TO MINIKUBE (SELF HOSTED)
+# ---------------------------------
+  deploy-to-minikube:
+    name: Deploy to Minikube
+    runs-on: self-hosted
+    needs: docker-build-push
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Verify runner
+        run: echo "Running on self-hosted runner"
+
+      - name: Verify WSL access
+        run: wsl echo "WSL is accessible"
+
+      - name: Check Kubernetes cluster
+        run: wsl kubectl get nodes
+
+      - name: Deploy Kubernetes resources
+        run: |
+          wsl kubectl apply -f /mnt/c/Group3_MLA_Code_Testing/Group3-MLA-app/k8s
