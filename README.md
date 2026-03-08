@@ -26,19 +26,18 @@ The Activity Tracking functionality uses the MERN stack (MongoDB, Express.js, Re
 - Real-time data persistence with MongoDB
 - Prometheus/Grafana observability stack for service metrics
 
-| Service | Folder | Port | Notes |
-
-| Frontend (React + Nginx) | `frontend/` | 80 | Main UI |
-| Auth Service (Spring Boot) | `authservice/` | 8080 | Auth, session, profile APIs |
-| Activity Tracking (Node/Express) | `activity-tracking/` | 5300 | Exercises, GPS, video invite APIs |
-| Nutrition Service (Node/Express) | `nutrition-service/` | 4000 | Meals + nutrition totals |
-| Analytics Service (Flask) | `analytics/` | 5050 | Aggregated statistics |
-| MongoDB | docker image | 27017 | Primary datastore |
-| Prometheus | `prometheus/` | 9090 | Metrics collection |
-| Grafana | docker image | 3000 | Dashboards |
-| Node Exporter | docker image | 9100 | Host metrics |
-| Nginx Exporter | docker image | 9113 | Frontend/Nginx metrics |
-| MongoDB Exporter | docker image | 9216 | MongoDB metrics |
+### Service Port No's:
+ Frontend (React + Nginx)  - 80 
+ Auth Service (Spring Boot) - 8080 
+ Activity Tracking (Node/Express) - 5300 
+ Nutrition Service (Node/Express) - 4000
+ Analytics Service (Flask) - 5050 
+ MongoDB - 27017 
+ Prometheus - 9090 
+ Grafana - 3000 
+ Node Exporter - 9100
+ Nginx Exporter - 9113 
+ MongoDB Exporter -  9216 
 
 Additional Services and Changes Added
 
