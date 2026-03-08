@@ -1,4 +1,8 @@
+import sys
+import os
 from types import SimpleNamespace
+
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 import app as analytics_app
 
