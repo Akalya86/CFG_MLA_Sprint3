@@ -1,8 +1,8 @@
 # MLA Fitness App
 
-A simple and interactive fitness tracking application built with multiple microservices and programming languages. This application allows users to track their exercises and monitor their progress over time.
+A simple and interactive fitness tracking application built with multiple microservices and programming languages. This application allows users to track their exercises, monitor their progress, and manage related wellness data over time.
 
-The Activity Tracking functionality uses the MERN stack (MongoDB, Express.js, React, Node.js), the Analytics service uses Python/Flask and the Authentication Microservice using Java.
+The Activity Tracking functionality uses the MERN stack (MongoDB, Express.js, React, Node.js), the Analytics service uses Python/Flask and the Authentication Microservice using  Java/Spring Boot.
 
 ![Screenshot](screenshots/frontpage.png)  
 
@@ -14,21 +14,67 @@ The Activity Tracking functionality uses the MERN stack (MongoDB, Express.js, Re
 
 ### Current Features
 
-- User registration for personalized tracking
+- User registration and login for personalized tracking
+- Cookie-based session handling with activity/idle timeout flow
 - Log various types of exercises with descriptions, duration, and date
-- See weekly and overall statistics
+- Save and view GPS route activity
+- Profile view/edit with authenticated access checks
+- Nutrition tracking service for meal logging and totals
+- See weekly and overall statistics dashboard
+- Live video streaming 
 - Interactive UI with Material-UI components
 - Real-time data persistence with MongoDB
+- Prometheus/Grafana observability stack for service metrics
+
+| Service | Folder | Port | Notes |
+
+| Frontend (React + Nginx) | `frontend/` | 80 | Main UI |
+| Auth Service (Spring Boot) | `authservice/` | 8080 | Auth, session, profile APIs |
+| Activity Tracking (Node/Express) | `activity-tracking/` | 5300 | Exercises, GPS, video invite APIs |
+| Nutrition Service (Node/Express) | `nutrition-service/` | 4000 | Meals + nutrition totals |
+| Analytics Service (Flask) | `analytics/` | 5050 | Aggregated statistics |
+| MongoDB | docker image | 27017 | Primary datastore |
+| Prometheus | `prometheus/` | 9090 | Metrics collection |
+| Grafana | docker image | 3000 | Dashboards |
+| Node Exporter | docker image | 9100 | Host metrics |
+| Nginx Exporter | docker image | 9113 | Frontend/Nginx metrics |
+| MongoDB Exporter | docker image | 9216 | MongoDB metrics |
+
+Additional Services and Changes Added
+
+- Added `nutrition-service` microservice for nutrition and meal tracking APIs.
+- Added observability services: Prometheus, Grafana, Node Exporter, Nginx Exporter, MongoDB Exporter.
+- Added Kubernetes network-policy support under `k8s/` with egress controls.
+- Added SSRF guard middleware to Node services (`activity-tracking`, `nutrition-service`).
+- Updated CORS behavior across Spring/Node/Flask services.
+- Hardened auth/profile/session behavior:
+  - Minimized auth/session response payloads to reduce PII exposure.
+  - Profile endpoint uses safe response shape and ownership/session checks.
+  - Forgot-password flow returns generic response to reduce account enumeration.
+  - Session cookie lifecycle + frontend idle-timeout cookie flow documented and enforced.
 
 ### Prerequisites
-
-- Node.js
+- Docker + Docker Compose
+- Node.js + npm 
 - MongoDB
 - npm or yarn
 - Python Flask
 - Java 8
 (all already installed in the devcontainer)
 
+Common service names:
+- `frontend`
+- `authservice`
+- `activity-tracking`
+- `nutrition-service`
+- `analytics`
+- `mongodb`
+- `prometheus`
+- `grafana`
+- `node_exporter`
+- `nginx_exporter`
+- `mongodb_exporter`
+  
 ## Development in Github Codespaces
 
 #### Starting a new Devcontainer
@@ -153,3 +199,11 @@ db.users.find()
 
 ## Deployment
 The application is containerized using Docker and can be deployed on any platform that supports Docker containers. For AWS deployment, a GitHub Actions pipeline is configured for CI/CD.
+
+## Security and Architecture Notes
+
+- Auth uses cookie-backed sessions and frontend uses credentialed API requests.
+- SSRF guard is enforced before route handlers in Node APIs.
+- CORS is enabled/configured in Spring Security and in Node/Flask services.
+- Network egress controls are defined for Kubernetes deployments in `k8s/network-policies.yml`.
+
