@@ -3,6 +3,9 @@ import axios from "axios";
 import InlineField from "./InlineField";
 import "./ProfileEdit.css";
 import { useNavigate } from "react-router-dom";
+import { getAuthBaseUrl } from "../../services/authBaseUrl";
+
+const AUTH_BASE_URL = getAuthBaseUrl();
 
 export default function ProfileEdit({ currentUser }) {
   const [user, setUser] = useState(null);
@@ -14,7 +17,7 @@ export default function ProfileEdit({ currentUser }) {
   useEffect(() => {
     if (currentUser?.id) {
       axios
-        .get(`http://localhost:8080/api/profile/${currentUser.id}`)
+        .get(`${AUTH_BASE_URL}/api/profile/${currentUser.id}`, { withCredentials: true })
         .then((res) => {
           setUser(res.data);
           setProfile(res.data.profile || {});
@@ -51,7 +54,7 @@ export default function ProfileEdit({ currentUser }) {
     }
 
     axios
-      .put(`http://localhost:8080/api/profile/${currentUser.id}`, profile)
+      .put(`${AUTH_BASE_URL}/api/profile/${currentUser.id}`, profile, { withCredentials: true })
       .then(() => {
         let newSuccess = {};
         Object.keys(profile).forEach((key) => (newSuccess[key] = "✓ Saved"));

@@ -3,16 +3,12 @@ package com.authservice.auth.dto;
 public class LoginResponse {
     private String id;
     private String username;
-    private String email;
 
-    // Constructor with 3 args
-    public LoginResponse(String id, String username, String email) {
+    public LoginResponse(String id, String username) {
         this.id = id;
         this.username = username;
-        this.email = email;
     }
 
-    // Getters and setters
     public String getId() {
         return id;
     }
@@ -25,12 +21,5 @@ public class LoginResponse {
     }
     public void setUsername(String username) {
         this.username = username;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-    public void setEmail(String email) {
-        this.email = email;
     }
 }
