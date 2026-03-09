@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 import { Form, Button, Alert } from 'react-bootstrap';
+import { getAuthBaseUrl } from '../services/authBaseUrl';
+
+const AUTH_BASE_URL = getAuthBaseUrl();
 
 const ForgotPassword = () => {
   const [email, setEmail] = useState('');
@@ -9,7 +12,7 @@ const ForgotPassword = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post('http://localhost:8080/api/auth/forgot-password', { email });
+      const res = await axios.post(`${AUTH_BASE_URL}/api/auth/forgot-password`, { email });
       setMessage(res.data);
     } catch (err) {
       console.error('Reset link error:', err);

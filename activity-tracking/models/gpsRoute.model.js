@@ -9,6 +9,7 @@ const gpsRouteSchema = new Schema(
     stepCount: { type: Number, default: 0 }, // Step count
     time: { type: Number, required: true }, // Duration in seconds
     pace: { type: String, default: "" }, // Pace in min/km
+    recordedAt: { type: Date, default: Date.now },
     activityType: { type: String, enum: ["Walk", "Jog", "Run", "Cycle"], default: "Walk" }, // Type of activity
     trackedPath: { 
       type: [[Number]], // Array of [latitude, longitude] coordinates

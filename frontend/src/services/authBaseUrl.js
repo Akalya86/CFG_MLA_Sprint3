@@ -7,10 +7,14 @@ export function getAuthBaseUrl() {
     return 'http://localhost:8080';
   }
 
-  const hostname = window.location.hostname;
+  const { hostname, port, protocol } = window.location;
   if (!hostname) {
     return 'http://localhost:8080';
   }
 
-  return `${window.location.protocol}//${hostname}:8080`;
+  if (port === '3000') {
+    return `${protocol}//${hostname}:8080`;
+  }
+
+  return '';
 }

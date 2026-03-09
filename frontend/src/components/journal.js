@@ -6,6 +6,20 @@ import { useNavigate } from 'react-router-dom';
 // CRITICAL: Import the CSS file containing the shared card styles
 import './trackExerciseNew.css'; // Adjust the path/filename if your shared CSS is elsewhere
 
+const getAnalyticsBaseUrl = () => {
+    if (process.env.REACT_APP_ANALYTICS_BASE_URL) {
+        return process.env.REACT_APP_ANALYTICS_BASE_URL;
+    }
+
+    if (typeof window !== 'undefined' && window.location.port === '3000') {
+        return `${window.location.protocol}//${window.location.hostname}:5050`;
+    }
+
+    return '';
+};
+
+const ANALYTICS_BASE_URL = getAnalyticsBaseUrl();
+
 // The component now accepts the onLogout prop
 const Journal = ({ currentUser, onLogout }) => {
     const [startDate, setStartDate] = useState(moment().startOf('week').toDate());
@@ -26,7 +40,7 @@ const Journal = ({ currentUser, onLogout }) => {
             const username = currentUser?.username || currentUser?.id || currentUser;
             
             // Using the current date states to construct the API URL
-            const url = `http://localhost:5050/stats/weekly/?user=${username}&start=${moment(startDate).format('YYYY-MM-DD')}&end=${moment(endDate).format('YYYY-MM-DD')}`;
+            const url = `${ANALYTICS_BASE_URL}/stats/weekly/?user=${username}&start=${moment(startDate).format('YYYY-MM-DD')}&end=${moment(endDate).format('YYYY-MM-DD')}`;
             console.log('📓 Fetching journal data from:', url);
             
             const response = await axios.get(url);

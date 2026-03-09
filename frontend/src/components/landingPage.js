@@ -10,12 +10,11 @@ import defaultAvatar from '../img/default_avatar.png';
 const getAuthBaseUrl = () => {
   if (process.env.REACT_APP_API_BASE_URL) return process.env.REACT_APP_API_BASE_URL;
 
-  const hostname = window.location.hostname;
-  if (hostname === "localhost" || hostname === "127.0.0.1") {
-    return "http://localhost:8080";
+  if (window.location.port === "3000") {
+    return `${window.location.protocol}//${window.location.hostname}:8080`;
   }
 
-  return `${window.location.protocol}//${hostname}:8080`;
+  return "";
 };
 
 export default function LandingPage() {

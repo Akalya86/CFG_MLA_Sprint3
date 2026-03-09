@@ -11,12 +11,11 @@ const getNutritionBaseUrl = () => {
     return "http://localhost:4000";
   }
 
-  const hostname = window.location.hostname;
-  if (hostname === "localhost" || hostname === "127.0.0.1") {
-    return "http://localhost:4000";
+  if (window.location.port === "3000") {
+    return `${window.location.protocol}//${window.location.hostname}:4000`;
   }
 
-  return `${window.location.protocol}//${hostname}:4000`;
+  return "";
 };
 
 const NUTRITION_BASE_URL = getNutritionBaseUrl();

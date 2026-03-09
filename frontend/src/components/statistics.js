@@ -11,6 +11,20 @@ import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js';
 
 ChartJS.register(ArcElement, Tooltip, Legend);
 
+const getAnalyticsBaseUrl = () => {
+  if (process.env.REACT_APP_ANALYTICS_BASE_URL) {
+    return process.env.REACT_APP_ANALYTICS_BASE_URL;
+  }
+
+  if (typeof window !== 'undefined' && window.location.port === '3000') {
+    return `${window.location.protocol}//${window.location.hostname}:5050`;
+  }
+
+  return '';
+};
+
+const ANALYTICS_BASE_URL = getAnalyticsBaseUrl();
+
 const Statistics = ({ currentUser }) => {
   const [data, setData] = useState([]);
   const [startDate, setStartDate] = useState(moment().startOf('week').toDate());
@@ -21,7 +35,7 @@ const Statistics = ({ currentUser }) => {
       // Extract username from currentUser object
       const username = currentUser?.username || currentUser?.id || currentUser;
       
-      const url = `http://localhost:5050/stats/weekly/?user=${username}&start=${moment(
+      const url = `${ANALYTICS_BASE_URL}/stats/weekly/?user=${username}&start=${moment(
         startDate
       ).format('YYYY-MM-DD')}&end=${moment(endDate).format('YYYY-MM-DD')}`;
 

@@ -1,6 +1,20 @@
 import React, { useEffect, useState } from "react";
 import "./GPSRoutes.css";
 
+const getActivityBaseUrl = () => {
+  if (process.env.REACT_APP_ACTIVITY_BASE_URL) {
+    return process.env.REACT_APP_ACTIVITY_BASE_URL;
+  }
+
+  if (typeof window !== "undefined" && window.location.port === "3000") {
+    return `${window.location.protocol}//${window.location.hostname}:5300`;
+  }
+
+  return "";
+};
+
+const ACTIVITY_BASE_URL = getActivityBaseUrl();
+
 export default function GPSRoutes({ bmi, bmiCategory }) {
   const [routes, setRoutes] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -32,7 +46,7 @@ export default function GPSRoutes({ bmi, bmiCategory }) {
   const fetchRoutes = async () => {
     try {
       setLoading(true);
-      const response = await fetch('http://localhost:5300/gps-routes');
+      const response = await fetch(`${ACTIVITY_BASE_URL}/gps-routes`);
       if (response.ok) {
         const data = await response.json();
         setRoutes(data);
@@ -83,12 +97,46 @@ export default function GPSRoutes({ bmi, bmiCategory }) {
     setWeeks(weeksArray);
   };
 
+  const getRouteTimestamp = (route) => {
+    const candidates = [
+      route?.recordedAt,
+      route?.createdAt,
+      route?.date,
+      route?.updatedAt
+    ];
+
+    for (const candidate of candidates) {
+      if (!candidate) {
+        continue;
+      }
+
+      const parsed = new Date(candidate);
+      if (!Number.isNaN(parsed.getTime())) {
+        return parsed;
+      }
+    }
+
+    const objectId = route?._id;
+    if (typeof objectId === 'string' && /^[a-fA-F0-9]{24}$/.test(objectId)) {
+      const seconds = parseInt(objectId.slice(0, 8), 16);
+      if (!Number.isNaN(seconds)) {
+        return new Date(seconds * 1000);
+      }
+    }
+
+    return null;
+  };
+
   const getRoutesForWeek = (weekOffset) => {
     const weekStart = getWeekStartDate(weekOffset);
     const weekEnd = getWeekEndDate(weekOffset);
 
-    return routes.filter(route => {
-      const routeDate = new Date(route.createdAt);
+    return routes.filter((route) => {
+      const routeDate = getRouteTimestamp(route);
+      if (!routeDate) {
+        return false;
+      }
+
       return routeDate >= weekStart && routeDate <= weekEnd;
     });
   };
