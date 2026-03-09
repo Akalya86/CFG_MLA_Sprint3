@@ -8,8 +8,18 @@ import 'react-datepicker/dist/react-datepicker.css';
 import './statistics.css';
 
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js';
-
 ChartJS.register(ArcElement, Tooltip, Legend);
+
+const MET_VALUES = {
+  Running: 9.8,
+  Walking: 3.5,
+  Cycling: 7.5,
+  Yoga: 3,
+  Strength: 6,
+  Swimming: 8,
+  Aerobics: 7,
+  Unknown: 4,
+};
 
 const Statistics = ({ currentUser }) => {
   const [data, setData] = useState([]);
@@ -18,29 +28,19 @@ const Statistics = ({ currentUser }) => {
 
   const fetchData = async () => {
     try {
-      // Extract username from currentUser object
       const username = currentUser?.username || currentUser?.id || currentUser;
-      
       const url = `http://localhost:5050/stats/weekly/?user=${username}&start=${moment(
         startDate
       ).format('YYYY-MM-DD')}&end=${moment(endDate).format('YYYY-MM-DD')}`;
-
-      console.log('📊 Fetching stats from:', url);
       
       const resp = await axios.get(url);
-      console.log('✅ Stats response:', resp.data);
-      
       if (Array.isArray(resp.data.stats)) {
         setData(resp.data.stats);
       } else {
         setData([]);
       }
     } catch (err) {
-      console.error("❌ Failed to fetch stats:", err);
-      if (err.response) {
-        console.error('   Response status:', err.response.status);
-        console.error('   Response data:', err.response.data);
-      }
+      console.error("Failed to fetch stats:", err);
       setData([]);
     }
   };
@@ -49,22 +49,33 @@ const Statistics = ({ currentUser }) => {
     fetchData();
   }, [currentUser, startDate, endDate]);
 
-  // --- Totals ---
-  const totalDuration = data.reduce((sum, d) => sum + (d.totalDuration || 0), 0);
+  const weightKg = currentUser?.weight || 70; // default 70 kg if missing
+  const heightM = currentUser?.height ? currentUser.height / 100 : null;
+  const bmi = heightM && weightKg ? (weightKg / (heightM * heightM)).toFixed(1) : '--';
 
-  // --- Group by Activity ---
+  // --- Totals ---
+  let totalDuration = 0;
+  let totalCalories = 0;
+
   const activityMap = {};
   data.forEach(item => {
     const type = item.exerciseType || "Unknown";
+    const durationMin = item.totalDuration || 0;
+    const durationHours = durationMin / 60;
+    const met = MET_VALUES[type] || MET_VALUES.Unknown;
+    const caloriesBurned = met * weightKg * durationHours;
+
     if (!activityMap[type]) activityMap[type] = { duration: 0, calories: 0 };
-    activityMap[type].duration += item.totalDuration || 0;
-    activityMap[type].calories += item.calories || 0;
+    activityMap[type].duration += durationMin;
+    activityMap[type].calories += caloriesBurned;
+
+    totalDuration += durationMin;
+    totalCalories += caloriesBurned;
   });
 
   const activityLabels = Object.keys(activityMap);
   const durationValues = activityLabels.map(a => activityMap[a].duration);
 
-  // --- Pie chart percentage ---
   const pieData = {
     labels: activityLabels,
     datasets: [
@@ -75,84 +86,85 @@ const Statistics = ({ currentUser }) => {
     ],
   };
 
-  // --- Goal Achieved Calculation ---
   const goalMinutes = 150;
   const goalAchieved = totalDuration ? Math.min((totalDuration / goalMinutes) * 100, 100) : 0;
 
   return (
     <div className="stats-container-layout">
-      
-      {/* LEFT PANEL */}
-      <div className="left-panel">
 
-        <div className="stat-card">
-          <h3>Total Duration</h3>
-          <span className="big-value">{totalDuration} min</span>
+      {/* ===== TOP PANELS ===== */}
+      <div className="top-panels">
+        <div className="stat-panel panel-blue">
+          <h4>Weight</h4>
+          <p className="panel-value">{weightKg ? `${weightKg} kg` : '--'}</p>
         </div>
-
-        <div className="stat-card">
-          <h3>Goal Achieved</h3>
-          <span className="big-value">{goalAchieved.toFixed(1)}%</span>
+        <div className="stat-panel panel-yellow">
+          <h4>Height</h4>
+          <p className="panel-value">{heightM ? `${currentUser.height} cm` : '--'}</p>
         </div>
+        <div className="stat-panel panel-green">
+          <h4>BMI</h4>
+          <p className="panel-value">{bmi}</p>
+        </div>
+        <div className="stat-panel panel-orange">
+          <h4>Total Duration</h4>
+          <p className="panel-value">{totalDuration} min</p>
+        </div>
+        <div className="stat-panel panel-red">
+          <h4>Total Calories</h4>
+          <p className="panel-value">{totalCalories.toFixed(1)} kcal</p>
+        </div>
+        <div className="stat-panel panel-purple">
+          <h4>Goal Achieved</h4>
+          <p className="panel-value">{goalAchieved.toFixed(1)}%</p>
+        </div>
+      </div>
 
-        <div className="stat-table-card">
-          <h3>Activity Breakdown</h3>
-          <table>
-            <thead>
-              <tr>
-                <th>Activity</th>
-                <th>Duration (min)</th>
-              </tr>
-            </thead>
-            <tbody>
-              {activityLabels.map(act => (
-                <tr key={act}>
-                  <td>{act}</td>
-                  <td>{activityMap[act].duration}</td>
+      {/* ===== MAIN CONTENT ===== */}
+      <div className="main-content">
+        <div className="left-panel">
+          <div className="stat-table-card">
+            <h3>Activity Breakdown</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Activity</th>
+                  <th>Duration (min)</th>
+                  <th>Calories</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {activityLabels.map(act => (
+                  <tr key={act}>
+                    <td>{act}</td>
+                    <td>{activityMap[act].duration}</td>
+                    <td>{activityMap[act].calories.toFixed(1)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
 
+        <div className="right-panel">
+          <div className="date-picker-card">
+            <h4>Select Date Range</h4>
+            <div className="date-row">
+              <DatePicker selected={startDate} onChange={setStartDate} dateFormat="yyyy-MM-dd"/>
+              <DatePicker selected={endDate} onChange={setEndDate} dateFormat="yyyy-MM-dd"/>
+              <button onClick={fetchData}>Apply</button>
+            </div>
+          </div>
+
+          <div className="pie-chart-card">
+            <h3>Activity Share</h3>
+            <div className="small-pie">
+              <Pie data={pieData} />
+            </div>
+          </div>
+        </div>
       </div>
 
-
-      {/* RIGHT PANEL */}
-      <div className="right-panel">
-
-        <div className="date-picker-card">
-          <h4>Select Date Range</h4>
-          <div className="date-row">
-            <DatePicker selected={startDate} onChange={setStartDate} dateFormat="yyyy-MM-dd"/>
-            <DatePicker selected={endDate} onChange={setEndDate} dateFormat="yyyy-MM-dd"/>
-            <button onClick={fetchData}>Apply</button>
-          </div>
-        </div>
-
-        {/* Calories Section */}
-        <div className="calorie-cards">
-          <h3>Calories Burned</h3>
-          <div className="card-row">
-            {activityLabels.map(act => (
-              <div className="cal-card" key={act}>
-                <span className="cal-title">{act}</span>
-                <span className="cal-value">{activityMap[act].calories} kcal</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* PIE CHART */}
-        <div className="pie-chart-card">
-          <h3>Activity Share</h3>
-          <div className="small-pie">
-            <Pie data={pieData} />
-          </div>
-        </div>
-
-      </div>
-      
     </div>
   );
 };

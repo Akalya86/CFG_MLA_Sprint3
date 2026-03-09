@@ -30,7 +30,6 @@ export default function Sidebar() {
   const menuItems = [
     { name: "Dashboard", icon: HomeIcon, route: "/dashboard" },
     { name: "Activities", icon: CheckBadgeIcon, route: "/dashboard/activities" },
-    { name: "Reports", icon: ChartBarSquareIcon, route: "/dashboard/statistics" },
     { name: "Video Live", icon: VideoCameraIcon, route: "/dashboard/go-live" },
     { name: "Map Routes", icon: MapPinIcon, route: "/dashboard/route" },
     { name: "Profile", icon: UserIcon, route: "/dashboard/profile/view" },

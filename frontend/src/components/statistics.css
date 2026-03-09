@@ -1,204 +1,86 @@
-/* ===========================
-   OVERALL LAYOUT
-=========================== */
-.stats-container-layout {
+/* Top panels row */
+.top-panels-row {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.top-panel {
+  background: linear-gradient(135deg, #4DB5F4, #1D4ED8);
+  color: white;
+  padding: 12px 18px;
+  border-radius: 10px;
+  min-width: 100px;
+  text-align: center;
+}
+
+.top-panel.bmi-panel {
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+}
+
+.panel-label {
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+.panel-value {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Main content */
+.main-content-row {
   display: flex;
   gap: 20px;
-  padding: 20px;
-  font-family: sans-serif;
-  background: #f5f7fb;
-  min-height: 100vh;
+  flex-wrap: wrap;
 }
 
-/* ===========================
-   LEFT PANEL
-=========================== */
+/* Left table */
 .left-panel {
-  flex: 0.6;
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
+  flex: 1 1 350px;
+  max-width: 400px;
 }
 
-/* CARDS (Duration + Goals) */
-.stat-card {
-  background: #ffffff;
-  padding: 15px 20px;
-  border-radius: 10px;
-  border: 1px solid #ddd;
-}
-
-.stat-card h3 {
-  margin: 0 0 6px 0;
-  font-size: 18px;
-  font-weight: 600;
-}
-
-.big-value {
-  font-size: 30px;
-  font-weight: bold;
-  color: #2b7cff;
-  display: block;
-}
-
-/* Activity Table */
-.stat-table-card {
-  background: #ffffff;
-  padding: 15px 20px;
-  border-radius: 10px;
-  border: 1px solid #ddd;
-}
-
-.stat-table-card h3 {
-  margin: 0 0 8px 0;
-}
-
-.stat-table-card table {
+.activity-table {
   width: 100%;
   border-collapse: collapse;
-  margin-top: 8px;
-  font-size: 15px;
 }
 
-.stat-table-card th,
-.stat-table-card td {
-  padding: 8px 8px;
-  border-bottom: 1px solid #eee;
-}
-
-.stat-table-card th {
+.activity-table th,
+.activity-table td {
+  border: 1px solid #ccc;
+  padding: 6px 8px;
   text-align: left;
-  background: #f7f7f7;
-  font-weight: 600;
+  font-size: 13px;
 }
 
-/* ===========================
-   RIGHT PANEL
-=========================== */
+/* Right panel */
 .right-panel {
-  flex: 0.8;
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
+  flex: 1 1 300px;
+  max-width: 350px;
 }
 
-/* Date Picker Card */
-.date-picker-card {
-  background: #ffffff;
-  padding: 15px 20px;
-  border-radius: 10px;
-  border: 1px solid #ddd;
+/* Pie chart size */
+.small-pie {
+  max-width: 250px;
+  margin: auto;
 }
 
-.date-picker-card h4 {
-  margin: 0 0 10px 0;
-}
-
+/* Date picker row */
 .date-row {
   display: flex;
   gap: 10px;
-}
-
-.date-picker-card button {
-  padding: 7px 14px;
-  border: none;
-  border-radius: 6px;
-  background: #2b7cff;
-  color: #fff;
-  cursor: pointer;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.date-picker-card button:hover {
-  opacity: 0.9;
-}
-
-/* Calorie Cards Section */
-.calorie-cards {
-  background: #ffffff;
-  padding: 15px 20px;
-  border-radius: 10px;
-  border: 1px solid #ddd;
-}
-
-.calorie-cards h3 {
-  margin: 0 0 10px 0;
-  font-size: 18px;
-  font-weight: 600;
-}
-
-/* Grid Choice (C) */
-.card-row {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-  gap: 12px;
+  flex-wrap: wrap;
   margin-top: 10px;
 }
 
-.cal-card {
-  background: #f7f9ff;
-  border: 1px solid #d6e4ff;
-  border-radius: 10px;
-  padding: 10px 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.cal-title {
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.cal-value {
-  font-size: 20px;
-  font-weight: bold;
-  color: #ff7f50;
-}
-
-/* Pie Chart */
-.pie-chart-card {
-  background: #ffffff;
-  padding: 15px 20px;
-  border-radius: 10px;
-  border: 1px solid #ddd;
-}
-
-.pie-chart-card h3 {
-  margin: 0 0 10px 0;
-}
-
-.small-pie {
-  width: 200px;
-  height: 200px;
-  margin: 0 auto;
-}
-
-/* ===========================
-   RESPONSIVE
-=========================== */
-@media (max-width: 1000px) {
-  .stats-container-layout {
-    flex-direction: column;
-  }
-
-  .right-panel, .left-panel {
-    flex: 1;
-  }
-}
-
-@media (max-width: 650px) {
-  .card-row {
-    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-  }
-
-  .big-value {
-    font-size: 24px;
-  }
-
-  .small-pie {
-    width: 160px;
-    height: 160px;
-  }
+.date-row button {
+  padding: 6px 12px;
+  background-color: #4DB5F4;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
 }
