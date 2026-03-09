@@ -22,6 +22,8 @@ import com.authservice.auth.service.SessionService;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseCookie;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import javax.servlet.http.Cookie;
 import javax.servlet.http.HttpServletRequest;
@@ -33,8 +35,10 @@ import java.time.Duration;
 @RequestMapping("/api/auth")
 public class AuthController {
 
+    private static final Logger log = LoggerFactory.getLogger(AuthController.class);
     private static final String SESSION_COOKIE_NAME = "mla_session_id";
     private static final Duration SESSION_COOKIE_MAX_AGE = Duration.ofHours(1);
+    private static final String FORGOT_PASSWORD_GENERIC_RESPONSE = "If an account exists, a reset link has been sent.";
 
     @Autowired
     private UserRepository userRepository;
@@ -78,8 +82,7 @@ public class AuthController {
         SignupResponse response = new SignupResponse(
             "User registered successfully!",
             savedUser.getId(),
-            savedUser.getUsername(),
-            savedUser.getEmail()
+            savedUser.getUsername()
         );
 
         return ResponseEntity.ok(response);
@@ -102,8 +105,7 @@ public class AuthController {
                     .header(HttpHeaders.SET_COOKIE, cookie.toString())
                     .body(new LoginResponse(
                             existingUser.getId(),
-                            existingUser.getUsername(),
-                            existingUser.getEmail()
+                            existingUser.getUsername()
             ));
         } else {
             return ResponseEntity.status(401).body("Invalid credentials");
@@ -176,9 +178,13 @@ public class AuthController {
 
     @PostMapping("/forgot-password")
     public ResponseEntity<?> forgotPassword(@RequestBody ForgotPasswordRequest request) {
-        Optional<User> optionalUser = userRepository.findByEmail(request.getEmail());
+        if (request == null || request.getEmail() == null || request.getEmail().trim().isEmpty()) {
+            return ResponseEntity.badRequest().body("Email is required");
+        }
+
+        Optional<User> optionalUser = userRepository.findByEmail(request.getEmail().trim());
         if (!optionalUser.isPresent()) {
-            return ResponseEntity.badRequest().body("No user found with that email");
+            return ResponseEntity.ok(FORGOT_PASSWORD_GENERIC_RESPONSE);
         }
 
         User user = optionalUser.get();
@@ -209,11 +215,10 @@ public class AuthController {
 
             mailSender.send(mimeMessage);
         } catch (MessagingException e) {
-            e.printStackTrace();
-            throw new RuntimeException("Failed to send email", e);
+            log.error("Failed to send password reset email", e);
         }
 
-        return ResponseEntity.ok("Password reset link sent to your email");
+        return ResponseEntity.ok(FORGOT_PASSWORD_GENERIC_RESPONSE);
     }
 
     @PostMapping("/reset-password")

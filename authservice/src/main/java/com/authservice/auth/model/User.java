@@ -1,5 +1,7 @@
 package com.authservice.auth.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 import java.time.LocalDateTime;
@@ -10,8 +12,11 @@ public class User {
     @Id
     private String id;
     private String username;
+     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String password;
+     @JsonIgnore
     private String resetToken;
+     @JsonIgnore
     private LocalDateTime resetTokenExpiry;
     private String email;
     private String title;

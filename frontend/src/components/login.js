@@ -26,13 +26,12 @@ const Login = ({ onLogin }) => {
       );
 
       if (response.status === 200) {
-        // Backend should return { id, username, email }
+        // Backend returns minimal safe identity payload
         const user = response.data;
 
         const userObj = {
           id: user.id,              // ✅ Mongo _id from backend
-          username: user.username,  // ✅ username
-          email: user.email         // optional, if backend includes it
+          username: user.username   // ✅ username
         };
 
         // Store in localStorage so ProfileView can use it later

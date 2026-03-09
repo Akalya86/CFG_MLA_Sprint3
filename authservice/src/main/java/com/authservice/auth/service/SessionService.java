@@ -21,7 +21,6 @@ public class SessionService {
         SessionRecord record = new SessionRecord();
         record.userId = user.getId();
         record.username = user.getUsername();
-        record.email = user.getEmail();
         record.lastActivityAt = now;
         record.expiresAt = now + SESSION_TIMEOUT_MS;
 
@@ -44,7 +43,7 @@ public class SessionService {
 
         record.lastActivityAt = now;
         record.expiresAt = now + SESSION_TIMEOUT_MS;
-        return new LoginResponse(record.userId, record.username, record.email);
+        return new LoginResponse(record.userId, record.username);
     }
 
     public void invalidate(String sessionId) {
@@ -60,7 +59,6 @@ public class SessionService {
     private static class SessionRecord {
         private String userId;
         private String username;
-        private String email;
         private long lastActivityAt;
         private long expiresAt;
     }

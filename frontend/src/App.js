@@ -83,8 +83,7 @@ function App() {
         if (response.status === 200 && response.data?.id) {
           const user = {
             id: response.data.id,
-            username: response.data.username,
-            email: response.data.email
+            username: response.data.username
           };
 
           setIsLoggedIn(true);
@@ -109,7 +108,7 @@ function App() {
 
   const handleLogin = (user) => {
     setIsLoggedIn(true);
-    setCurrentUser({ id: user.id, username: user.username, email: user.email });
+    setCurrentUser({ id: user.id, username: user.username });
     setSessionActivityNow();
   };
 
