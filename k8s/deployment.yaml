@@ -31,6 +31,7 @@ spec:
           volumeMounts:
             - name: mongodb-storage
               mountPath: /data/db
+          command: ["mongod", "--bind_ip_all"]
       volumes:
         - name: mongodb-storage
           persistentVolumeClaim:
