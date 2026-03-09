@@ -20,7 +20,9 @@ export default function FeedbackForm({ currentUser }) {
     e.preventDefault();
     try {
       const baseUrl = process.env.REACT_APP_API_BASE_URL || 'http://localhost:5300';
-      await axios.post(`${baseUrl}/feedback/add`, form);
+      // Only send required fields to backend
+      const { username, stars, feedback } = form;
+      await axios.post(`${baseUrl}/feedback/add`, { username, stars, feedback });
       setMessage('Feedback submitted successfully!');
       setForm({ username: currentUser?.username || '', stars: 5, feedback: '' });
     } catch (err) {
@@ -42,9 +44,9 @@ export default function FeedbackForm({ currentUser }) {
     }}>
       <h2 style={{ textAlign: 'center', marginBottom: '28px', color: '#4DB5F4', fontWeight: 600, fontSize: '2em', letterSpacing: '0.5px' }}>Feedback Form</h2>
       <form onSubmit={handleSubmit} className="feedback-form" style={{ width: '100%' }}>
-        <div className="form-group" style={{ marginBottom: '22px' }}>
-          <div style={{ fontWeight: 500, fontSize: '1.1em', marginBottom: '8px', color: '#333', textAlign: 'center' }}>Rate your experience</div>
-          <div style={{ display: 'flex', gap: '10px', marginTop: '8px', justifyContent: 'center' }}>
+        <div className="form-group" style={{ marginBottom: '22px', textAlign: 'center' }}>
+          <div style={{ fontWeight: 500, fontSize: '1.1em', marginBottom: '8px', color: '#333' }}>Rate your experience</div>
+          <div style={{ display: 'flex', gap: '10px', marginTop: '8px', justifyContent: 'center', alignItems: 'center' }}>
             {[1,2,3,4,5].map(star => (
               <span
                 key={star}
@@ -57,6 +59,8 @@ export default function FeedbackForm({ currentUser }) {
                 }}
                 onClick={() => handleStarClick(star)}
                 aria-label={`Rate ${star} star`}
+                tabIndex={0}
+                onKeyPress={e => { if (e.key === 'Enter' || e.key === ' ') handleStarClick(star); }}
               >
                 ★
               </span>

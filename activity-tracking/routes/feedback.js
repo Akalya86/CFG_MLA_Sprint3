@@ -1,3 +1,4 @@
+
 const express = require('express');
 const router = express.Router();
 const Feedback = require('../models/feedback.model');
@@ -6,7 +7,9 @@ const Feedback = require('../models/feedback.model');
 router.post('/add', async (req, res) => {
   try {
     const { username, stars, feedback } = req.body;
-    const fb = new Feedback({ username, stars, feedback });
+    // Add default avatar field
+    const avatar = '/frontend/src/img/SJ.svg';
+    const fb = new Feedback({ username, stars, feedback, avatar });
     await fb.save();
     res.status(201).json({ message: 'Feedback saved', feedback: fb });
   } catch (err) {
