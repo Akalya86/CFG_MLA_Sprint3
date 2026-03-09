@@ -31,7 +31,6 @@ import javax.servlet.http.HttpServletRequest;
 import java.time.Duration;
 
 @RestController
-@CrossOrigin(origins = "*", allowedHeaders = "*")
 @RequestMapping("/api/auth")
 public class AuthController {
 

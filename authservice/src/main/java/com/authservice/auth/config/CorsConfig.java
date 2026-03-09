@@ -26,7 +26,9 @@ public class CorsConfig {
             "http://192.168.*.*:*",
             "https://192.168.*.*:*",
             "http://10.*.*.*:*",
-            "https://10.*.*.*:*"
+            "https://10.*.*.*:*",
+            "http://172.*.*.*:*",
+            "https://172.*.*.*:*"
         ));
         configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(Arrays.asList("*"));
