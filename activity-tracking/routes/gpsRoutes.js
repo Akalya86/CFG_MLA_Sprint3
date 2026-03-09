@@ -5,7 +5,7 @@ const GPSRoute = require('../models/gpsRoute.model');
 // POST: Save GPS route data
 router.post('/save', async (req, res) => {
   try {
-    const { distance, calories, stepCount, time, pace, activityType, trackedPath } = req.body;
+    const { distance, calories, stepCount, time, pace, activityType, trackedPath, recordedAt } = req.body;
 
     // Validate required fields
     if (distance === undefined || calories === undefined || time === undefined) {
@@ -39,6 +39,7 @@ router.post('/save', async (req, res) => {
       stepCount: Number(stepCount) || 0,
       time: Number(time),
       pace: pace || "",
+      recordedAt: recordedAt ? new Date(recordedAt) : new Date(),
       activityType: activityType || "Walk",
       trackedPath: trackedPath || [],
       startLocation,
@@ -61,7 +62,7 @@ router.post('/save', async (req, res) => {
 // GET: Retrieve all GPS routes
 router.get('/', async (req, res) => {
   try {
-    const routes = await GPSRoute.find().sort({ createdAt: -1 });
+    const routes = await GPSRoute.find().sort({ recordedAt: -1, createdAt: -1 });
     res.json(routes);
   } catch (error) {
     res.status(400).json({ error: 'Error: ' + error.message });
@@ -80,7 +81,7 @@ router.get('/filter', async (req, res) => {
     }
 
     const routes = await GPSRoute.find(query)
-      .sort({ createdAt: -1 })
+      .sort({ recordedAt: -1, createdAt: -1 })
       .skip(skip)
       .limit(Number(limit));
 

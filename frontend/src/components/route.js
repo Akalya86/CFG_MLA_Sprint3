@@ -18,7 +18,10 @@ const getActivityBaseUrl = () => {
   if (process.env.CODESPACES === "true" && process.env.CODESPACE_NAME) {
     return `https://${process.env.CODESPACE_NAME}-5300.app.github.dev`;
   }
-  return "http://localhost:5300";
+  if (typeof window !== "undefined" && window.location.port === "3000") {
+    return `${window.location.protocol}//${window.location.hostname}:5300`;
+  }
+  return "";
 };
 
 /* ---------------- Marker Fix ---------------- */
@@ -514,6 +517,7 @@ export default function RoutePath() {
           time: time,
           pace: pace,
           activityType: activityType || "Walk",
+          recordedAt: new Date().toISOString(),
           trackedPath: trackedPath
         };
 

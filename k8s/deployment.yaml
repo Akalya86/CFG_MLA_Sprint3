@@ -37,17 +37,6 @@ spec:
           persistentVolumeClaim:
             claimName: mongodb-pvc
 ---
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: mongodb-pvc
-spec:
-  accessModes:
-    - ReadWriteOnce
-  resources:
-    requests:
-      storage: 1Gi
----
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -92,6 +81,11 @@ spec:
           env:
             - name: NODE_ENV
               value: development
+            - name: MONGODB_URI
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets
+                  key: activity-mongo-uri
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -121,6 +115,8 @@ spec:
                 secretKeyRef:
                   name: app-secrets
                   key: analytics-mongo-uri
+            - name: MONGO_DB
+              value: exercise_tracker
 ---
 apiVersion: apps/v1
 kind: Deployment
