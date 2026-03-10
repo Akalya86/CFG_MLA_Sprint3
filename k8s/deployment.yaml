@@ -42,7 +42,7 @@ kind: Deployment
 metadata:
   name: frontend
 spec:
-  replicas: 1
+  replicas: 2
   selector:
     matchLabels:
       app: frontend
@@ -63,7 +63,7 @@ kind: Deployment
 metadata:
   name: activity-tracking
 spec:
-  replicas: 1
+  replicas: 2
   selector:
     matchLabels:
       app: activity-tracking
@@ -92,7 +92,7 @@ kind: Deployment
 metadata:
   name: analytics
 spec:
-  replicas: 1
+  replicas: 2
   selector:
     matchLabels:
       app: analytics
@@ -123,7 +123,7 @@ kind: Deployment
 metadata:
   name: authservice
 spec:
-  replicas: 1
+  replicas: 2
   selector:
     matchLabels:
       app: authservice
