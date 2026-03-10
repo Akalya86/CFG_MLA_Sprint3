@@ -1,86 +1,109 @@
-/* Top panels row */
-.top-panels-row {
-  display: flex;
-  gap: 15px;
-  margin-bottom: 20px;
-  flex-wrap: wrap;
+.stats-container{
+  margin-top:25px;
+  display:flex;
+  flex-direction:column;
+  gap:25px;
 }
 
-.top-panel {
-  background: linear-gradient(135deg, #4DB5F4, #1D4ED8);
-  color: white;
-  padding: 12px 18px;
-  border-radius: 10px;
-  min-width: 100px;
-  text-align: center;
+/* STAT CARDS */
+
+.stats-cards{
+  display:flex;
+  gap:20px;
 }
 
-.top-panel.bmi-panel {
-  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+.stat-box{
+  flex:1;
+  padding:20px;
+  border-radius:10px;
+  color:white;
+  text-align:center;
 }
 
-.panel-label {
-  font-size: 12px;
-  font-weight: 500;
-  margin-bottom: 5px;
+.stat-box p{
+  font-size:24px;
+  margin-top:8px;
 }
 
-.panel-value {
-  font-size: 16px;
-  font-weight: 600;
+.blue{background:#3498db;}
+.orange{background:#f39c12;}
+.green{background:#2ecc71;}
+
+
+/* MAIN LAYOUT */
+
+.analytics-layout{
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  gap:25px;
 }
 
-/* Main content */
-.main-content-row {
-  display: flex;
-  gap: 20px;
-  flex-wrap: wrap;
+
+/* ACTIVITY TABLE */
+
+.activity-table{
+  background:white;
+  padding:20px;
+  border-radius:10px;
+  box-shadow:0 2px 10px rgba(0,0,0,0.1);
 }
 
-/* Left table */
-.left-panel {
-  flex: 1 1 350px;
-  max-width: 400px;
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:10px;
 }
 
-.activity-table {
-  width: 100%;
-  border-collapse: collapse;
+th,td{
+  padding:10px;
+  border-bottom:1px solid #eee;
 }
 
-.activity-table th,
-.activity-table td {
-  border: 1px solid #ccc;
-  padding: 6px 8px;
-  text-align: left;
-  font-size: 13px;
+
+/* RIGHT SIDE */
+
+.right-analytics{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
 }
 
-/* Right panel */
-.right-panel {
-  flex: 1 1 300px;
-  max-width: 350px;
+
+/* DATE PICKER */
+
+.date-picker{
+  background:white;
+  padding:20px;
+  border-radius:10px;
+  box-shadow:0 2px 10px rgba(0,0,0,0.1);
 }
 
-/* Pie chart size */
-.small-pie {
-  max-width: 250px;
-  margin: auto;
+.date-row{
+  display:flex;
+  gap:10px;
 }
 
-/* Date picker row */
-.date-row {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-top: 10px;
+button{
+  background:#2563eb;
+  color:white;
+  border:none;
+  padding:8px 14px;
+  border-radius:6px;
+  cursor:pointer;
 }
 
-.date-row button {
-  padding: 6px 12px;
-  background-color: #4DB5F4;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
+
+/* PIE CHART */
+
+.pie-chart{
+  background:white;
+  padding:20px;
+  border-radius:10px;
+  text-align:center;
+  box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.pie-wrapper{
+  width:230px;
+  margin:auto;
 }

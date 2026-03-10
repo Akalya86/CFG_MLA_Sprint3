@@ -274,14 +274,6 @@ export default function GPSRoutes({ bmi, bmiCategory }) {
         )}
       </div>
 
-      {/* Separate BMI Section in Middle */}
-      <div className="bmi-section-container">
-        <h2 className="bmi-title">BMI Status</h2>
-        <div className="bmi-card">
-          <p className="bmi-label">Body Mass Index</p>
-          <p className="bmi-value">{bmiValue}</p>
-        </div>
-      </div>
     </>
   );
 }

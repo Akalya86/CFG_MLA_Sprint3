@@ -1,59 +1,160 @@
-.dashboard-content {
-  margin-left: 0; /* Sidebar width handled in layout */
-  padding: 20px;
-  background-color: #f9fafb;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+.dashboard-wrapper{
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  gap:25px;
+  background:#ffffff;
+  min-height:100vh;
 }
 
-/* Summary cards at the top */
-.summary-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 20px;
+/* TOP ROW */
+.top-row{
+  display:grid;
+  grid-template-columns: 1fr 2fr;
+  gap:20px;
 }
 
-.summary-card {
-  background: white;
-  padding: 20px;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-  text-align: center;
+/* PROFILE CARDS */
+.profile-stats{
+  display:flex;
+  flex-direction:column;
+  gap:15px;
 }
 
-.summary-card h4 {
-  font-size: 16px;
-  font-weight: 500;
-  margin-bottom: 10px;
-  color: #374151;
+.stat-card{
+  background:#ffffff;
+  border-radius:10px;
+  padding:18px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.08);
+  text-align:center;
 }
 
-.summary-card .value {
-  font-size: 20px;
-  font-weight: bold;
-  color: #111827;
+.stat-card h3{
+  font-size:15px;
+  color:#555;
+  margin-bottom:5px;
 }
 
-/* Dashboard row for charts + statistics */
-.dashboard-row {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 20px;
-  flex-wrap: wrap;
+.stat-card p{
+  font-size:24px;
+  font-weight:bold;
+  color:#222;
 }
 
-.dashboard-widget {
-  background: white;
-  padding: 20px;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+.stat-card span{
+  font-size:13px;
+  color:#777;
 }
 
-/* Responsive adjustments */
-@media (max-width: 1024px) {
-  .dashboard-row {
-    grid-template-columns: 1fr;
-  }
+/* MAP SECTION */
+.map-section{
+  background:#ffffff;
+  border-radius:10px;
+  padding:15px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* STATISTICS LAYOUT */
+.stats-container-layout{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:25px;
+}
+
+/* LEFT PANEL */
+.left-panel{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+/* RIGHT PANEL */
+.right-panel{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+/* BIG VALUE */
+.big-value{
+  font-size:26px;
+  font-weight:bold;
+}
+
+/* TABLE */
+.stat-table-card{
+  background:#ffffff;
+  border-radius:10px;
+  padding:18px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.08);
+}
+
+.stat-table-card table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+.stat-table-card th,
+.stat-table-card td{
+  padding:8px;
+  text-align:left;
+  border-bottom:1px solid #eee;
+}
+
+/* DATE PICKER */
+.date-picker-card{
+  background:#ffffff;
+  border-radius:10px;
+  padding:18px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.08);
+}
+
+.date-row{
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+
+/* CALORIE CARDS */
+.calorie-cards{
+  background:#ffffff;
+  border-radius:10px;
+  padding:18px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.08);
+}
+
+.card-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.cal-card{
+  background:#f6f6f6;
+  border-radius:8px;
+  padding:10px 14px;
+}
+
+.cal-title{
+  display:block;
+  font-size:12px;
+  color:#666;
+}
+
+.cal-value{
+  font-size:16px;
+  font-weight:bold;
+}
+
+/* PIE CHART */
+.pie-chart-card{
+  background:#ffffff;
+  border-radius:10px;
+  padding:18px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.08);
+}
+
+.small-pie{
+  width:250px;
+  margin:auto;
 }

@@ -1,10 +1,8 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-import moment from "moment";
-import Charts from "./Charts";
+import GPSRoutes from "./GPSRoutes";
 import Statistics from "../statistics";
 import "./Dashboard.css";
-import GPSRoutes from "./GPSRoutes";
 import { getAuthBaseUrl } from "../../services/authBaseUrl";
 
 const AUTH_BASE_URL = getAuthBaseUrl();
@@ -12,11 +10,11 @@ const AUTH_BASE_URL = getAuthBaseUrl();
 export default function Dashboard({ currentUser }) {
   const [user, setUser] = useState(null);
   const [error, setError] = useState("");
-  const [stats, setStats] = useState([]);
 
-  // Fetch user profile
   useEffect(() => {
-    if (!currentUser?.id) return;
+    if (!currentUser?.id) {
+      return;
+    }
 
     const url = `${AUTH_BASE_URL}/api/profile/${currentUser.id}`;
 
@@ -36,27 +34,6 @@ export default function Dashboard({ currentUser }) {
       });
   }, [currentUser]);
 
-  // Fetch weekly stats
-  useEffect(() => {
-    const username = currentUser?.username || currentUser?.id || currentUser;
-    if (!username) return;
-
-    const start = moment().startOf("week").format("YYYY-MM-DD");
-    const end = moment().endOf("week").format("YYYY-MM-DD");
-    const url = `http://localhost:5050/stats/weekly/?user=${username}&start=${start}&end=${end}`;
-
-    axios
-      .get(url)
-      .then((resp) => {
-        if (Array.isArray(resp.data.stats)) {
-          setStats(resp.data.stats);
-        }
-      })
-      .catch((err) => {
-        console.error("Dashboard stats fetch error:", err);
-      });
-  }, [currentUser]);
-
   if (!user) {
     return <div className="loading">{error || "Loading dashboard..."}</div>;
   }
@@ -64,21 +41,45 @@ export default function Dashboard({ currentUser }) {
   const profile = user.profile || {};
 
   return (
-    <>
-      {/* GPS Routes / BMI Section */}
-      <div className="dashboard-section">
-        <GPSRoutes bmi={profile.bmi} bmiCategory={profile.bmiCategory} />
+    <div className="dashboard-wrapper">
+
+      {/* TOP SECTION */}
+      <div className="top-row">
+
+        {/* PROFILE CARDS */}
+        <div className="profile-stats">
+
+          <div className="stat-card">
+            <h3>Height</h3>
+            <p>{profile.height || "--"} cm</p>
+          </div>
+
+          <div className="stat-card">
+            <h3>Weight</h3>
+            <p>{profile.weight || "--"} kg</p>
+          </div>
+
+          <div className="stat-card">
+            <h3>BMI</h3>
+            <p>{profile.bmi || "--"}</p>
+            <span>{profile.bmiCategory || ""}</span>
+          </div>
+
+        </div>
+
+        {/* GPS ROUTES */}
+        <div className="map-section">
+          <GPSRoutes
+            bmi={profile.bmi}
+            bmiCategory={profile.bmiCategory}
+          />
+        </div>
+
       </div>
 
-      {/* Charts and Stats Section */}
-      <div className="dashboard-section section-row">
-        <div className="dashboard-widget">
-          <Charts />
-        </div>
-        <div className="dashboard-widget">
-          <Statistics currentUser={currentUser} />
-        </div>
-      </div>
-    </>
+      {/* ANALYTICS */}
+      <Statistics currentUser={currentUser} />
+
+    </div>
   );
 }
