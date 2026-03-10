@@ -94,10 +94,30 @@ jobs:
       - name: Copy deployment artifact from WSL to Windows
         run: wsl cp /mnt/c/Group3_MLA_Code_Testing/Group3-MLA-app/ansible/artifacts/deployment_results.json /mnt/c/Group3_MLA_Code_Testing/Group3-MLA-app/ansible/artifacts/deployment_results_windows.json
 
+      # Filter JSON to only essentials using jq
+      - name: Generate clean deployment artifact
+        run: |
+          cat /mnt/c/Group3_MLA_Code_Testing/Group3-MLA-app/ansible/artifacts/deployment_results_windows.json \
+          | jq '{pods: [.items[] | {pod_name: .metadata.name, status: .status.phase, container_name: .spec.containers[].name, image: .spec.containers[].image, node: .spec.nodeName, pod_ip: .status.podIP, start_time: .status.startTime, restart_count: .status.containerStatuses[].restartCount, ports: [.spec.containers[].ports[].containerPort]}]}' \
+          > /mnt/c/Group3_MLA_Code_Testing/Group3-MLA-app/ansible/artifacts/deployment_results_clean.json
 
-      # Upload artifact to GitHub
-      - name: Upload deployment artifact
+      # Optional: Convert JSON to Markdown table for easy reading
+      - name: Generate Markdown report
+        run: |
+          echo "| Pod | Status | Container | Image | Node | IP | Start Time | Restarts | Ports |" > /mnt/c/Group3_MLA_Code_Testing/Group3-MLA-app/ansible/artifacts/deployment_report.md
+          echo "|-----|--------|----------|-------|------|----|-----------|---------|-------|" >> /mnt/c/Group3_MLA_Code_Testing/Group3-MLA-app/ansible/artifacts/deployment_report.md
+          jq -r '.pods[] | "| \(.pod_name) | \(.status) | \(.container_name) | \(.image) | \(.node) | \(.pod_ip) | \(.start_time) | \(.restart_count) | \(.ports | join(",")) |"' /mnt/c/Group3_MLA_Code_Testing/Group3-MLA-app/ansible/artifacts/deployment_results_clean.json >> /mnt/c/Group3_MLA_Code_Testing/Group3-MLA-app/ansible/artifacts/deployment_report.md
+
+      # Upload clean JSON artifact
+      - name: Upload deployment artifact (JSON)
         uses: actions/upload-artifact@v4
         with:
-          name: deployment-results
-          path: C:/Group3_MLA_Code_Testing/Group3-MLA-app/ansible/artifacts/deployment_results_windows.json
+          name: deployment-results-json
+          path: C:/Group3_MLA_Code_Testing/Group3-MLA-app/ansible/artifacts/deployment_results_clean.json
+
+      # Upload Markdown report artifact
+      - name: Upload deployment report (Markdown)
+        uses: actions/upload-artifact@v4
+        with:
+          name: deployment-report-md
+          path: C:/Group3_MLA_Code_Testing/Group3-MLA-app/ansible/artifacts/deployment_report.md
