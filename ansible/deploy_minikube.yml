@@ -1,0 +1,33 @@
+---
+- name: Deploy to Minikube via Ansible
+  hosts: localhost
+  gather_facts: false
+  vars:
+    artifact_path: "./ansible/deployment_status.json"
+
+  tasks:
+    - name: Check Minikube status
+      shell: minikube status --format "{{'{{.Host}}'}}"
+      register: minikube_status
+      failed_when: minikube_status.rc != 0
+
+    - name: Deploy Kubernetes resources
+      shell: |
+        kubectl apply -f /mnt/c/Group3_MLA_Code_Testing/Group3-MLA-app/k8s
+      register: kubectl_apply
+      failed_when: kubectl_apply.rc != 0
+
+    - name: Get deployed pods
+      shell: kubectl get pods -o json
+      register: pods_status
+      failed_when: false
+
+    - name: Save deployment results as JSON
+      copy:
+        content: |
+          {
+            "minikube_status": "{{ minikube_status.stdout }}",
+            "kubectl_apply": "{{ kubectl_apply.stdout | default('') }}",
+            "pods": {{ pods_status.stdout | default('{}') }}
+          }
+        dest: "{{ artifact_path }}"

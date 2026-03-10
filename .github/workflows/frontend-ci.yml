@@ -1,4 +1,4 @@
-name: CI Pipeline
+name: CI CD Pipeline
 
 on:
   push:
@@ -15,11 +15,9 @@ jobs:
   frontend-unit-tests:
     name: Frontend Unit Tests
     runs-on: ubuntu-latest
-
     defaults:
       run:
         working-directory: ./frontend
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v3
@@ -43,11 +41,9 @@ jobs:
   analytics-unit-tests:
     name: Analytics Unit Tests
     runs-on: ubuntu-latest
-
     defaults:
       run:
         working-directory: ./analytics
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v3
@@ -74,7 +70,6 @@ jobs:
     needs:
       - frontend-unit-tests
       - analytics-unit-tests
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v3
@@ -109,26 +104,22 @@ jobs:
           docker push akalyak/group3-mla-nutrition-service:latest
 
 # ---------------------------------
-# DEPLOY TO MINIKUBE (SELF HOSTED)
+# DEPLOY TO MINIKUBE VIA ANSIBLE
 # ---------------------------------
   deploy-to-minikube:
     name: Deploy to Minikube
     runs-on: self-hosted
     needs: docker-build-push
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v3
 
-      - name: Verify runner
-        run: echo "Running on self-hosted runner"
+      - name: Run Ansible Playbook
+        working-directory: ./ansible
+        run: ansible-playbook deploy_minikube.yml
 
-      - name: Verify WSL access
-        run: wsl echo "WSL is accessible"
-
-      - name: Check Kubernetes cluster
-        run: wsl kubectl get nodes
-
-      - name: Deploy Kubernetes resources
-        run: |
-          wsl kubectl apply -f /mnt/c/Group3_MLA_Code_Testing/Group3-MLA-app/k8s
+      - name: Upload deployment artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: deployment-status
+          path: ./ansible/deployment_status.json
