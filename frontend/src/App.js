@@ -19,6 +19,7 @@ import ForgotPassword from './components/ForgotPassword';
 import ResetPassword from './components/ResetPassword';
 import GoLive from './components/GoLive';
 import Dashboard from './components/dashboard/Dashboard';
+import FeedbackForm from './components/dashboard/FeedbackForm';
 import DashboardLayout from './components/dashboard/DashboardLayout';
 import Activities from './components/dashboard/Activities';
 import ProfileView from './components/profile/ProfileView';
@@ -201,8 +202,7 @@ function App() {
             <Route path="route" element={<RoutePath currentUser={currentUser} onLogout={handleLogout} />} />
             <Route path="go-live" element={<GoLive currentUser={currentUser} onLogout={handleLogout} />} />
             <Route path="nutrition" element={<Nutrition currentUser={currentUser} />} />
-
-
+            <Route path="feedback" element={<FeedbackForm currentUser={currentUser} />} />
           </Route>
      
         </Routes>
