@@ -90,9 +90,15 @@ jobs:
       - name: Run Ansible Playbook
         run: wsl ansible-playbook /mnt/c/Group3_MLA_Code_Testing/Group3-MLA-app/ansible/deploy_minikube.yml
 
-      # Upload artifact from WSL path
+      # Copy artifact from WSL to Windows path
+      - name: Copy deployment artifact from WSL to Windows
+        run: |
+          wsl cp /mnt/c/Group3_MLA_Code_Testing/Group3-MLA-app/ansible/artifacts/deployment_results.json \
+                 /mnt/c/Group3_MLA_Code_Testing/Group3-MLA-app/ansible/artifacts/deployment_results.json
+
+      # Upload artifact to GitHub
       - name: Upload deployment artifact
         uses: actions/upload-artifact@v4
         with:
           name: deployment-results
-          path: /mnt/c/Group3_MLA_Code_Testing/Group3-MLA-app/ansible/artifacts/deployment_results.json
+          path: C:/Group3_MLA_Code_Testing/Group3-MLA-app/ansible/artifacts/deployment_results.json
