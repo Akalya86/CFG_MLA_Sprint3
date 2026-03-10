@@ -106,20 +106,21 @@ jobs:
 # ---------------------------------
 # DEPLOY TO MINIKUBE VIA ANSIBLE
 # ---------------------------------
-  deploy-to-minikube:
-    name: Deploy to Minikube
-    runs-on: self-hosted
-    needs: docker-build-push
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v3
+deploy-to-minikube:
+  name: Deploy to Minikube via Ansible
+  runs-on: self-hosted
+  needs: docker-build-push
+  steps:
+    - name: Checkout repository
+      uses: actions/checkout@v3
 
-      - name: Run Ansible Playbook
-        working-directory: ./ansible
-        run: wsl ansible-playbook /mnt/c/Group3_MLA_Code_Testing/Group3-MLA-app/ansible/deploy_minikube.yml
+    # Run Ansible playbook inside WSL
+    - name: Run Ansible Playbook
+      run: wsl ansible-playbook /mnt/c/Group3_MLA_Code_Testing/Group3-MLA-app/ansible/deploy_minikube.yml
 
-      - name: Upload deployment artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: deployment-results
-          path: ./artifacts/deployment_results.json
+    # Upload artifact from WSL path
+    - name: Upload deployment artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: deployment-results
+        path: /mnt/c/Group3_MLA_Code_Testing/Group3-MLA-app/ansible/artifacts/deployment_results.json
