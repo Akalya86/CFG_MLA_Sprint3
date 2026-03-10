@@ -82,6 +82,8 @@ jobs:
   deploy-to-minikube:
     name: Deploy to Minikube via Ansible
     runs-on: self-hosted
+    needs:
+      - docker-build-push
     steps:
       - name: Checkout repository
         uses: actions/checkout@v3
