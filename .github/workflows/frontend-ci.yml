@@ -92,13 +92,12 @@ jobs:
 
       # Copy artifact from WSL to Windows path
       - name: Copy deployment artifact from WSL to Windows
-        run: |
-          wsl cp /mnt/c/Group3_MLA_Code_Testing/Group3-MLA-app/ansible/artifacts/deployment_results.json \
-                 /mnt/c/Group3_MLA_Code_Testing/Group3-MLA-app/ansible/artifacts/deployment_results.json
+        run: wsl cp /mnt/c/Group3_MLA_Code_Testing/Group3-MLA-app/ansible/artifacts/deployment_results.json /mnt/c/Group3_MLA_Code_Testing/Group3-MLA-app/ansible/artifacts/deployment_results_windows.json
+
 
       # Upload artifact to GitHub
       - name: Upload deployment artifact
         uses: actions/upload-artifact@v4
         with:
           name: deployment-results
-          path: C:/Group3_MLA_Code_Testing/Group3-MLA-app/ansible/artifacts/deployment_results.json
+          path: C:/Group3_MLA_Code_Testing/Group3-MLA-app/ansible/artifacts/deployment_results_windows.json
