@@ -16,7 +16,6 @@ import javax.servlet.http.HttpServletRequest;
 
 @RestController
 @RequestMapping("/api/profile")
-@CrossOrigin(origins = "*")
 public class ProfileController {
 
     private static final String SESSION_COOKIE_NAME = "mla_session_id";
