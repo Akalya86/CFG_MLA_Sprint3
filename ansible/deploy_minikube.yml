@@ -1,33 +1,46 @@
 ---
 - name: Deploy to Minikube via Ansible
   hosts: localhost
-  gather_facts: false
+  gather_facts: no
   vars:
-    artifact_path: "./ansible/deployment_status.json"
+    k8s_manifest_path: "/mnt/c/Group3_MLA_Code_Testing/Group3-MLA-app/k8s"
+    artifacts_dir: "./artifacts"
 
   tasks:
+    - name: Check WSL availability
+      command: wsl echo "WSL is accessible"
+      register: wsl_check
+      ignore_errors: yes
+
+    - name: Fail if WSL is not available
+      fail:
+        msg: "WSL is not accessible on this runner."
+      when: wsl_check.failed
+
     - name: Check Minikube status
-      shell: minikube status --format "{{'{{.Host}}'}}"
+      command: wsl minikube status --format "{{ '{{.Host}}' }}"
       register: minikube_status
-      failed_when: minikube_status.rc != 0
+      ignore_errors: yes
+
+    - name: Fail if Minikube is not running
+      fail:
+        msg: "Minikube is not running. Start minikube first."
+      when: minikube_status.stdout != "Running"
 
     - name: Deploy Kubernetes resources
-      shell: |
-        kubectl apply -f /mnt/c/Group3_MLA_Code_Testing/Group3-MLA-app/k8s
-      register: kubectl_apply
-      failed_when: kubectl_apply.rc != 0
+      command: wsl kubectl apply -f {{ k8s_manifest_path }}
+      register: k8s_apply
 
     - name: Get deployed pods
-      shell: kubectl get pods -o json
-      register: pods_status
-      failed_when: false
+      command: wsl kubectl get pods -o json
+      register: pods_output
+
+    - name: Ensure artifacts directory exists
+      file:
+        path: "{{ artifacts_dir }}"
+        state: directory
 
     - name: Save deployment results as JSON
       copy:
-        content: |
-          {
-            "minikube_status": "{{ minikube_status.stdout }}",
-            "kubectl_apply": "{{ kubectl_apply.stdout | default('') }}",
-            "pods": {{ pods_status.stdout | default('{}') }}
-          }
-        dest: "{{ artifact_path }}"
+        content: "{{ pods_output.stdout }}"
+        dest: "{{ artifacts_dir }}/deployment_results.json"
