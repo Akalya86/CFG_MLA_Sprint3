@@ -4,7 +4,7 @@
   gather_facts: no
   vars:
     k8s_manifest_path: "/mnt/c/Group3_MLA_Code_Testing/Group3-MLA-app/k8s"
-    artifacts_dir: "./artifacts"
+    artifacts_dir: "/mnt/c/Group3_MLA_Code_Testing/Group3-MLA-app/ansible/artifacts"
 
   tasks:
     - name: Check WSL availability
@@ -18,7 +18,7 @@
       when: wsl_check.failed
 
     - name: Check Minikube status
-      command: wsl minikube status --format "{{ '{{.Host}}' }}"
+      command: wsl minikube status --format "{{'{{.Host}}'}}"
       register: minikube_status
       ignore_errors: yes
 
@@ -28,7 +28,7 @@
       when: minikube_status.stdout != "Running"
 
     - name: Deploy Kubernetes resources
-      command: wsl kubectl apply -f {{ k8s_manifest_path }}
+      command: wsl kubectl apply -f "{{ k8s_manifest_path }}"
       register: k8s_apply
 
     - name: Get deployed pods
