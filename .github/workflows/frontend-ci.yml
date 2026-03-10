@@ -116,7 +116,7 @@ jobs:
 
       - name: Run Ansible Playbook
         working-directory: ./ansible
-        run: ansible-playbook deploy_minikube.yml
+        run: wsl ansible-playbook /mnt/c/Group3_MLA_Code_Testing/Group3-MLA-app/ansible/deploy_minikube.yml
 
       - name: Upload deployment artifact
         uses: actions/upload-artifact@v4
