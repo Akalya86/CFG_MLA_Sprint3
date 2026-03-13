@@ -1,5 +1,5 @@
 from dotenv import load_dotenv
-from flask import Flask, render_template, jsonify, request
+from flask import Flask, render_template, jsonify, request, current_app
 from pymongo import MongoClient
 from flask_pymongo import PyMongo
 from flask_cors import CORS
@@ -17,8 +17,9 @@ CORS(app, resources={r"/*": {"origins": "*"}},
      methods="GET,HEAD,POST,OPTIONS,PUT,PATCH,DELETE")
 
 load_dotenv()
-mongo_uri = os.getenv('MONGO_URI')
-mongo_db = os.getenv('MONGO_DB')
+mongo_uri = os.getenv('MONGO_URI', 'mongodb://localhost:27017')
+mongo_db = os.getenv('MONGO_DB', 'exercise_tracker')
+
 
 client = MongoClient(mongo_uri)
 db = client[mongo_db]
@@ -117,6 +118,8 @@ def weekly_user_stats():
     try:
         start_date = datetime.strptime(start_date_str, date_format)
         end_date = datetime.strptime(end_date_str, date_format) + timedelta(days=1)  # Include the whole end day
+        start_ts_ms = int(start_date.timestamp() * 1000)
+        end_ts_ms = int(end_date.timestamp() * 1000)
 
         logging.info(f"Fetching weekly stats for user: {username} from {start_date} to {end_date}")
     except Exception as e:
@@ -127,10 +130,20 @@ def weekly_user_stats():
         {
             "$match": {
                 "username": username,
-                "date": {
-                    "$gte": start_date,
-                    "$lt": end_date
-                }
+                "$or": [
+                    {
+                        "date": {
+                            "$gte": start_date,
+                            "$lt": end_date
+                        }
+                    },
+                    {
+                        "date": {
+                            "$gte": start_ts_ms,
+                            "$lt": end_ts_ms
+                        }
+                    }
+                ]
             }
         },
         {

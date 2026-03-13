@@ -19,12 +19,17 @@ router.post('/add', async (req, res) => {
   try {
     const { username, exerciseType, description, duration, date } = req.body;
 
+    const parsedDate = date ? new Date(date) : new Date();
+    if (Number.isNaN(parsedDate.getTime())) {
+      return res.status(400).json({ error: 'Invalid date value' });
+    }
+
     const newExercise = new Exercise({
       username,
       exerciseType,
       description,
       duration: Number(duration),
-      date: Date.parse(date),
+      date: parsedDate,
     });
 
     await newExercise.save();

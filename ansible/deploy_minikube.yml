@@ -1,0 +1,37 @@
+# Ansible Playbook to deploy Kubernetes resources to Minikube and save deployment results as JSON in the artifacts directory.
+---
+- name: Deploy to Minikube via Ansible
+  hosts: localhost
+  gather_facts: no
+  vars:
+    k8s_manifest_path: "/mnt/c/Group3_MLA_Code_Testing/Group3-MLA-app/k8s"
+    artifacts_dir: "./artifacts"
+
+  tasks:
+    - name: Check Minikube status
+      command: minikube status --format "{{ '{{.Host}}' }}"
+      register: minikube_status
+      ignore_errors: yes
+
+    - name: Fail if Minikube is not running
+      fail:
+        msg: "Minikube is not running. Start minikube first."
+      when: minikube_status.stdout != "Running"
+
+    - name: Deploy Kubernetes resources
+      command: kubectl apply -f {{ k8s_manifest_path }}
+      register: k8s_apply
+
+    - name: Get deployed pods
+      command: kubectl get pods -o json
+      register: pods_output
+
+    - name: Ensure artifacts directory exists
+      file:
+        path: "{{ artifacts_dir }}"
+        state: directory
+
+    - name: Save deployment results as JSON
+      copy:
+        content: "{{ pods_output.stdout }}"
+        dest: "{{ artifacts_dir }}/deployment_results.json"

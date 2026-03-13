@@ -1,0 +1,105 @@
+name: CI CD Pipeline
+
+on:
+  push:
+    branches: [ main, develop, Unit_test_AK ]
+  pull_request:
+    branches: [ main, develop, Unit_test_AK ]
+  workflow_dispatch:
+
+jobs:
+
+  # ---------------------------------
+  # FRONTEND UNIT TESTS
+  # ---------------------------------
+  frontend-unit-tests:
+    name: Frontend Unit Tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./frontend
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+      - name: Setup Node
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps
+      - name: Run frontend tests
+        run: npm test -- --watchAll=false
+        env:
+          CI: true
+
+  #---------------------------------
+  #ANALYTICS PYTHON TESTS
+  #---------------------------------
+  analytics-unit-tests:
+    name: Analytics Unit Tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./analytics
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.10"
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install pytest
+      - name: Run analytics tests
+        run: pytest
+
+  #---------------------------------
+  # DOCKER BUILD & PUSH
+  #---------------------------------
+  docker-build-push:
+    name: Build & Push Docker Images
+    runs-on: ubuntu-latest
+    needs:
+      - frontend-unit-tests
+      - analytics-unit-tests
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+      - name: Login to DockerHub
+        run: |
+          echo "${{ secrets.DOCKER_PASSWORD }}" | docker login -u "${{ secrets.DOCKER_USERNAME }}" --password-stdin
+      - name: Build & Push frontend image
+        run: |
+          docker build -t akalyak/group3-mla-frontend:latest ./frontend
+          docker push akalyak/group3-mla-frontend:latest
+      # Add other images here similarly...
+
+  # ---------------------------------
+  # DEPLOY TO MINIKUBE VIA ANSIBLE
+  # ---------------------------------
+  deploy-to-minikube:
+    name: Deploy to Minikube via Ansible
+    runs-on: self-hosted
+    needs:
+      - docker-build-push
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      # Run Ansible playbook inside WSL
+      - name: Run Ansible Playbook
+        run: wsl ansible-playbook /mnt/c/Group3_MLA_Code_Testing/Group3-MLA-app/ansible/deploy_minikube.yml
+
+      # Copy artifact from WSL to Windows path
+      - name: Copy deployment artifact from WSL to Windows
+        run: wsl cp /mnt/c/Group3_MLA_Code_Testing/Group3-MLA-app/ansible/artifacts/deployment_results.json /mnt/c/Group3_MLA_Code_Testing/Group3-MLA-app/ansible/artifacts/deployment_results_windows.json
+
+
+      # Upload artifact to GitHub
+      - name: Upload deployment artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: deployment-results
+          path: C:/Group3_MLA_Code_Testing/Group3-MLA-app/ansible/artifacts/deployment_results_windows.json

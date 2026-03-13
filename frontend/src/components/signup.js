@@ -2,6 +2,9 @@ import React, { useState } from 'react';
 import { Button, Form, Alert } from 'react-bootstrap';
 import axios from 'axios';
 import { Link, useNavigate } from 'react-router-dom';
+import { getAuthBaseUrl } from '../services/authBaseUrl';
+
+const AUTH_BASE_URL = getAuthBaseUrl();
 const Signup = ({ onSignup }) => {
   const navigate = useNavigate();  
   const [formData, setFormData] = useState({
@@ -40,7 +43,7 @@ const Signup = ({ onSignup }) => {
     setError('');
 
     try {
-      const response = await axios.post('http://localhost:8080/api/auth/signup', formData);
+      const response = await axios.post(`${AUTH_BASE_URL}/api/auth/signup`, formData);
 
       if (response.status === 200) {
         // Expect backend to return { id, username, email }
@@ -55,11 +58,11 @@ const Signup = ({ onSignup }) => {
         onSignup(userObj);
         navigate('/'); // redirect after signup
       } else {
-        setError(response.data);
+        setError(response.data?.message || JSON.stringify(response.data) || 'Signup failed');
       }
     } catch (error) {
       console.error('Error during registration', error);
-      setError(error.response?.data || 'An error occurred during registration. Please try again.');
+      setError(error.response?.data?.message || error.response?.data || 'An error occurred during registration. Please try again.');
     }
   };
 

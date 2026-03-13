@@ -2,6 +2,9 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import "./ProfileView.css";
+import { getAuthBaseUrl } from "../../services/authBaseUrl";
+
+const AUTH_BASE_URL = getAuthBaseUrl();
 
 export default function ProfileView({ currentUser }) {
   const [user, setUser] = useState(null);
@@ -10,7 +13,7 @@ export default function ProfileView({ currentUser }) {
   useEffect(() => {
     if (currentUser?.id) {
       axios
-        .get(`http://localhost:8080/api/profile/${currentUser.id}`)
+        .get(`${AUTH_BASE_URL}/api/profile/${currentUser.id}`, { withCredentials: true })
         .then((res) => setUser(res.data))
         .catch((err) => console.error("Error fetching profile:", err));
     }

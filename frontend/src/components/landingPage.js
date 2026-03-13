@@ -5,18 +5,7 @@ import "./landingPage.css";
 import fitlogo from '../img/fitness_nav.png'; 
 import logo from '../img/CFG_logo.png'; 
 import defaultAvatar from '../img/default_avatar.png';
-
-// Prefer container service name when running in Docker, fall back to localhost for dev
-const getAuthBaseUrl = () => {
-  if (process.env.REACT_APP_API_BASE_URL) return process.env.REACT_APP_API_BASE_URL;
-
-  const hostname = window.location.hostname;
-  if (hostname === "localhost" || hostname === "127.0.0.1") {
-    return "http://localhost:8080";
-  }
-
-  return "http://authservice:8080";
-};
+import { getAuthBaseUrl } from '../services/authBaseUrl';
 
 export default function LandingPage() {
   const [feedbackData, setFeedbackData] = useState([]);

@@ -3,6 +3,9 @@ import { Button, Form, ProgressBar, Alert, Card } from "react-bootstrap";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import "./profile.css";
+import { getAuthBaseUrl } from "../../services/authBaseUrl";
+
+const AUTH_BASE_URL = getAuthBaseUrl();
 
 const Profile = ({ currentUser, onComplete, mode = "setup" }) => {
   const navigate = useNavigate();
@@ -30,7 +33,7 @@ const Profile = ({ currentUser, onComplete, mode = "setup" }) => {
     e.preventDefault();
     try {
       const response = await axios.put(
-        `http://localhost:8080/api/profile/${userId}`,
+        `${AUTH_BASE_URL}/api/profile/${userId}`,
         profile
       );
       if (response.status === 200) {

@@ -1,11 +1,19 @@
 import axios from 'axios';
 
 function getUrl() {
+    if (process.env.REACT_APP_ACTIVITY_BASE_URL) {
+        return process.env.REACT_APP_ACTIVITY_BASE_URL;
+    }
+
     if (process.env.CODESPACES === "true") {
         return `https://${process.env.CODESPACE_NAME}-5300.app.github.dev`;
-    } else {
-        return `http://localhost:5300`;
     }
+
+    if (typeof window !== 'undefined' && window.location.port === '3000') {
+        return `${window.location.protocol}//${window.location.hostname}:5300`;
+    }
+
+    return '';
 }
 
 const baseURL = getUrl();

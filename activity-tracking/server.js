@@ -3,16 +3,17 @@ const cors = require('cors');
 const mongoose = require('mongoose');
 const promClient = require('prom-client');
 const config = require('./config.json');
+const { ssrfUrlFieldGuard } = require('./middleware/ssrfGuard');
 require('dotenv').config();
 
 const app = express();
 const port = process.env.PORT || 5300;
-const uri = process.env.MONGODB_URI;
-const mongoUri = config.mongoUri;
+const mongoUri = process.env.MONGODB_URI || config.mongoUri;
 
 // Middleware setup
 app.use(cors());
 app.use(express.json());
+app.use(ssrfUrlFieldGuard());
 
 // MongoDB connection
 mongoose
@@ -69,8 +70,12 @@ const seedDefaultActivities = async () => {
 // Routes
 const exercisesRouter = require('./routes/exercises');
 const videoRouter = require('./routes/video');
+const gpsRoutesRouter = require('./routes/gpsRoutes');
+const feedbackRouter = require('./routes/feedback');
 app.use('/exercises', exercisesRouter);
 app.use('/video', videoRouter);
+app.use('/gps-routes', gpsRoutesRouter);
+app.use('/feedback', feedbackRouter);
 // Activities route for available activity types
 const activitiesRouter = require('./routes/activities');
 app.use('/activities', activitiesRouter);

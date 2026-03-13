@@ -11,6 +11,19 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import "./route.css";
 
+const getActivityBaseUrl = () => {
+  if (process.env.REACT_APP_ACTIVITY_BASE_URL) {
+    return process.env.REACT_APP_ACTIVITY_BASE_URL;
+  }
+  if (process.env.CODESPACES === "true" && process.env.CODESPACE_NAME) {
+    return `https://${process.env.CODESPACE_NAME}-5300.app.github.dev`;
+  }
+  if (typeof window !== "undefined" && window.location.port === "3000") {
+    return `${window.location.protocol}//${window.location.hostname}:5300`;
+  }
+  return "";
+};
+
 /* ---------------- Marker Fix ---------------- */
 delete L.Icon.Default.prototype._getIconUrl;
 L.Icon.Default.mergeOptions({
@@ -54,8 +67,119 @@ const getExpectedDistanceKm = (minutes, speed) =>
 const isValidRoute = (route) =>
   Array.isArray(route) && route.length >= 5;
 
-/* ---------------- Parks Helper Functions ---------------- */
+/* ============ INPUT VALIDATION FUNCTIONS ============ */
+
+/**
+ * Validates latitude coordinate
+ * Valid range: -90 to 90
+ */
+const isValidLatitude = (lat) => {
+  const num = Number(lat);
+  return !isNaN(num) && num >= -90 && num <= 90;
+};
+
+/**
+ * Validates longitude coordinate
+ * Valid range: -180 to 180
+ */
+const isValidLongitude = (lon) => {
+  const num = Number(lon);
+  return !isNaN(num) && num >= -180 && num <= 180;
+};
+
+/**
+ * Validates a coordinate pair [lat, lon]
+ */
+const isValidCoordinate = (lat, lon) => {
+  return isValidLatitude(lat) && isValidLongitude(lon);
+};
+
+/**
+ * Validates distance input (in kilometers)
+ * Must be positive number, max 100 km
+ */
+const isValidDistance = (km) => {
+  const num = Number(km);
+  return !isNaN(num) && num > 0 && num <= 100;
+};
+
+/**
+ * Validates time input (in minutes)
+ * Must be positive number, max 480 minutes (8 hours)
+ */
+const isValidTime = (minutes) => {
+  const num = Number(minutes);
+  return !isNaN(num) && num > 0 && num <= 480;
+};
+
+/**
+ * Validates radius for park search (in kilometers)
+ * Must be positive number, max 25 km
+ */
+const isValidSearchRadius = (km) => {
+  const num = Number(km);
+  return !isNaN(num) && num > 0 && num <= 25;
+};
+
+/**
+ * Sanitizes string inputs to prevent injection attacks
+ * Removes potentially harmful characters
+ */
+const sanitizeString = (str) => {
+  if (typeof str !== 'string') return '';
+  return str.trim().replace(/[<>"']/g, '');
+};
+
+/**
+ * Validates Overpass API query parameters
+ */
+const validateParksQuery = (lat, lon, radiusKm) => {
+  if (!isValidCoordinate(lat, lon)) {
+    throw new Error('Invalid coordinates: latitude must be -90 to 90, longitude must be -180 to 180');
+  }
+  if (!isValidSearchRadius(radiusKm)) {
+    throw new Error('Invalid search radius: must be 0 to 25 km');
+  }
+  return true;
+};
+
+/**
+ * Validates OSRM route parameters
+ */
+const validateRouteParams = (fromLat, fromLon, toLat, toLon) => {
+  if (!isValidCoordinate(fromLat, fromLon)) {
+    throw new Error('Invalid starting coordinates');
+  }
+  if (!isValidCoordinate(toLat, toLon)) {
+    throw new Error('Invalid destination coordinates');
+  }
+  return true;
+};
+
+/**
+ * Validates suggested route parameters
+ */
+const validateSuggestedRouteParams = (lat, lon, km) => {
+  if (!isValidCoordinate(lat, lon)) {
+    throw new Error('Invalid current location coordinates');
+  }
+  if (!isValidDistance(km)) {
+    throw new Error('Invalid distance: must be 0.1 to 100 km');
+  }
+  return true;
+};
+
+/* ============ PARKS HELPER FUNCTIONS ============ */
 async function getNearbyParks(lat, lon, radiusKm = 4) {
+  // Validate input parameters
+  try {
+    validateParksQuery(lat, lon, radiusKm);
+  } catch (validationErr) {
+    console.error('Parks query validation failed:', validationErr.message);
+    alert('Invalid location or search radius: ' + validationErr.message);
+    return [];
+  }
+
   const radiusMeters = radiusKm * 1000;
 
   const query = `
@@ -93,11 +217,14 @@ async function getNearbyParks(lat, lon, radiusKm = 4) {
         const latVal = el.lat ?? el.center?.lat;
         const lonVal = el.lon ?? el.center?.lon;
 
-        if (!latVal || !lonVal) return null;
+        if (!latVal || !lonVal || !isValidCoordinate(latVal, lonVal)) {
+          console.warn(`Skipping park with invalid coordinates: [${latVal}, ${lonVal}]`);
+          return null;
+        }
 
         return {
           id: el.id,
-          name: el.tags?.name || `Nearby Park ${idx + 1}`,
+          name: sanitizeString(el.tags?.name || `Nearby Park ${idx + 1}`),
           lat: latVal,
           lon: lonVal
         };
@@ -111,6 +238,14 @@ async function getNearbyParks(lat, lon, radiusKm = 4) {
 }
 
 async function getRouteToPark(fromLat, fromLon, toLat, toLon) {
+  try {
+    validateRouteParams(fromLat, fromLon, toLat, toLon);
+  } catch (validationErr) {
+    console.error('Route validation failed:', validationErr.message);
+    alert('Invalid route coordinates: ' + validationErr.message);
+    return [];
+  }
+
   const url =
     `https://router.project-osrm.org/route/v1/foot/${fromLon},${fromLat};${toLon},${toLat}?overview=full&geometries=geojson`;
 
@@ -121,7 +256,13 @@ async function getRouteToPark(fromLat, fromLon, toLat, toLon) {
     if (data.routes && data.routes[0] && data.routes[0].geometry && data.routes[0].geometry.coordinates) {
       const coords = data.routes[0].geometry.coordinates;
       if (Array.isArray(coords) && coords.length > 0) {
-        return coords.map(([lng, lat]) => [lat, lng]);
+        return coords.map(([lng, lat]) => {
+          if (!isValidCoordinate(lat, lng)) {
+            console.warn(`Skipping invalid coordinate in route: [${lat}, ${lng}]`);
+            return null;
+          }
+          return [lat, lng];
+        }).filter(Boolean);
       }
     }
     return [];
@@ -197,6 +338,13 @@ function RecenterMap({ position }) {
 
 /* ---------------- OSRM base route ---------------- */
 async function getSuggestedRoute(lat, lon, km) {
+   try {
+    validateSuggestedRouteParams(lat, lon, km);
+  } catch (validationErr) {
+    console.error('Suggested route validation failed:', validationErr.message);
+    throw validationErr;
+  }
+
   const delta = km * 0.009;
 
   const coords = [
@@ -210,12 +358,27 @@ async function getSuggestedRoute(lat, lon, km) {
   const url =
     `https://router.project-osrm.org/route/v1/foot/${coords}?overview=full&geometries=geojson`;
 
-  const res = await fetch(url);
-  const data = await res.json();
+  try {
+    const res = await fetch(url);
+    const data = await res.json();
 
-  return data.routes[0].geometry.coordinates.map(
-    ([lng, lat]) => [lat, lng]
-  );
+    if (!data.routes || !data.routes[0] || !data.routes[0].geometry) {
+      console.error('Invalid OSRM response structure');
+      return [];
+    }
+
+    // Validate each coordinate in the route response
+    return data.routes[0].geometry.coordinates.map(([lng, lat]) => {
+      if (!isValidCoordinate(lat, lng)) {
+        console.warn(`Skipping invalid coordinate in suggested route: [${lat}, ${lng}]`);
+        return null;
+      }
+      return [lat, lng];
+    }).filter(Boolean);
+  } catch (error) {
+    console.error('Error fetching suggested route:', error);
+    return [];
+  }
 }
 
 /* ---------------- Accurate route (ROBUST) ---------------- */
@@ -285,6 +448,7 @@ export default function RoutePath() {
   /* ---------------- Start tracking ---------------- */
   const startTracking = () => {
     if (!navigator.geolocation) return;
+    if (watchId.current !== null) return;
 
     if (!timerRef.current) {
       timerRef.current = setInterval(() => {
@@ -322,6 +486,10 @@ export default function RoutePath() {
   const pauseTracking = () => {
     clearInterval(timerRef.current);
     timerRef.current = null;
+    if (watchId.current !== null) {
+      navigator.geolocation.clearWatch(watchId.current);
+      watchId.current = null;
+    }
   };
 
   const resetWorkout = () => {
@@ -331,10 +499,50 @@ export default function RoutePath() {
     setWarning("");
   };
 
-  const stopTracking = () => {
-    navigator.geolocation.clearWatch(watchId.current);
+  const stopTracking = async () => {
+    if (watchId.current !== null) {
+      navigator.geolocation.clearWatch(watchId.current);
+      watchId.current = null;
+    }
     clearInterval(timerRef.current);
     timerRef.current = null;
+
+    // Save route data to backend
+    if (trackedPath.length > 0 && distance > 0) {
+      try {
+        const routeData = {
+          distance: parseFloat(distance.toFixed(2)),
+          calories: calories,
+          stepCount: Math.round(distance * 1312.5), // Approximate step count (1312.5 steps per km)
+          time: time,
+          pace: pace,
+          activityType: activityType || "Walk",
+          recordedAt: new Date().toISOString(),
+          trackedPath: trackedPath
+        };
+
+        const response = await fetch(`${getActivityBaseUrl()}/gps-routes/save`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(routeData)
+        });
+
+        if (response.ok) {
+          const result = await response.json();
+          alert('✓ Route saved successfully!');
+          console.log('Route saved:', result);
+        } else {
+          const error = await response.json();
+          alert('Error saving route: ' + error.error);
+          console.error('Failed to save route:', error);
+        }
+      } catch (error) {
+        console.error('Error saving route:', error);
+        alert('Failed to save route: ' + error.message);
+      }
+    }
   };
 
   /* ---------------- Parks handlers ---------------- */
@@ -343,6 +551,13 @@ export default function RoutePath() {
       alert("Please wait for location to be detected");
       return;
     }
+
+    // Validate current position before API call
+    if (!isValidCoordinate(position[0], position[1])) {
+      alert("Invalid GPS location detected");
+      return;
+    }
+
 
     setParkLoading(true);
     const nearbyParks = await getNearbyParks(position[0], position[1], 4);
@@ -362,6 +577,18 @@ export default function RoutePath() {
   };
 
   const handleSelectPark = async (park) => {
+
+    if (!park || !isValidCoordinate(park.lat, park.lon)) {
+      alert("Invalid park location");
+      return;
+    }
+
+    // Validate current position
+    if (!position || !isValidCoordinate(position[0], position[1])) {
+      alert("Invalid current location");
+      return;
+    }
+
     setSelectedPark(park);
     setSuggestedRoute([]);
     const route = await getRouteToPark(
@@ -401,19 +628,35 @@ export default function RoutePath() {
 
   /* ---------------- Suggest route ---------------- */
   const handleSuggest = async () => {
-    if (!targetTime && !targetKm) {
-      alert("Please enter time and distance!");
+    if (!targetTime) {
+      alert("Please enter time in minutes. Distance is optional.");
       return;
     }
-    if (!targetTime || !targetKm) {
-      alert("Please enter time and target km!");
+
+    const minutes = Number(targetTime);
+    const inputKm = toNumber(targetKm);
+
+    if (!isValidTime(minutes)) {
+      alert("Invalid time: must be 1 to 480 minutes (8 hours maximum)");
       return;
     }
+
+    if (inputKm !== null && !isValidDistance(inputKm)) {
+      alert("Invalid distance: must be 0.1 to 100 km");
+      return;
+    }
+
 
     navigator.geolocation.getCurrentPosition(
       async (pos) => {
         const lat = pos.coords.latitude;
         const lon = pos.coords.longitude;
+
+        if (!isValidCoordinate(lat, lon)) {
+          alert("Invalid location received from GPS");
+          return;
+        }
+
         setPosition([lat, lon]);
 
         const minutes = Number(targetTime);
@@ -469,7 +712,7 @@ export default function RoutePath() {
       <div className="route-header">
         <h2>🏃 Find and track your path</h2>
 
-        <div className="route-inputs">
+        <div className="route-line-two">
           <div className="route-input-group">
             <label>Distance (KM)</label>
             <input
@@ -494,40 +737,48 @@ export default function RoutePath() {
           )}
         </div>
 
-        <div className="route-stats">
-          ⏱ {formatTime()} | 📏 {distance.toFixed(2)} km |
-          ⚡ {pace} min/km | 🔥 {calories} kcal
+        <div className="route-recommendation">
+          {activityType === "Walk" && <p>🚶 Recommended: Walking</p>}
+          {activityType === "Jog" && <p>🏃 Recommended: Jogging</p>}
+          {activityType === "TooAggressive" && (
+            <p style={{ color: "orange" }}>
+              ⚠️ Goal too aggressive for the given time
+            </p>
+          )}
+
+          <p style={{ color: "yellow" }}>{warning}</p>
         </div>
 
-        {activityType === "Walk" && <p>🚶 Recommended: Walking</p>}
-        {activityType === "Jog" && <p>🏃 Recommended: Jogging</p>}
-        {activityType === "TooAggressive" && (
-          <p style={{ color: "orange" }}>
-            ⚠️ Goal too aggressive for the given time
-          </p>
-        )}
+        <div className="route-line-three">
+          <div className="route-actions">
+            <div className="action-buttons-row">
+              <button onClick={startTracking}>▶ Start</button>
+              <button onClick={pauseTracking}>⏸ Pause</button>
+              <button onClick={resetWorkout}>🔄 Reset</button>
+              <button onClick={stopTracking}>⏹ Stop</button>
+            </div>
+            <div className="action-buttons-row">
+              <button onClick={handleFindParks} disabled={parkLoading || !position}>
+                {parkLoading ? "🔍 Finding parks..." : "🌳 Find Nearby Parks"}
+              </button>
+              {selectedPark && (
+                <button onClick={handleClearSelection}>✕ Clear Park Route</button>
+              )}
+            </div>
+          </div>
 
-        <p style={{ color: "yellow" }}>{warning}</p>
-
-        <div className="route-actions">
-          <button onClick={startTracking}>▶ Start</button>
-          <button onClick={pauseTracking}>⏸ Pause</button>
-          <button onClick={resetWorkout}>🔄 Reset</button>
-          <button onClick={stopTracking}>⏹ Stop</button>
-          <button onClick={handleFindParks} disabled={parkLoading || !position}>
-            {parkLoading ? "🔍 Finding parks..." : "🌳 Find Nearby Parks"}
-          </button>
-          {selectedPark && (
-            <button onClick={handleClearSelection}>✕ Clear Park Route</button>
-          )}
+          <div className="route-stats">
+            ⏱ {formatTime()} | 📏 {distance.toFixed(2)} km |
+            ⚡ {pace} min/km | 🔥 {calories} kcal
+          </div>
         </div>
 
         {parks.length > 0 && !selectedPark && (
           <div className="parks-list">
             <h3>Nearby Parks</h3>
-            {parks.slice(0, 10).map((park, idx) => (
+            {parks.slice(0, 10).map((park) => (
               <div
-                key={idx}
+                key={park.id ?? `${park.name}-${park.lat}-${park.lon}`}
                 className="park-item"
                 onClick={() => handleSelectPark(park)}
               >
@@ -588,10 +839,10 @@ export default function RoutePath() {
           )}
 
           {/* Render park markers */}
-          {parks && parks.length > 0 && parks.map((park, idx) => (
+          {parks && parks.length > 0 && parks.map((park) => (
             !selectedPark && park && (
               <ParkMarker
-                key={idx}
+                key={park.id ?? `${park.name}-${park.lat}-${park.lon}`}
                 park={park}
                 distance={park.distance}
                 onSelect={handleSelectPark}
@@ -631,3 +882,4 @@ export default function RoutePath() {
     </div>
   );
 }
+

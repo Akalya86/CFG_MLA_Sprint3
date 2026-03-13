@@ -2,6 +2,9 @@ import React, { useState } from 'react';
 import { Button, Form, Alert } from 'react-bootstrap';
 import axios from 'axios';
 import { Link, useNavigate } from 'react-router-dom';
+import { getAuthBaseUrl } from '../services/authBaseUrl';
+
+const AUTH_BASE_URL = getAuthBaseUrl();
 
 const Login = ({ onLogin }) => {
   const navigate = useNavigate(); 
@@ -13,19 +16,22 @@ const Login = ({ onLogin }) => {
     e.preventDefault();
 
     try {
-      const response = await axios.post('http://localhost:8080/api/auth/login', {
-        username,
-        password,
-      });
+      const response = await axios.post(
+        `${AUTH_BASE_URL}/api/auth/login`,
+        {
+          username,
+          password
+        },
+        {withCredentials: true} // Include cookies for session management
+      );
 
       if (response.status === 200) {
-        // Backend should return { id, username, email }
+        // Backend returns minimal safe identity payload
         const user = response.data;
 
         const userObj = {
           id: user.id,              // ✅ Mongo _id from backend
-          username: user.username,  // ✅ username
-          email: user.email         // optional, if backend includes it
+          username: user.username   // ✅ username
         };
 
         // Store in localStorage so ProfileView can use it later
